@@ -26,16 +26,16 @@ from __future__ import annotations
 import importlib
 import inspect
 import pkgutil
+import sys
 from dataclasses import dataclass
-from pathlib import Path
 from types import ModuleType
 from typing import Any
 
 import torch
 
-from engine.generation import generate
-from engine.loader import CachedCheckpoint, find_cached_checkpoints, read_config, resolve_snapshot
-from engine.memory import estimate_memory, print_estimate
+from engine.generation import generate_stream
+from engine.loader import find_cached_checkpoints, read_config, resolve_snapshot
+from engine.memory import estimate_memory, format_bytes, print_estimate
 from engine.tokenizer import NeronaTokenizer
 
 
@@ -80,8 +80,11 @@ def _discover_model_class(module: ModuleType) -> type[torch.nn.Module] | None:
 def discover_plugins() -> dict[str, ModelPlugin]:
     package = importlib.import_module(MODEL_PACKAGE)
     plugins: dict[str, ModelPlugin] = {}
+    package_paths = getattr(package, "__path__", None)
+    if not package_paths:
+        return plugins
 
-    for item in pkgutil.iter_modules(package.__path__):
+    for item in pkgutil.iter_modules(package_paths):
         if item.name.startswith("_"):
             continue
         module = importlib.import_module(f"{MODEL_PACKAGE}.{item.name}")
@@ -94,3 +97,234 @@ def discover_plugins() -> dict[str, ModelPlugin]:
             # Keep plugin registration independent of the selected checkpoint.
             # Model files should declare MODEL_ID to avoid ambiguous matching.
             continue
+        if not isinstance(model_id, str):
+            raise TypeError(f"{module.__name__}.MODEL_ID must be a string")
+        if model_id in plugins:
+            other = plugins[model_id].module.__name__
+            raise RuntimeError(
+                f"Duplicate MODEL_ID {model_id!r} in {module.__name__} and {other}"
+            )
+
+        supports_thinking = bool(
+            getattr(module, "supports_thinking", False)
+            or getattr(model_class, "supports_thinking", False)
+        )
+        plugins[model_id] = ModelPlugin(
+            model_id=model_id,
+            module=module,
+            model_class=model_class,
+            supports_thinking=supports_thinking,
+        )
+    return plugins
+
+
+def _choose_model(
+    plugins: dict[str, ModelPlugin],
+    cached_ids: set[str],
+) -> ModelPlugin:
+    model_ids = sorted(plugins)
+    print("Implemented models:")
+    for index, model_id in enumerate(model_ids, start=1):
+        status = "cached" if model_id in cached_ids else "not found in local HF cache"
+        print(f"  [{index}] {model_id} ({status})")
+
+    while True:
+        choice = input("Select model (number or model ID): ").strip()
+        if choice.isdigit():
+            number = int(choice)
+            if 1 <= number <= len(model_ids):
+                return plugins[model_ids[number - 1]]
+        elif choice in plugins:
+            return plugins[choice]
+        print("Invalid selection. Enter one of the listed numbers or model IDs.")
+
+
+def _ask_nonempty_text(label: str) -> str:
+    while True:
+        value = input(label)
+        if value.strip():
+            return value
+        print("Please enter a non-empty value.")
+
+
+def _ask_yes_no(label: str) -> bool:
+    while True:
+        value = input(label).strip().lower()
+        if value in ("y", "yes"):
+            return True
+        if value in ("", "n", "no"):
+            return False
+        print("Please answer yes or no.")
+
+
+def _ask_positive_int(label: str) -> int:
+    while True:
+        value = input(label).strip()
+        try:
+            number = int(value)
+        except ValueError:
+            print("Please enter a positive integer.")
+            continue
+        if number <= 0:
+            print("Please enter a positive integer.")
+            continue
+        return number
+
+
+def _collect_token_ids(value: Any, target: set[int]) -> None:
+    if value is None:
+        return
+    if isinstance(value, int):
+        target.add(int(value))
+        return
+    if isinstance(value, (list, tuple, set)):
+        for item in value:
+            if isinstance(item, int):
+                target.add(int(item))
+        return
+
+
+def _config_eos_ids(config: dict[str, Any]) -> set[int]:
+    ids: set[int] = set()
+    _collect_token_ids(config.get("eos_token_id"), ids)
+    text_config = config.get("text_config")
+    if isinstance(text_config, dict):
+        _collect_token_ids(text_config.get("eos_token_id"), ids)
+    return ids
+
+
+def _format_prompt_for(
+    model: torch.nn.Module,
+    plugin: ModelPlugin,
+    prompt: str,
+    thinking: bool,
+) -> str:
+    formatter = getattr(model, "format_prompt", None)
+    if not callable(formatter):
+        formatter = getattr(plugin.model_class, "format_prompt", None)
+    if not callable(formatter):
+        return prompt
+
+    if plugin.supports_thinking:
+        return formatter(prompt, enable_thinking=thinking)
+
+    try:
+        params = inspect.signature(formatter).parameters
+        accepts_thinking = "enable_thinking" in params or any(
+            p.kind is inspect.Parameter.VAR_KEYWORD for p in params.values()
+        )
+    except (TypeError, ValueError):
+        accepts_thinking = False
+    if accepts_thinking:
+        return formatter(prompt, enable_thinking=False)
+    return formatter(prompt)
+
+
+def _cuda_description(device: torch.device) -> str:
+    if device.type == "cuda":
+        index = device.index if device.index is not None else torch.cuda.current_device()
+        return f"{device} ({torch.cuda.get_device_name(index)})"
+    return str(device)
+
+
+def main() -> int:
+    try:
+        plugins = discover_plugins()
+        if not plugins:
+            print(
+                "No implemented models found. Add a plugin module with MODEL_ID and "
+                "MODEL_CLASS under models/.",
+                file=sys.stderr,
+            )
+            return 1
+
+        cached = find_cached_checkpoints()
+        cached_ids = {checkpoint.model_id for checkpoint in cached}
+        plugin = _choose_model(plugins, cached_ids)
+
+        snapshot = resolve_snapshot(plugin.model_id)
+        config = read_config(snapshot)
+        tokenizer = NeronaTokenizer.from_snapshot(snapshot)
+
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        print(
+            f"Loading {plugin.model_id} from {snapshot} "
+            f"on {_cuda_description(device)} with dtype {DEFAULT_DTYPE}..."
+        )
+        model = plugin.model_class.from_pretrained(
+            snapshot, device=device, dtype=DEFAULT_DTYPE
+        )
+
+        prompt = _ask_nonempty_text("Prompt: ")
+        thinking = False
+        if plugin.supports_thinking:
+            thinking = _ask_yes_no("Enable thinking? [y/N]: ")
+        else:
+            print("Thinking mode: not supported by this model.")
+        max_new_tokens = _ask_positive_int("Max output tokens: ")
+
+        formatted_prompt = _format_prompt_for(model, plugin, prompt, thinking)
+        prompt_ids = tokenizer.encode(formatted_prompt)
+        prompt_tokens = len(prompt_ids)
+
+        print(f"Device: {_cuda_description(device)}")
+        print(f"Thinking: {'enabled' if thinking else 'disabled'}")
+        weight_bytes = sum(
+            path.stat().st_size for path in snapshot.glob("*.safetensors") if path.is_file()
+        )
+        print(f"Checkpoint weights: {format_bytes(weight_bytes)}")
+
+        memory_spec = None
+        memory_spec_fn = getattr(model, "nerona_memory_spec", None)
+        if callable(memory_spec_fn):
+            memory_spec = memory_spec_fn()
+        estimate_target = getattr(model, "config", None) or config
+        estimate = estimate_memory(
+            estimate_target,
+            prompt_tokens=prompt_tokens,
+            output_tokens=max_new_tokens,
+            dtype=DEFAULT_DTYPE,
+            memory_spec=memory_spec,
+        )
+        print_estimate(estimate)
+
+        eos_ids = _config_eos_ids(config)
+        if tokenizer.eos_token_id is not None:
+            eos_ids.add(int(tokenizer.eos_token_id))
+        stream = generate_stream(
+            model,
+            tokenizer,
+            formatted_prompt,
+            max_new_tokens=max_new_tokens,
+            device=device,
+            eos_token_id=eos_ids or None,
+        )
+
+        print("\nResponse:")
+        wrote_text = False
+        for chunk in stream:
+            print(chunk, end="", flush=True)
+            wrote_text = True
+        result = stream.result
+        if result is None:
+            raise RuntimeError("Generation stream ended without a final result")
+        if wrote_text:
+            print()
+        else:
+            print("(empty response)")
+        print(
+            f"\nPrompt tokens: {result.prompt_tokens} | "
+            f"Generated tokens: {result.generated_tokens} | "
+            f"Finish reason: {result.finish_reason}"
+        )
+        return 0
+    except (KeyboardInterrupt, EOFError):
+        print("\nInput cancelled.", file=sys.stderr)
+        return 130
+    except Exception as exc:
+        print(f"Error: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
