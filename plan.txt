@@ -1,0 +1,38 @@
+goal : learn principles of "building an inference engine
+"nerona" inference engine titled where I can actually chat/talk with the models in single context window with support for these models:-
+
+lms:-
+Qwen3.5-0.8B (normal hybrid architecture)
+LFM2.5-350M (extreme hybrid edge inference)
+huihui-ai/Huihui-MoE-0.8B-2E(mini moe)
+
+audio models:-
+ibm-granite/granite-speech-5.0-470m-turboctc (beginner voice model)
+Qwen/Qwen3-ASR-0.6B-hf (advanced voice model)
+
+a. pure pytorch, no huggingface transformers. load weights manually. 
+b. use "https://github.com/marcelroed/gigatoken" for tokenization. (stronger alternative)
+c. use "https://github.com/ai-dynamo/aiperf" + DAG for benchmarking natively. (great help to prove credibility)
+d. integrate with nvidia-dynamo "https://docs.nvidia.com/dynamo/advanced-customizations/writing-custom-backends/overview" (extremely critical for higher reach in the industry, even if easy)
+e. implement the experimental dynamo-sidecar "https://docs.nvidia.com/dynamo/knowledge-base/concepts/system-architecture/sidecar-backends" too. (legendary for novelty in few circles)
+f. for the language models, experiment and check if a. deepseek-mla b. dsa c. csa/hca can be implemented anywhere in the dense-kv-based transformer layers. (testing and exploration purpose with flags in cli)
+g. main engine attention backends can be selected in flags : paged attention, radix attention. extra famous attention backends available.
+h. implement normal flags for an inference engine : gpu memory utilization, max output limit, context window, offloading, thinking on/off etc. only minimal possible ones.
+i. print per-kv/intermediate-state bytes for selected model
+j. everything on rtx 2050 4gb locally ONLY. no quantization implementation.
+
+whatever got missed in this engine which typically should be present, I will refer to sgl/vllm's mechanism.
+
+I am interested in both "Production inference engineering" and "Inference optimization engineering", just not writing kernels.
+
+today : 20th dec 2026. deadline : 31st december 2026.
+
+extra ideas for later exploration:-
+1. weight-loading and parallel-layer processing.
+2. huihui-ai/Huihui-Qwen3.5-0.8B-abliterated(little abliteration testing)
+3. skip some kv layers + loop existing ones : same kv cache + better quality
+4. KV cache runner "https://github.com/ai-dynamo/kvcr" implement after dynamo and offloading has been implemented
+5. mHC
+6. RSI
+7. weight syncing : two weight into one, how to mix two tensors?
+8. offloop : layer load/deload JIT for bigger models when needed to prefill/decode it

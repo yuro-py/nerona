@@ -1,0 +1,5 @@
+# compulsory per model
+1. use gigatoken only
+2. manual non-transformers weight loading using pytorch
+3. no hardcoded user prompts
+4. no hardcoded max output length
