@@ -1,0 +1,36 @@
+# Core
+torch
+torchvision
+torchaudio
+safetensors
+huggingface-hub
+tokenizers
+numpy
+scipy
+einops
+sentencepiece
+protobuf
+
+# Audio
+soundfile
+librosa
+sounddevice
+jiwer
+
+# Runtime / API
+fastapi
+uvicorn[standard]
+pydantic
+httpx
+orjson
+websockets
+
+# Development / profiling
+pytest
+pytest-cov
+ruff
+mypy
+ipython
+jupyterlab
+matplotlib
+tensorboard
