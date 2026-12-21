@@ -144,6 +144,7 @@ def load_safetensors(
     on_tensor: Callable[[str, torch.Tensor], None] | None = None,
     preserve_dtype: Callable[[str, torch.Tensor], bool] | None = None,
     key_filter: Callable[[str], bool] | None = None,
+    max_memory_bytes: int | None = None,
 ) -> dict[str, torch.Tensor]:
     """Load all shards into a state-dict-like mapping.
 
@@ -160,6 +161,11 @@ def load_safetensors(
     retaining the complete checkpoint in this function's returned dictionary. In
     that mode an empty dict is returned. Duplicate keys across shards are always
     rejected.
+
+    ``max_memory_bytes``, when provided, caps the cumulative target storage of
+    accepted tensors. The check happens before each tensor is moved to the target
+    device, and raises ``MemoryError`` if the next tensor would exceed the cap.
+    Filtered-out keys do not count toward the cap.
     """
     snapshot = resolve_snapshot(model, hub)
     shards = _safetensors_files(snapshot)
@@ -181,9 +187,15 @@ def load_safetensors(
         raise TypeError("preserve_dtype must be callable or None")
     if key_filter is not None and not callable(key_filter):
         raise TypeError("key_filter must be callable or None")
+    if max_memory_bytes is not None:
+        if isinstance(max_memory_bytes, bool) or not isinstance(max_memory_bytes, int):
+            raise TypeError("max_memory_bytes must be an integer or None")
+        if max_memory_bytes < 0:
+            raise ValueError("max_memory_bytes must be >= 0")
 
     state: dict[str, torch.Tensor] = {}
     seen: set[str] = set()
+    loaded_bytes = 0
     for shard in shards:
         with safe_open(str(shard), framework="pt", device="cpu") as tensors:
             for key in tensors.keys():
@@ -200,6 +212,18 @@ def load_safetensors(
                     and (preserve_dtype is None or not preserve_dtype(key, tensor))
                 ):
                     tensor = tensor.to(dtype=dtype)
+                tensor_bytes = tensor.numel() * tensor.element_size()
+                if (
+                    max_memory_bytes is not None
+                    and loaded_bytes + tensor_bytes > max_memory_bytes
+                ):
+                    raise MemoryError(
+                        "Checkpoint exceeds available memory budget: "
+                        f"loading {key!r} requires at least "
+                        f"{loaded_bytes + tensor_bytes:,} bytes, but the budget "
+                        f"allows {max_memory_bytes:,} bytes"
+                    )
+                loaded_bytes += tensor_bytes
                 tensor = tensor.to(device=target)
 
                 if on_tensor is not None:

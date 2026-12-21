@@ -15,7 +15,6 @@ htmlcov/
 
 # Model weights and datasets
 weights/
-models/
 datasets/
 *.safetensors
 *.pt

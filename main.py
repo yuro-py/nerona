@@ -35,12 +35,25 @@ import torch
 
 from engine.generation import generate_stream
 from engine.loader import find_cached_checkpoints, read_config, resolve_snapshot
-from engine.memory import estimate_memory, format_bytes, print_estimate
+from engine.memory import (
+    GPU_MEMORY_UTILIZATION_DEFAULT,
+    GPU_MEMORY_UTILIZATION_MAX,
+    GPU_MEMORY_UTILIZATION_MIN,
+    GpuMemoryBudget,
+    estimate_memory,
+    format_bytes,
+    get_gpu_memory_budget,
+    print_estimate,
+)
 from engine.tokenizer import NeronaTokenizer
-
 
 MODEL_PACKAGE = "models"
 DEFAULT_DTYPE = torch.float16
+GPU_MEMORY_UTILIZATION_PROMPT = (
+    f"GPU memory utilization ({GPU_MEMORY_UTILIZATION_MIN}-"
+    f"{GPU_MEMORY_UTILIZATION_MAX}%) "
+    f"[default: {GPU_MEMORY_UTILIZATION_DEFAULT}]:"
+)
 
 
 @dataclass
@@ -171,6 +184,44 @@ def _ask_positive_int(label: str) -> int:
         return number
 
 
+def _ask_gpu_memory_utilization() -> int:
+    while True:
+        value = input(GPU_MEMORY_UTILIZATION_PROMPT).strip()
+        if value == "":
+            return GPU_MEMORY_UTILIZATION_DEFAULT
+        if not (value.isascii() and value.isdigit()):
+            print(
+                f"Please enter an integer between {GPU_MEMORY_UTILIZATION_MIN} "
+                f"and {GPU_MEMORY_UTILIZATION_MAX}."
+            )
+            continue
+        percent = int(value)
+        if GPU_MEMORY_UTILIZATION_MIN <= percent <= GPU_MEMORY_UTILIZATION_MAX:
+            return percent
+        print(
+            f"Please enter an integer between {GPU_MEMORY_UTILIZATION_MIN} "
+            f"and {GPU_MEMORY_UTILIZATION_MAX}."
+        )
+
+
+def _print_gpu_memory_budget(budget: GpuMemoryBudget) -> None:
+    print(f"GPU memory utilization: {budget.utilization_percent}%")
+    print(f"GPU total VRAM: {format_bytes(budget.total_bytes)}")
+    print(f"GPU memory occupied: {format_bytes(budget.occupied_bytes)}")
+    print(f"GPU memory budget: {format_bytes(budget.budget_bytes)}")
+    print(f"GPU memory available: {format_bytes(budget.available_bytes)}")
+
+
+def _model_memory_bytes(model: torch.nn.Module) -> int:
+    total = sum(
+        tensor.numel() * tensor.element_size() for tensor in model.parameters()
+    )
+    total += sum(
+        tensor.numel() * tensor.element_size() for tensor in model.buffers()
+    )
+    return total
+
+
 def _collect_token_ids(value: Any, target: set[int]) -> None:
     if value is None:
         return
@@ -241,19 +292,56 @@ def main() -> int:
         cached = find_cached_checkpoints()
         cached_ids = {checkpoint.model_id for checkpoint in cached}
         plugin = _choose_model(plugins, cached_ids)
+        utilization_percent = _ask_gpu_memory_utilization()
 
         snapshot = resolve_snapshot(plugin.model_id)
         config = read_config(snapshot)
         tokenizer = NeronaTokenizer.from_snapshot(snapshot)
 
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        gpu_budget: GpuMemoryBudget | None = None
+        if device.type == "cuda":
+            gpu_budget = get_gpu_memory_budget(device, utilization_percent)
+            _print_gpu_memory_budget(gpu_budget)
+            if gpu_budget.available_bytes <= 0:
+                print(
+                    f"Error: requested GPU memory utilization "
+                    f"{utilization_percent}% provides a budget of "
+                    f"{format_bytes(gpu_budget.budget_bytes)}, but "
+                    f"{format_bytes(gpu_budget.occupied_bytes)} is already occupied; "
+                    "no memory remains for the model.",
+                    file=sys.stderr,
+                )
+                return 1
+        else:
+            print(
+                f"GPU memory utilization: {utilization_percent}% "
+                "(skipped: CUDA is not available)"
+            )
+
         print(
             f"Loading {plugin.model_id} from {snapshot} "
             f"on {_cuda_description(device)} with dtype {DEFAULT_DTYPE}..."
         )
-        model = plugin.model_class.from_pretrained(
-            snapshot, device=device, dtype=DEFAULT_DTYPE
-        )
+        try:
+            load_kwargs = (
+                {"max_memory_bytes": gpu_budget.available_bytes}
+                if gpu_budget is not None
+                else {}
+            )
+            model = plugin.model_class.from_pretrained(
+                snapshot, device=device, dtype=DEFAULT_DTYPE, **load_kwargs
+            )
+        except (MemoryError, torch.cuda.OutOfMemoryError) as exc:
+            if gpu_budget is not None:
+                print(
+                    f"Error: requested GPU memory utilization "
+                    f"{utilization_percent}% cannot accommodate model loading: {exc}",
+                    file=sys.stderr,
+                )
+            else:
+                print(f"Error: model loading ran out of memory: {exc}", file=sys.stderr)
+            return 1
 
         prompt = _ask_nonempty_text("Prompt: ")
         thinking = False
@@ -288,6 +376,30 @@ def main() -> int:
         )
         print_estimate(estimate)
 
+        if gpu_budget is not None:
+            model_weight_bytes = _model_memory_bytes(model)
+            required_bytes = model_weight_bytes + estimate.total_bytes
+            if required_bytes > gpu_budget.available_bytes:
+                print(
+                    f"Error: requested GPU memory utilization "
+                    f"{utilization_percent}% cannot accommodate the model and "
+                    f"workload: model weights {format_bytes(model_weight_bytes)} + "
+                    f"workload {format_bytes(estimate.total_bytes)} = "
+                    f"{format_bytes(required_bytes)}, but only "
+                    f"{format_bytes(gpu_budget.available_bytes)} is available after "
+                    f"{format_bytes(gpu_budget.occupied_bytes)} already occupied "
+                    f"under the {utilization_percent}% budget.",
+                    file=sys.stderr,
+                )
+                return 1
+            print(
+                f"GPU memory check: model {format_bytes(model_weight_bytes)} + "
+                f"workload {format_bytes(estimate.total_bytes)} = "
+                f"{format_bytes(required_bytes)} <= "
+                f"{format_bytes(gpu_budget.available_bytes)} available "
+                f"at {utilization_percent}%"
+            )
+
         eos_ids = _config_eos_ids(config)
         if tokenizer.eos_token_id is not None:
             eos_ids.add(int(tokenizer.eos_token_id))
@@ -321,6 +433,12 @@ def main() -> int:
     except (KeyboardInterrupt, EOFError):
         print("\nInput cancelled.", file=sys.stderr)
         return 130
+    except torch.cuda.OutOfMemoryError as exc:
+        print(
+            f"Error: GPU ran out of memory during inference: {exc}",
+            file=sys.stderr,
+        )
+        return 1
     except Exception as exc:
         print(f"Error: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1

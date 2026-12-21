@@ -41,6 +41,89 @@ from typing import Any, Mapping
 
 import torch
 
+GPU_MEMORY_UTILIZATION_MIN = 20
+GPU_MEMORY_UTILIZATION_MAX = 95
+GPU_MEMORY_UTILIZATION_DEFAULT = 80
+
+
+@dataclass(frozen=True)
+class GpuMemoryBudget:
+    total_bytes: int
+    free_bytes: int
+    occupied_bytes: int
+    utilization_percent: int
+    budget_bytes: int
+    available_bytes: int
+
+
+def _validate_utilization_percent(utilization_percent: int) -> None:
+    if isinstance(utilization_percent, bool) or not isinstance(utilization_percent, int):
+        raise TypeError("utilization_percent must be an integer")
+    if not (
+        GPU_MEMORY_UTILIZATION_MIN
+        <= utilization_percent
+        <= GPU_MEMORY_UTILIZATION_MAX
+    ):
+        raise ValueError(
+            "utilization_percent must be between "
+            f"{GPU_MEMORY_UTILIZATION_MIN} and {GPU_MEMORY_UTILIZATION_MAX}"
+        )
+
+
+def calculate_gpu_memory_budget(
+    total_bytes: int,
+    free_bytes: int,
+    utilization_percent: int,
+) -> GpuMemoryBudget:
+    """Calculate a process memory budget while respecting current GPU usage.
+
+    ``occupied_bytes`` is derived from total minus currently free device memory,
+    so memory used by other processes (and any existing CUDA context allocations)
+    reduces the capacity available under the requested utilization percentage.
+    """
+    _validate_utilization_percent(utilization_percent)
+    if isinstance(total_bytes, bool) or not isinstance(total_bytes, int) or total_bytes <= 0:
+        raise ValueError("total_bytes must be a positive integer")
+    if isinstance(free_bytes, bool) or not isinstance(free_bytes, int):
+        raise TypeError("free_bytes must be an integer")
+    if free_bytes < 0 or free_bytes > total_bytes:
+        raise ValueError("free_bytes must be between 0 and total_bytes")
+
+    occupied_bytes = total_bytes - free_bytes
+    budget_bytes = (total_bytes * utilization_percent) // 100
+    available_bytes = max(0, budget_bytes - occupied_bytes)
+    return GpuMemoryBudget(
+        total_bytes=total_bytes,
+        free_bytes=free_bytes,
+        occupied_bytes=occupied_bytes,
+        utilization_percent=utilization_percent,
+        budget_bytes=budget_bytes,
+        available_bytes=available_bytes,
+    )
+
+
+def get_gpu_memory_budget(
+    device: str | torch.device = "cuda",
+    utilization_percent: int = GPU_MEMORY_UTILIZATION_DEFAULT,
+) -> GpuMemoryBudget:
+    """Query the selected CUDA device and calculate its memory budget."""
+    _validate_utilization_percent(utilization_percent)
+    if not torch.cuda.is_available():
+        raise RuntimeError("CUDA is not available; cannot calculate a GPU memory budget")
+    target = torch.device(device)
+    if target.type != "cuda":
+        raise ValueError(f"GPU memory budget requires a CUDA device, got {target}")
+    index = target.index
+    if index is None:
+        index = torch.cuda.current_device()
+    total_bytes = int(torch.cuda.get_device_properties(index).total_memory)
+    free_bytes, _ = torch.cuda.mem_get_info(index)
+    return calculate_gpu_memory_budget(
+        total_bytes,
+        int(free_bytes),
+        utilization_percent,
+    )
+
 
 @dataclass(frozen=True)
 class MemoryEstimate:
