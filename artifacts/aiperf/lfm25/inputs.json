@@ -1,0 +1,42 @@
+{
+  "data": [
+    {
+      "session_id": "a02af9b6-aa7f-4efa-8d4f-553e66f4e1a0",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " with quarrels talk and tailors CHAMBERLAIN Im glad tis there Now I would pray our monsieurs To think an English courtier may be wise And"
+            }
+          ],
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_completion_tokens": 16,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "492b36a8-c4b2-4e5a-b767-f534b4079e10",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " that he speaks HERMIONE Theres some ill planet reigns I must be patient till the heavens look With an aspect more favourable Good my lords I am"
+            }
+          ],
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_completion_tokens": 16,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    }
+  ]
+}
