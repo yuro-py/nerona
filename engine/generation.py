@@ -19,6 +19,13 @@ Finish reasons are:
 Terminating EOS/stop tokens are not included in ``token_ids`` or
 ``generated_tokens``.
 
+Minimum output length:
+  - ``min_new_tokens`` (default ``0``) suppresses all supplied EOS and stop
+    token IDs from sampling until that many new tokens have been generated.
+  - Once ``min_new_tokens`` tokens have been accepted, normal EOS/stop
+    classification is restored. It counts generated tokens only, never prompt
+    tokens.
+
 Streaming decode:
   - ``generate(..., on_text=callback)`` invokes ``callback`` with decoded text
     deltas as tokens are accepted, then returns the final ``GenerationResult``.
@@ -202,6 +209,22 @@ def _token_id_set(value: Any) -> set[int]:
         raise TypeError("Token ID sets must be an int or iterable of ints") from exc
 
 
+def _suppress_token_ids(
+    logits: torch.Tensor,
+    token_ids: set[int],
+) -> torch.Tensor:
+    """Return logits with ``token_ids`` masked out of sampling."""
+    if not token_ids:
+        return logits
+    vocab_size = logits.shape[-1]
+    suppressed = [token_id for token_id in token_ids if 0 <= token_id < vocab_size]
+    if not suppressed:
+        return logits
+    masked = logits.clone()
+    masked[..., suppressed] = float("-inf")
+    return masked
+
+
 def _forward_capabilities(
     model: torch.nn.Module,
 ) -> tuple[Callable[..., Any], bool, bool]:
@@ -222,6 +245,7 @@ def _prepare_generation(
     prompt: str,
     *,
     max_new_tokens: int,
+    min_new_tokens: int,
     device: str | torch.device | None,
     temperature: float,
     top_k: int | None,
@@ -232,6 +256,17 @@ def _prepare_generation(
 ) -> tuple[torch.Tensor, int, set[int], set[int]]:
     if not isinstance(max_new_tokens, int) or max_new_tokens < 0:
         raise ValueError("max_new_tokens must be an integer >= 0")
+    if (
+        isinstance(min_new_tokens, bool)
+        or not isinstance(min_new_tokens, int)
+        or min_new_tokens < 0
+    ):
+        raise ValueError("min_new_tokens must be an integer >= 0")
+    if min_new_tokens > max_new_tokens:
+        raise ValueError(
+            "min_new_tokens must not exceed max_new_tokens "
+            f"({min_new_tokens} > {max_new_tokens})"
+        )
     if not 0 <= top_p <= 1:
         raise ValueError("top_p must be in [0, 1]")
     if temperature < 0:
@@ -276,6 +311,7 @@ def _iter_generated_token_ids(
     input_ids: torch.Tensor,
     *,
     max_new_tokens: int,
+    min_new_tokens: int,
     temperature: float,
     top_k: int | None,
     top_p: float,
@@ -287,7 +323,12 @@ def _iter_generated_token_ids(
     if max_new_tokens == 0:
         return "length"
 
-    def pick_next(logits: torch.Tensor) -> int:
+    suppressing_ids = bool(eos_ids or stop_ids)
+    suppress_ids = eos_ids | stop_ids
+
+    def pick_next(logits: torch.Tensor, generated: int) -> int:
+        if generated < min_new_tokens and suppressing_ids:
+            logits = _suppress_token_ids(logits, suppress_ids)
         sampled = _sample(
             logits,
             temperature=temperature,
@@ -309,7 +350,7 @@ def _iter_generated_token_ids(
             logits, state = nerona_step(input_ids, state=None)
             logits = _last_token_logits(logits)
             for step in range(max_new_tokens):
-                next_id = pick_next(logits)
+                next_id = pick_next(logits, step)
                 reason = classify(next_id)
                 if reason is not None:
                     return reason
@@ -324,7 +365,7 @@ def _iter_generated_token_ids(
             for step in range(max_new_tokens):
                 logits, _ = nerona_step(current_ids, state=None)
                 logits = _last_token_logits(logits)
-                next_id = pick_next(logits)
+                next_id = pick_next(logits, step)
                 reason = classify(next_id)
                 if reason is not None:
                     return reason
@@ -361,7 +402,7 @@ def _iter_generated_token_ids(
         logits = _last_token_logits(output)
 
     for step in range(max_new_tokens):
-        next_id = pick_next(logits)
+        next_id = pick_next(logits, step)
         reason = classify(next_id)
         if reason is not None:
             return reason
@@ -466,6 +507,7 @@ def generate(
     prompt: str,
     *,
     max_new_tokens: int = 128,
+    min_new_tokens: int = 0,
     device: str | torch.device | None = None,
     temperature: float = 0.7,
     top_k: int | None = 50,
@@ -484,6 +526,7 @@ def generate(
         tokenizer,
         prompt,
         max_new_tokens=max_new_tokens,
+        min_new_tokens=min_new_tokens,
         device=device,
         temperature=temperature,
         top_k=top_k,
@@ -496,6 +539,7 @@ def generate(
         model,
         input_ids,
         max_new_tokens=max_new_tokens,
+        min_new_tokens=min_new_tokens,
         temperature=temperature,
         top_k=top_k,
         top_p=top_p,
@@ -518,6 +562,7 @@ def generate_stream(
     prompt: str,
     *,
     max_new_tokens: int = 128,
+    min_new_tokens: int = 0,
     device: str | torch.device | None = None,
     temperature: float = 0.7,
     top_k: int | None = 50,
@@ -538,6 +583,7 @@ def generate_stream(
         tokenizer,
         prompt,
         max_new_tokens=max_new_tokens,
+        min_new_tokens=min_new_tokens,
         device=device,
         temperature=temperature,
         top_k=top_k,
@@ -550,6 +596,7 @@ def generate_stream(
         model,
         input_ids,
         max_new_tokens=max_new_tokens,
+        min_new_tokens=min_new_tokens,
         temperature=temperature,
         top_k=top_k,
         top_p=top_p,

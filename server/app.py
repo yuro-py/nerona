@@ -27,6 +27,7 @@ from engine.memory import (
 )
 from main import discover_plugins
 from server.openai_api import (
+    DEFAULT_MIN_NEW_TOKENS,
     NeronaModelManager,
     OpenAIAPIError,
     OpenAIService,
@@ -93,6 +94,7 @@ def create_app(
     manager: NeronaModelManager | None = None,
     model: str | None = None,
     gpu_memory_utilization: int | None = None,
+    min_new_tokens: int | None = None,
     device: str | torch.device | None = None,
     dtype: str | torch.dtype | None = None,
     plugins: dict | None = None,
@@ -123,6 +125,14 @@ def create_app(
                     GPU_MEMORY_UTILIZATION_DEFAULT,
                 )
             )
+            selected_min_new_tokens = (
+                min_new_tokens
+                if min_new_tokens is not None
+                else _env_int(
+                    "NERONA_MIN_NEW_TOKENS",
+                    DEFAULT_MIN_NEW_TOKENS,
+                )
+            )
             selected_device = device
             if selected_device is None:
                 selected_device = os.getenv("NERONA_DEVICE") or None
@@ -136,8 +146,11 @@ def create_app(
                 device=selected_device,
                 dtype=_parse_dtype(selected_dtype),
                 gpu_memory_utilization=utilization,
+                min_new_tokens=selected_min_new_tokens,
             )
-        service = OpenAIService(manager)
+            service = OpenAIService(manager)
+        else:
+            service = OpenAIService(manager, min_new_tokens=min_new_tokens)
 
     active_manager = service.manager
 
@@ -251,6 +264,16 @@ def _build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--min-new-tokens",
+        type=int,
+        default=_env_int("NERONA_MIN_NEW_TOKENS", DEFAULT_MIN_NEW_TOKENS),
+        help=(
+            "minimum completion tokens to generate before EOS/stop tokens may "
+            f"end generation (default: {DEFAULT_MIN_NEW_TOKENS} or "
+            "NERONA_MIN_NEW_TOKENS)"
+        ),
+    )
+    parser.add_argument(
         "--device",
         default=os.getenv("NERONA_DEVICE") or None,
         help="torch device such as cuda, cuda:0, or cpu (default: auto)",
@@ -284,10 +307,13 @@ def main(argv: list[str] | None = None) -> int:
             f"--gpu-memory-utilization must be between "
             f"{GPU_MEMORY_UTILIZATION_MIN} and {GPU_MEMORY_UTILIZATION_MAX}"
         )
+    if args.min_new_tokens < 0:
+        parser.error("--min-new-tokens must be >= 0")
     try:
         application = create_app(
             model=args.model,
             gpu_memory_utilization=args.gpu_memory_utilization,
+            min_new_tokens=args.min_new_tokens,
             device=args.device,
             dtype=args.dtype,
         )

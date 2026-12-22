@@ -1,0 +1,1904 @@
+{
+  "data": [
+    {
+      "session_id": "9449132e-ec23-40fa-bff3-dfca93cc089f",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " are as fond of grief as of your child CONSTANCE Grief fills the room up of my absent child Lies in his bed walks up and down with me P"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "739011f5-e964-4b16-a749-e4cd5003367d",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " his majesty MACDUFF Approach the chamber and destroy your sight With a new Gorgon Do not bid me speak See and then speak yourselves Exeunt"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "6cc108fa-4ec2-4f93-b052-5440ca060b55",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " O Gods will Much better She neer had known pomp thought be temporal Yet if that quarrel Fortune do divorce It from the bearer tis a sufferance panging"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "f8e8da4f-1a93-4454-b9d5-b40360c4832f",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " ARCHBISHOP Then take my Lord of Westmoreland this schedule For this contains our general grievances Each several article herein redressd All members of our cause"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "0b422b61-1da5-481a-ae33-10761f0fddc4",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "ARD What would you have my weapon little lord YORK I would that I might thank you as you call me RICHARD How YORK Little PRINCE My lord"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "9a6dbaa1-532e-4c32-a73c-b4cf8307df53",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "ack and his commonweals Holla What storm is this Enter Chiron and Demetrius braving DEMETRIUS Chiron thy years wants wit thy"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "42ea5abd-0024-4807-95c9-d55bbb5d34e8",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " our suit or no Your brothers son shall never reign our king But we will plant some other in the throne To the disgrace and downfall of your house And in this"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "3c86e1a0-50a3-4c57-b8d0-b95d6e7a0da3",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " it that we have seen better days And have with holy bell been knolled to church And sat at good mens feasts and wiped our eyes Of drops that"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "9ec9b5ae-be8b-4161-a617-0238009d356b",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "ry Exeunt all but King Henry and Exeter KING HENRY Here at the palace will I rest a while Cousin of Exeter what thinks your"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "45d721cd-9551-42f4-86ac-067f1393922f",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " of youth Falstaff that old whitebearded SatanFALSTAFF My lord the man I know PRINCE I know thou dost FALSTAFF But"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "50d42f0a-0f4f-4004-bbc8-2140d9cd2065",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "erriment hath made thee jealous Exeunt all but Hortensio HORTENSIO Well Petruchio this has put me in heart Have to my widow"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "03fdfe12-0faa-4019-8695-94c713ff5403",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " Egypt Might be my question ANTONY How intend you practised CAESAR You may be pleased to catch at mine intent By what did here befall me"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "3c8f9519-26ac-4d98-a62c-89dd35026080",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " half comes to the general state Which humbleness may drive unto a fine PORTIA Ay for the state not for Antonio SHYLOCK Nay take my life and"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "33581bce-0a6b-475e-82f6-5569377219f6",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " And trust me love in my eye so do you Dry sorrow drinks our blood Adieu adieu Exit below JULIET O Fortune Fortune All men call thee f"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "36580d2e-9c3f-458b-b27c-467be8ecc78c",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " Nurse And you must needs bestow her funeral The fields are near and you are gallant grooms This done see that you take no longer days But send the"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "2565a9af-9349-4d2c-86f3-17f7517f4f30",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " Whats the matter AENEAS My lord I scarce have leisure to salute you My matter is so rash There is at hand Paris your brother and Deiphobus"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "d79d5a41-76e9-485d-b94e-7098d4124c4e",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "AS By Priam and the general state of Troy They are at hand and ready to effect it TROILUS How my achievements mock me I will go meet"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "1492e043-24a5-4df2-a968-4b4c104cc5be",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "ars never traind To offices of tender courtesy We all expect a gentle answer Jew SHYLOCK I have possessd your Grace of what I purpose And by our"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "bcfa0606-7a12-41cc-8245-090bf6aa6810",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " pate GRUMIO My master is grown quarrelsome I should knock you first And then I know after who comes by the worst PETRUCHIO Will it"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "0a110f1d-9487-4a63-8a48-622a9dc2b162",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " And the like tender of our love we make To rest without a spot for evermore PRINCE HENRY I have a kind soul that would give you"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "8ea0cf64-dc72-4430-a096-d57beb31aed5",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " you had brought her hither To have blessd mine eyes with her PERICLES We cannot but obey The powers above us Could I rage and roar As doth"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "f52c47ea-287e-4ace-a2e5-ada677fd7ec2",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " in the farthest east begin to draw The shady curtains from Auroras bed Away from light steals home my heavy son And private in his chamber pens himself Shuts"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "6287e217-ddf9-4c1a-8d8a-db9d52a2142b",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " repair if now thou not renewest Thou dost beguile the world unbless some mother For where is she so fair whose uneared womb Disdains the"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "4a5bc706-4f19-42f3-ab4c-81d669fb5848",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " HOST Thourt an emperorCaesar Keiser and Pheazar I will entertain Bardolph He shall draw he shall tap Said I well bully Hector FALST"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "8bf99ab8-dbc4-45b8-8332-a16e06b2617f",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " fine PORTIA Ay for the state not for Antonio SHYLOCK Nay take my life and all pardon not that You take my house when you do take the prop"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "092d5a98-42bb-4d97-925d-28fa08287a0e",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " hither boy ask me this slave in French What is his name BOY coutez Comment tesvous appel FRENCH SOLDIER Monsieur le Fer BOY He"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "a1732805-0b4c-4299-85ee-a95e63152144",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " with their wives and then give them great meals of beef and iron and steel they will eat like wolves and fight like devils ORLEANS Ay but these English"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "942f03ba-396f-4dbd-850c-e903eb4179ef",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " in the end being rescued I have seen Him caper upright like a wild Morisco Shaking the bloody darts as he his bells Full often like a sh"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "e685e0b0-e5cb-45d4-834f-43777664e3fc",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " then my best blood turn To an infected jelly and my name Be yokd with his that did betray the Best Turn then my freshest reputation to A savour"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "90618dd4-17c9-4a5f-bc93-a37769060258",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " him hither MARTIUS Let him alone He did inform the truth But for our gentlemen The common filea plague Tribunes for them The mouse neer sh"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "c76f9e2e-90a4-4b0f-868d-b45933312f12",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "8 Shall I compare thee to a summers day Thou art more lovely and more temperate Rough winds do shake the darling buds of MayAnd summers lease hath all too"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "7c8b35e4-c4f3-44e6-b78c-fcc00ba833fb",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " it answerd What if my house be troubled with a rat And I be pleasd to give ten thousand ducats To have it band What are you answer"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "52448365-2d84-41ff-af13-8996ec3388a5",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " bond ANTONIO Most heartily I do beseech the court To give the judgment PORTIA Why then thus it is You must prepare your bosom for"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "75a83474-8484-4841-b4b1-9de5d10afbe7",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " us some gold good Timon Hast thou more TIMON Enough to make a whore forswear her trade And to make whores a bawd Hold up"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "53d3219f-80fd-4f04-a392-ee26b97cce36",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "ello Now do your duty throughly I advise you Imagine twere the right Vincentio BIONDELLO Tut fear not me TRANIO But hast thou done thy"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "6756918c-fbfe-41ec-89c4-6a35cf560f3b",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " act of hares are they not monsters TROILUS Are there such Such are not we Praise us as we are tasted allow us as we prove our"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "8b246b90-c86e-41b7-9100-70d94ba834b9",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " is and thou shalt have a licence to kill for a hundred lacking one DICK I desire no more CADE And to speak truth thou deservest no less"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "3658246e-4f5e-4b8a-8f97-21ee423fe6d7",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " case Not that I am afraid to die but that my offences being many I would repent out the remainder of nature Let me live sir in a dungeon i the stocks"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "c800da82-41e6-402e-9b77-5e8f254bc17b",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " a birth indeed Which throes thee much to yield ANTONIO Thus sir Although this lord of weak remembrance this Who shall be of as little memory When he"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "741a6fd9-3484-43cb-8c7c-f37b1b45e1a2",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " rolling eyes I saw a smith stand with his hammer thus The whilst his iron did on the anvil cool With open mouth swallowing a tailors news Who with his"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "a9671713-91f4-484f-b589-045103515809",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "ATHERINE So may he ever do and ever flourish When I shall dwell with worms and my poor name Banished the kingdom Patience is that letter I caused you"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "a9b5439c-e327-44c7-8f71-292dc68c2c68",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " have not given me medicines to make me love him Ill be hanged It could not be else I have drunk medicines Poins Hal A plague upon you both Bard"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "1b040f6c-4070-40f2-b49e-93321034a32e",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " mercy you may worst Of all this table say so CROMWELL Why my lord GARDINER Do not I know you for a favourer Of this"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "69336d99-659f-45f9-911f-a3103d379021",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " Regent of loverhymes lord of folded arms Th anointed sovereign of sighs and groans Liege of all loiterers and malcontents Dread prince"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "253a1b3c-00a5-40e3-a435-8b9ab6320c65",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " country is In thy best robes uncoverd on the bier Thou shalt be borne to that same ancient vault Where all the kindred of the Capulets lie"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "9e9fcea9-16ce-4d70-a757-46209ea8b4cb",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " To pass assurance of a dower in marriage Twixt me and one Baptistas daughter here In all these circumstances Ill instruct you Go with me to clothe"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "3c9c9854-40fa-46b0-b869-36b278b52264",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " worthier than himself Here tend the savage strangeness he puts on Disguise the holy strength of their command And underwrite in an observing kind His humorous predomin"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "e8470828-0b3a-470d-ae3a-f825da873163",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " not many that do fear In deep of night to walk by this Hernes oak But what of this MISTRESS FORD Marry this is our device That"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "3d57a698-48a7-4fcf-83de-e1cb486416af",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " war and lechery confound all Exit AGAMEMNON Where is Achilles PATROCLUS Within his tent but illdisposd my lord AGAMEM"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "dad51a39-e436-4f87-8c67-06279519099a",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " pursue him ere the writs go forth What says Lord Warwick Shall we after them WARWICK After them Nay before them if we can Now by my hand lords"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "67999135-9580-4cc0-8922-4f84403d8354",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " dear friend All losses are restored and sorrows end 31 Thy bosom is endeared with all hearts Which I by lacking have supposed dead And there reign"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "bd59d39f-a78a-491d-890e-272e96e89a13",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " took alive Make it so known AGRIPPA Caesar I shall Exit CAESAR The time of universal peace is near Prove this a prosprous day the th"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "96dab3d3-49d9-4094-8732-bc7b22fc84a6",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " have done your foolishness And tell me how thou hast disposd thy charge DROMIO OF EPHESUS My charge was but to fetch you from the"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "d004d6a0-5b36-43d0-817e-52f79457ce7e",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " pith and livelihood And trembling in her passion calls it balm Earths sovereign salve to do a goddess good 28 Being so enragd desire"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "a97a6241-3453-4d6d-9c6d-cb507b4ca382",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " my lord DUKE And also I think thou art not ignorant How she opposes her against my will PROTEUS She did my lord when Valentine was here DUKE"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "50e2c262-d389-4f1f-9532-0cda5d6ac202",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "BWEB Cobweb BOTTOM I shall desire you of more acquaintance good Master Cobweb If I cut my finger I shall make bold with youYour name honest gentleman PE"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "eb3f777e-0999-4fc2-b0b1-755f6c50f921",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " whom he loves He bade me say somore than all the sceptres And those that bear them living LEONTES O my brother Good gentlemanthe wrongs"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "751eff8e-141f-4db4-9238-9aa053413a67",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " What master read you First resolve me that LUCENTIO I read that I profess The Art to Love BIANCA And may you prove sir master of your"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "76d2e581-7739-4b7b-988e-fb738d4f850d",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "RO You have put him down lady you have put him down BEATRICE So I would not he should do me my lord lest I should prove the mother of"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "ecef1fd0-6515-46c7-8dd8-d34d3063a468",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " heres company Enter Page Shallow Slender and Host HOST God bless thee bully doctor SHALLOW God save you Master Doctor Caius PAGE Now good Master Doctor S"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "94ddedd6-2c6e-4b7e-a0de-6618cf468baf",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " present hour Even for revenge mock my destruction This is AllSouls day fellow is it not SHERIFF It is BUCKINGHAM Why then AllSouls"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "56245814-d4e2-4311-9d75-6da683bd176b",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "ULT Come now your one thing MARINA What canst thou wish thine enemy to be BOULT Why I could wish him to be my master or rather my"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "1b71be4e-bd92-4929-b873-d540ffe8a390",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " letter Gives her a letter Pardon me madam I have unadvised Delivered you a paper that I should not This is the letter to your ladyship"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "1fe1f599-6bef-4912-8209-38efa9016005",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "asure but all will sure be well The general and his wife are talking of it And she speaks for you stoutly the Moor replies That he you hurt is of"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "dab45656-388d-4b05-8aa1-5ae6cdf3a5d7",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " boundeth in his pride Back to the strait that forced him on so fast In rage sent out recalled in rage being past Even so his sighs his sor"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "21c43dc9-b753-42a1-ac26-b8dbb58419a6",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " assembly FIRST CITIZEN I the great toe Why the great toe MENENIUS For that being one o th lowest basest poorest Of this most wise rebellion"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "338a65bd-8fa3-479b-96ea-85c4d87a7388",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " he What makes he here Did he ask for me Where remains he How parted he with thee And when shalt thou see him again Answer me in one word CELIA"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "27f0a73b-6c78-4089-b3c0-378c4908bbf2",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " in my heart not on my head Not decked with diamonds and Indian stones Not to be seen My crown is called content A crown it is that seldom kings enjoy"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "8d5029a5-f5ac-4270-bf81-4b29e9e13e73",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " she utters JAILER Make curtsy here your love comes Enter Wooer and Doctor come forward WOOER Pretty soul How do ye Thats a fine"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "4b0e0d3e-8446-48db-abaa-ace4588458c3",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " her fallow leas The darnel hemlock and rank fumitory Doth root upon while that the coulter rusts That should deracinate such sav"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "9190fe8e-8fa5-4b00-9761-fd443eb02f06",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " but they come not too late now DORCAS He hath promised you more than that or there be liars MOPSA He hath paid you all he promised"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "541ce169-1054-4a7f-b17f-d78b188b095f",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " careless hand of pride For some untuckd descended her sheavd hat Hanging her pale and pined cheek beside Some in her threaden fillet still did"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "3ad877f4-a21e-49cf-a6da-3e97083d2f15",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " more fit FIRST KNIGHT Contend not sir for we are gentlemen Have neither in our hearts nor outward eyes Envied the great nor shall the low despise PER"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "62914562-4a6b-45c3-946c-33d6d2a91980",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " all these poor forbiddings could not stay him He in the worst sense construes their denial The doors the wind the glove that did delay him He takes for"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "392fcf95-90ea-43f6-a49d-63b2fe05458c",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " high blood PRINCE Faith it does me though it discolours the complexion of my greatness to acknowledge it Doth it not show vilely in me to"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "a6d06c22-7308-4c5b-8b05-9884daea01a5",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "US I will my lord Exit BRUTUS It must be by his death and for my part I know no personal cause to spurn at him But for the"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "82006d2c-33a1-49ea-845a-11f3fdc7108e",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " holy Mary Butts theres knavery Let em alone and draw the curtain close We shall hear more anon Exeunt A council table brought in with chairs and stools"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "23d249dd-43c3-4ccb-9722-7c2e106ce173",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " within excellently if the hair were a thought browner and your gowns a most rare fashion i faith I saw the Duchess of Milans gown that they praise"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "f49e3756-c4c1-49ff-a152-daf19323c31d",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " ere night And then too late she will repent That thus dissembled her delight And twice desire ere it be day That which with scorn she put away What though she"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "2eb314f4-9972-4a84-98dd-b251963373cd",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " of such shame Wilt thou be glass wherein it shall discern Authority for sin warrant for blame To privilege dishonour in thy name Thou backst reproach against"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "fa5eaeb0-9613-4117-ba3a-d2d8fcfbe220",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "lais lequel je parle KING HENRY No faith ist not Kate but thy speaking of my tongue and I thine most trulyfalsely must needs be granted"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "3e5cebe8-b832-43b0-9cb0-9e1fbc5b2c04",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "UELLEN Sblood an arrant traitor as any is in the universal world or in France or in England GOWER How now sir you villain WILLIAMS"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "2749abfb-e284-4257-81cd-4791b065c7f3",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " I am giddy expectation whirls me round Thimaginary relish is so sweet That it enchants my sense what will it be When that the watry"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "fd78cb5a-f249-480a-805d-79772df94cef",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " my King With ruder terms such as my wit affords And overjoy of heart doth minister KING HENRY Her sight did ravish but her grace"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "42402bec-e09a-4e97-93b0-ab7fba6a69f7",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " Diomed keep this sleeve TROILUS O beauty where is thy faith ULYSSES My lord TROILUS I will be patient outwardly I"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "e69358b6-f14e-4084-a2f2-7391fd547924",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " ends And in their triumph die like fire and powder Which as they kiss consume The sweetest honey Is loathsome in his own deliciousness And in the taste"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "5f5e83b6-5c2c-4f2c-9c11-60970045ee9d",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " know their love JULIA I would I knew his mind LUCETTA Peruse this paper madam Gives her a letter JULIA To JuliaSay from whom L"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "60d51cae-d4d9-4d84-bb48-6fdffeec8653",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " wealth Ill share amongst you Wherever we shall meet for Timons sake Lets yet be fellows Lets shake our heads and say As twere a knell unto our"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "45c45a4c-c083-4abd-8745-92b18428c080",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " this disgrace Even so my sun one early morn did shine With all triumphant splendour on my brow But out alack he was but one hour mine The"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "57cb7771-b324-439d-9d54-f887190118ce",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " Wrath makes him deaf speak thou Northumberland NORTHUMBERLAND Hold Clifford do not honour him so much To prick thy finger though to wound his heart What valour"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "97e77d38-e890-4704-a3f0-0d7525718cc3",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " wondered at QUEEN MARGARET Thanks gentle Somerset Sweet Oxford thanks PRINCE EDWARD And take his thanks that yet hath nothing else Enter a Messenger MES"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "97d5192a-3664-4126-b36e-34147c9598a6",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " Titus sons Quintus and Martius AARON Come on my lords the better foot before Straight will I bring you to the loathsome pit Where I"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "95fecc17-9492-4b38-a95a-f76306102049",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " guarded How goes the field PRINCE The noble Scot Lord Douglas when he saw The fortune of the day quite turnd from him The noble Percy slain and all"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "4278b144-247c-4705-abdf-9cf84be32bb3",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "ES Sir tell not me of the Father I do fear colourable colours But to return to the verses did they please you Sir Nathaniel NATHANIEL Mar"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "0f3708f3-2ecf-41ff-8347-9348b6733d47",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " beauty still Attending on his golden pilgrimage But when from highmost pitch with weary car Like feeble age he reeleth from the day The eyes fore d"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "cd2951b0-0dee-41fb-91da-0b567a5049ea",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " how quaint an orator you are But all the honour Salisbury hath won Is that he was the lord ambassador Sent from a sort of tinkers to the King COMMON"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "7e4ce922-2856-49c4-a90c-9506c5015bfc",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " To any sovereign state throughout the world Your breath first kindled the dead coal of wars Between this chastisd kingdom and myself And brought in matter that should feed this"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "67ddaa3a-a3a1-421f-9d0b-03388c7fe131",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " gentle Guildenstern QUEEN Thanks Guildenstern and gentle Rosencrantz And I beseech you instantly to visit My too much changed son"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "8608a4fe-ed4c-4b50-9be2-96a84dc00081",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " confines purge you of your scum Have you a ruffian that will swear drink dance Revel the night rob murder and commit The oldest sins the newest kind of"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "88809a1c-fb3a-4814-9a7c-1240f770f040",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " Room in the Palace Enter Cleopatra Charmian Iras and Mardian CLEOPATRA Charmian CHARMIAN Madam CLEOPAT"
+            }
+          ],
+          "model": "Qwen/Qwen3.5-0.8B",
+          "stream": true,
+          "max_completion_tokens": 128,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    }
+  ]
+}

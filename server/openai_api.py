@@ -50,6 +50,7 @@ from server.schemas import (
 logger = logging.getLogger("nerona.server")
 
 DEFAULT_MAX_NEW_TOKENS = 128
+DEFAULT_MIN_NEW_TOKENS = 0
 DEFAULT_TEMPERATURE = 0.7
 DEFAULT_TOP_P = 0.9
 DEFAULT_TOP_K = 50
@@ -95,6 +96,7 @@ class PreparedRequest:
     prompt: str
     prompt_tokens: int
     max_new_tokens: int
+    min_new_tokens: int
     temperature: float
     top_p: float
     top_k: int | None
@@ -140,6 +142,14 @@ def _validate_utilization(value: int) -> int:
             "GPU memory utilization must be between "
             f"{GPU_MEMORY_UTILIZATION_MIN} and {GPU_MEMORY_UTILIZATION_MAX}"
         )
+    return value
+
+
+def _validate_min_new_tokens(value: int) -> int:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError("min_new_tokens must be an integer")
+    if value < 0:
+        raise ValueError("min_new_tokens must be >= 0")
     return value
 
 
@@ -663,6 +673,7 @@ class GenerationRun:
                     counting,
                     prepared.prompt,
                     max_new_tokens=prepared.max_new_tokens,
+                    min_new_tokens=prepared.min_new_tokens,
                     device=handle.device,
                     temperature=prepared.temperature,
                     top_k=prepared.top_k,
@@ -789,6 +800,7 @@ class NeronaModelManager:
         device: str | torch.device | None = None,
         dtype: torch.dtype | None = None,
         gpu_memory_utilization: int = GPU_MEMORY_UTILIZATION_DEFAULT,
+        min_new_tokens: int = DEFAULT_MIN_NEW_TOKENS,
         tokenizer_factory: Callable[[Path], Any] | None = None,
         snapshot_resolver: Callable[[str], Path] | None = None,
         config_reader: Callable[[Path], dict[str, Any]] | None = None,
@@ -810,6 +822,7 @@ class NeronaModelManager:
                 f"default model {self.default_model!r} is not in the model list"
             )
         self.gpu_memory_utilization = _validate_utilization(gpu_memory_utilization)
+        self.min_new_tokens = _validate_min_new_tokens(min_new_tokens)
         self.device = (
             torch.device(device)
             if device is not None
@@ -968,8 +981,37 @@ class NeronaModelManager:
 
 
 class OpenAIService:
-    def __init__(self, manager: NeronaModelManager) -> None:
+    def __init__(
+        self,
+        manager: NeronaModelManager,
+        *,
+        min_new_tokens: int | None = None,
+    ) -> None:
         self.manager = manager
+        self._min_new_tokens_override = (
+            None
+            if min_new_tokens is None
+            else _validate_min_new_tokens(min_new_tokens)
+        )
+
+    @property
+    def min_new_tokens(self) -> int:
+        if self._min_new_tokens_override is not None:
+            return self._min_new_tokens_override
+        return _validate_min_new_tokens(
+            getattr(self.manager, "min_new_tokens", DEFAULT_MIN_NEW_TOKENS)
+        )
+
+    def _validate_request_min_tokens(self, max_new_tokens: int) -> int:
+        min_new_tokens = self.min_new_tokens
+        if min_new_tokens > max_new_tokens:
+            raise OpenAIAPIError(
+                f"min_new_tokens ({min_new_tokens}) must not exceed the "
+                f"request's maximum completion tokens ({max_new_tokens})",
+                param="min_new_tokens",
+                code="invalid_min_new_tokens",
+            )
+        return min_new_tokens
 
     def list_models(self) -> list[ModelInfo]:
         return self.manager.list_models()
@@ -985,6 +1027,8 @@ class OpenAIService:
         return LockLease(self.manager.lock)
 
     def prepare_chat(self, request: ChatCompletionRequest) -> PreparedRequest:
+        max_new_tokens = request.output_tokens
+        min_new_tokens = self._validate_request_min_tokens(max_new_tokens)
         stop = _normalize_stop(request.stop)
         requested_thinking = _requested_thinking(request)
         handle = self.manager.ensure_loaded_locked(request.model)
@@ -995,7 +1039,8 @@ class OpenAIService:
         return self._prepare(
             handle,
             prompt,
-            max_new_tokens=request.output_tokens,
+            max_new_tokens=max_new_tokens,
+            min_new_tokens=min_new_tokens,
             temperature=request.temperature,
             top_p=request.top_p,
             top_k=request.top_k,
@@ -1023,13 +1068,16 @@ class OpenAIService:
                 param="prompt",
                 code="invalid_prompt",
             )
+        max_new_tokens = request.output_tokens
+        min_new_tokens = self._validate_request_min_tokens(max_new_tokens)
         stop = _normalize_stop(request.stop)
         handle = self.manager.ensure_loaded_locked(request.model)
         return [
             self._prepare(
                 handle,
                 prompt,
-                max_new_tokens=request.output_tokens,
+                max_new_tokens=max_new_tokens,
+                min_new_tokens=min_new_tokens,
                 temperature=request.temperature,
                 top_p=request.top_p,
                 top_k=request.top_k,
@@ -1045,12 +1093,21 @@ class OpenAIService:
         prompt: str,
         *,
         max_new_tokens: int,
+        min_new_tokens: int,
         temperature: float | None,
         top_p: float | None,
         top_k: int | None,
         seed: int | None,
         stop: tuple[str, ...],
     ) -> PreparedRequest:
+        min_new_tokens = _validate_min_new_tokens(min_new_tokens)
+        if min_new_tokens > max_new_tokens:
+            raise OpenAIAPIError(
+                f"min_new_tokens ({min_new_tokens}) must not exceed the "
+                f"request's maximum completion tokens ({max_new_tokens})",
+                param="min_new_tokens",
+                code="invalid_min_new_tokens",
+            )
         prompt_tokens = len(handle.tokenizer.encode(prompt))
         if prompt_tokens <= 0:
             raise OpenAIAPIError(
@@ -1098,6 +1155,7 @@ class OpenAIService:
             prompt=prompt,
             prompt_tokens=prompt_tokens,
             max_new_tokens=max_new_tokens,
+            min_new_tokens=min_new_tokens,
             temperature=DEFAULT_TEMPERATURE if temperature is None else temperature,
             top_p=DEFAULT_TOP_P if top_p is None else top_p,
             top_k=DEFAULT_TOP_K if top_k is None else resolved_top_k,

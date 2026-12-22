@@ -88,6 +88,38 @@ def make_moe(seed: int = 0):
     return Qwen3MoeForCausalLM(config).eval()
 
 
+def qwen_config_dict() -> dict[str, Any]:
+    return {
+        "model_type": "qwen3_5_text",
+        "hidden_size": 32,
+        "intermediate_size": 64,
+        "num_hidden_layers": 2,
+        "num_attention_heads": 4,
+        "num_key_value_heads": 2,
+        "head_dim": 8,
+        "vocab_size": 64,
+        "layer_types": ["linear_attention", "full_attention"],
+        "linear_num_key_heads": 2,
+        "linear_num_value_heads": 4,
+        "linear_key_head_dim": 8,
+        "linear_value_head_dim": 8,
+        "linear_conv_kernel_dim": 2,
+        "tie_word_embeddings": False,
+        "rms_norm_eps": 1e-6,
+        "hidden_act": "silu",
+        "max_position_embeddings": 64,
+        "eos_token_id": 2,
+    }
+
+
+def make_qwen(seed: int = 0):
+    from models.qwen35 import Qwen35ForCausalLM, Qwen35TextConfig
+
+    torch.manual_seed(seed)
+    config = Qwen35TextConfig.from_mapping(qwen_config_dict())
+    return Qwen35ForCausalLM(config).eval()
+
+
 def write_snapshot(
     directory: Path,
     config: Mapping[str, Any],

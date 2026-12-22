@@ -174,12 +174,13 @@ def _real_plugins() -> dict[str, Any]:
     }
 
 
-def _real_manager(snapshots):
+def _real_manager(snapshots, *, min_new_tokens: int = 0):
     tokenizer = RecordingTokenizer(eos_token_id=2)
     manager = NeronaModelManager(
         _real_plugins(),
         device="cpu",
         dtype=torch.float32,
+        min_new_tokens=min_new_tokens,
         snapshot_resolver=lambda model_id: snapshots[model_id],
         tokenizer_factory=lambda _snapshot: tokenizer,
         config_reader=read_config,
@@ -203,6 +204,7 @@ def _scripted_model_class(
     sleep: float = 0.0,
     uniform: bool = False,
     fail_after: int | None = None,
+    fallback_token_id: int | None = None,
     format_prompt=None,
 ):
     instances: list[torch.nn.Module] = []
@@ -247,6 +249,12 @@ def _scripted_model_class(
                 )
                 if 0 <= token < vocab_size:
                     logits[0, 0, token] = 1000.0
+                if (
+                    fallback_token_id is not None
+                    and 0 <= fallback_token_id < vocab_size
+                    and fallback_token_id != token
+                ):
+                    logits[0, 0, fallback_token_id] = 500.0
             return logits, step + 1
 
     if format_prompt is not None:
@@ -263,8 +271,10 @@ def _make_scripted_app(
     sleep: float = 0.0,
     uniform: bool = False,
     fail_after: int | None = None,
+    fallback_token_id: int | None = None,
     model_id: str = "test/scripted",
     supports_thinking: bool = False,
+    min_new_tokens: int = 0,
 ):
     model_class, instances = _scripted_model_class(
         tokens,
@@ -272,6 +282,7 @@ def _make_scripted_app(
         sleep=sleep,
         uniform=uniform,
         fail_after=fail_after,
+        fallback_token_id=fallback_token_id,
     )
     tokenizer = RecordingTokenizer(
         prompt_ids=(5, 6, 7),
@@ -290,6 +301,7 @@ def _make_scripted_app(
         plugins,
         device="cpu",
         dtype=torch.float32,
+        min_new_tokens=min_new_tokens,
         snapshot_resolver=lambda _model_id: tmp_path / "snapshot",
         tokenizer_factory=lambda _snapshot: tokenizer,
         config_reader=lambda _snapshot: {"eos_token_id": eos_token_id},
@@ -957,6 +969,188 @@ def test_list_prompt_completions_returns_multiple_choices(tmp_path):
         assert streaming_multi.json()["error"]["code"] == "unsupported_prompt_batch"
 
 
+@pytest.mark.parametrize("endpoint", ["chat", "completion"])
+def test_server_min_new_tokens_suppresses_eos_before_minimum(
+    tmp_path, endpoint
+):
+    pieces = {10: "a", 11: "b", 12: "c", 20: "x"}
+    app, _, _, _ = _make_scripted_app(
+        tmp_path,
+        tokens=(10, 63, 11, 63, 12),
+        pieces=pieces,
+        eos_token_id=63,
+        fallback_token_id=20,
+        min_new_tokens=2,
+    )
+    if endpoint == "chat":
+        path = "/v1/chat/completions"
+        base = {
+            "model": "test/scripted",
+            "messages": [{"role": "user", "content": "Hi"}],
+        }
+    else:
+        path = "/v1/completions"
+        base = {"model": "test/scripted", "prompt": "Hi"}
+
+    with TestClient(app) as client:
+        limited = client.post(
+            path,
+            json={**base, "max_tokens": 2, "temperature": 0},
+        )
+        assert limited.status_code == 200, limited.text
+        limited_body = limited.json()
+        choice = limited_body["choices"][0]
+        limited_text = (
+            choice["text"]
+            if endpoint == "completion"
+            else choice["message"]["content"]
+        )
+        assert limited_text == "ax"
+        assert choice["finish_reason"] == "length"
+        assert limited_body["usage"]["completion_tokens"] == 2
+
+        body = client.post(
+            path,
+            json={**base, "max_tokens": 10, "temperature": 0},
+        )
+        assert body.status_code == 200, body.text
+        body_json = body.json()
+        choice = body_json["choices"][0]
+        text = (
+            choice["text"]
+            if endpoint == "completion"
+            else choice["message"]["content"]
+        )
+        assert text == "axb"
+        assert choice["finish_reason"] == "stop"
+        assert body_json["usage"]["completion_tokens"] == 3
+
+        streamed = client.post(
+            path,
+            json={
+                **base,
+                "max_tokens": 10,
+                "temperature": 0,
+                "stream": True,
+                "stream_options": {"include_usage": True},
+            },
+        )
+        assert streamed.status_code == 200, streamed.text
+        events = _parse_sse(streamed.text)
+        if endpoint == "chat":
+            stream_text = "".join(
+                event["choices"][0]["delta"].get("content", "")
+                for event in events
+                if event.get("choices") and "delta" in event["choices"][0]
+            )
+        else:
+            stream_text = "".join(
+                event["choices"][0]["text"]
+                for event in events
+                if event.get("choices")
+            )
+        assert stream_text == "axb"
+        assert events[-2]["choices"][0]["finish_reason"] == "stop"
+        assert events[-1]["usage"]["completion_tokens"] == 3
+
+
+@pytest.mark.parametrize("endpoint", ["chat", "completion"])
+@pytest.mark.parametrize("stream", [False, True])
+def test_server_min_new_tokens_rejects_limit_exceeded(
+    tmp_path, endpoint, stream
+):
+    app, manager, _, _ = _make_scripted_app(
+        tmp_path,
+        tokens=(10, 11, 12),
+        pieces={10: "a", 11: "b", 12: "c"},
+        eos_token_id=63,
+        min_new_tokens=3,
+    )
+    if endpoint == "chat":
+        path = "/v1/chat/completions"
+        base = {
+            "model": "test/scripted",
+            "messages": [{"role": "user", "content": "Hi"}],
+        }
+    else:
+        path = "/v1/completions"
+        base = {"model": "test/scripted", "prompt": "Hi"}
+
+    with TestClient(app) as client:
+        rejected = client.post(
+            path,
+            json={
+                **base,
+                "max_tokens": 2,
+                "temperature": 0,
+                "stream": stream,
+            },
+        )
+        assert rejected.status_code == 400, rejected.text
+        error = rejected.json()["error"]
+        assert error["type"] == "invalid_request_error"
+        assert error["code"] == "invalid_min_new_tokens"
+        assert error["param"] == "min_new_tokens"
+        assert "min_new_tokens" in error["message"]
+
+        exact = client.post(
+            path,
+            json={
+                **base,
+                "max_tokens": 3,
+                "temperature": 0,
+                "stream": False,
+            },
+        )
+        assert exact.status_code == 200, exact.text
+        assert exact.json()["usage"]["completion_tokens"] == 3
+    assert manager.lock.acquire(blocking=False)
+    manager.lock.release()
+
+
+@pytest.mark.parametrize("model_id", ALL_MODEL_IDS)
+def test_all_models_support_server_min_new_tokens(
+    tiny_model_snapshots, model_id
+):
+    manager, _ = _real_manager(tiny_model_snapshots, min_new_tokens=2)
+    app = create_app(manager=manager)
+    with TestClient(app) as client:
+        response = client.post(
+            "/v1/chat/completions",
+            json={
+                "model": model_id,
+                "messages": [{"role": "user", "content": "Hi"}],
+                "max_tokens": 2,
+                "temperature": 0,
+            },
+        )
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["choices"][0]["finish_reason"] == "length"
+    assert body["usage"]["completion_tokens"] == 2
+
+
+def test_manager_validates_min_new_tokens():
+    plugins = {
+        "test/model": SimpleNamespace(
+            model_id="test/model",
+            model_class=torch.nn.Module,
+            supports_thinking=False,
+            module=None,
+        )
+    }
+    with pytest.raises(ValueError):
+        NeronaModelManager(plugins, device="cpu", min_new_tokens=-1)
+    with pytest.raises(TypeError):
+        NeronaModelManager(
+            plugins, device="cpu", min_new_tokens=True  # type: ignore[arg-type]
+        )
+    manager = NeronaModelManager(plugins, device="cpu", min_new_tokens=4)
+    assert manager.min_new_tokens == 4
+    app = create_app(manager=manager, min_new_tokens=2)
+    assert app.state.service.min_new_tokens == 2
+
+
 def test_structured_request_and_model_errors(tmp_path):
     app, _, _, _ = _make_scripted_app(
         tmp_path,
@@ -1254,6 +1448,8 @@ def test_launcher_configures_host_port_model_and_utilization(monkeypatch):
             LFM_ID,
             "--gpu-memory-utilization",
             "42",
+            "--min-new-tokens",
+            "5",
             "--device",
             "cpu",
             "--dtype",
@@ -1266,6 +1462,7 @@ def test_launcher_configures_host_port_model_and_utilization(monkeypatch):
     assert captured["create_app"] == {
         "model": LFM_ID,
         "gpu_memory_utilization": 42,
+        "min_new_tokens": 5,
         "device": "cpu",
         "dtype": "float32",
     }
@@ -1275,7 +1472,13 @@ def test_launcher_configures_host_port_model_and_utilization(monkeypatch):
         "log_level": "debug",
     }
 
+    code = server_app.main(["--device", "cpu"])
+    assert code == 0
+    assert captured["create_app"]["min_new_tokens"] == 0
+
     with pytest.raises(SystemExit):
         server_app.main(["--gpu-memory-utilization", "19"])
     with pytest.raises(SystemExit):
         server_app.main(["--port", "70000"])
+    with pytest.raises(SystemExit):
+        server_app.main(["--min-new-tokens", "-1"])
