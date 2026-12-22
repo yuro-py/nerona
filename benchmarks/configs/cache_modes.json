@@ -1,0 +1,56 @@
+{
+  "models": {
+    "LiquidAI/LFM2.5-350M": "lfm25",
+    "huihui-ai/Huihui-MoE-0.8B-2E": "huihui-moe",
+    "Qwen/Qwen3.5-0.8B": "qwen35"
+  },
+  "workloads": {
+    "repeated_prefix": {
+      "path": "benchmarks/datasets/repeated_prefix.jsonl",
+      "endpoint_type": "completions"
+    },
+    "unrelated_prompts": {
+      "path": "benchmarks/datasets/unrelated_prompts.jsonl",
+      "endpoint_type": "chat"
+    }
+  },
+  "modes": [
+    {
+      "name": "off_off",
+      "enable_paged_attention": false,
+      "enable_radix_attention": false
+    },
+    {
+      "name": "paged_only",
+      "enable_paged_attention": true,
+      "enable_radix_attention": false
+    },
+    {
+      "name": "radix_only",
+      "enable_paged_attention": false,
+      "enable_radix_attention": true
+    },
+    {
+      "name": "paged_radix",
+      "enable_paged_attention": true,
+      "enable_radix_attention": true
+    }
+  ],
+  "cache": {
+    "block_size": 16,
+    "radix_cache_capacity": 4096,
+    "radix_eviction_policy": "lru"
+  },
+  "benchmark": {
+    "concurrency": 1,
+    "request_count": 10,
+    "warmup_request_count": 2,
+    "output_tokens": 32,
+    "min_new_tokens": 32,
+    "gpu_memory_utilization": 80,
+    "device": "cuda",
+    "dtype": "float16",
+    "base_port": 8000,
+    "server_start_timeout_seconds": 90
+  }
+}

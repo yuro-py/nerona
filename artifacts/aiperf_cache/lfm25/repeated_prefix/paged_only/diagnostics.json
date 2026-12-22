@@ -1,0 +1,58 @@
+{
+  "cache_config": {
+    "enable_paged_attention": true,
+    "enable_radix_attention": false,
+    "block_size": 16,
+    "radix_cache_capacity": 4096,
+    "radix_eviction_policy": "lru"
+  },
+  "cache_mode": "paged+no-radix",
+  "loaded_model": "LiquidAI/LFM2.5-350M",
+  "runtime": {
+    "config": {
+      "enable_paged_attention": true,
+      "enable_radix_attention": false,
+      "block_size": 16,
+      "radix_cache_capacity": 4096,
+      "radix_eviction_policy": "lru"
+    },
+    "mode": "paged+no-radix",
+    "paged_enabled": true,
+    "radix_enabled": false,
+    "attached_model": "Lfm2ForCausalLM",
+    "paged": {
+      "block_size": 16,
+      "max_blocks": null,
+      "allocated_blocks": 12,
+      "active_blocks": 0,
+      "free_blocks": 12,
+      "peak_active_blocks": 12,
+      "reused_blocks": 131,
+      "freed_blocks": 143,
+      "cow_copies": 0,
+      "retains": 0,
+      "append_writes": 2304,
+      "tokens_written": 13152
+    },
+    "radix": null,
+    "generation": {
+      "sequences": 12,
+      "radix_hits": 0,
+      "radix_full_hits": 0,
+      "radix_suffix_hits": 0,
+      "radix_misses": 0,
+      "prompt_tokens": 1820,
+      "reused_prefix_tokens": 0,
+      "prefill_tokens_computed": 0,
+      "prefill_calls": 0,
+      "decode_steps": 372
+    }
+  },
+  "gpu_memory": {
+    "device": 0,
+    "allocated_bytes": 711069696,
+    "reserved_bytes": 786432000,
+    "peak_allocated_bytes": 726999552,
+    "peak_reserved_bytes": 786432000
+  }
+}

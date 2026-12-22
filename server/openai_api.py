@@ -6,6 +6,7 @@ generation are delegated to the existing Nerona engine and model plugins.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import gc
 import inspect
 import json
@@ -25,6 +26,7 @@ from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
 from starlette.concurrency import run_in_threadpool
 
+from engine.cache.runtime import CacheConfig, CacheRuntime
 from engine.generation import generate_stream
 from engine.loader import read_config, resolve_snapshot
 from engine.memory import (
@@ -88,6 +90,7 @@ class LoadedModel:
     dtype: torch.dtype
     weight_bytes: int
     budget: GpuMemoryBudget | None
+    runtime: CacheRuntime | None = None
 
 
 @dataclass(frozen=True)
@@ -801,6 +804,7 @@ class NeronaModelManager:
         dtype: torch.dtype | None = None,
         gpu_memory_utilization: int = GPU_MEMORY_UTILIZATION_DEFAULT,
         min_new_tokens: int = DEFAULT_MIN_NEW_TOKENS,
+        cache_config: CacheConfig | None = None,
         tokenizer_factory: Callable[[Path], Any] | None = None,
         snapshot_resolver: Callable[[str], Path] | None = None,
         config_reader: Callable[[Path], dict[str, Any]] | None = None,
@@ -823,6 +827,11 @@ class NeronaModelManager:
             )
         self.gpu_memory_utilization = _validate_utilization(gpu_memory_utilization)
         self.min_new_tokens = _validate_min_new_tokens(min_new_tokens)
+        if cache_config is None:
+            cache_config = CacheConfig()
+        if not isinstance(cache_config, CacheConfig):
+            raise TypeError("cache_config must be a CacheConfig or None")
+        self.cache_config = cache_config
         self.device = (
             torch.device(device)
             if device is not None
@@ -936,6 +945,21 @@ class NeronaModelManager:
                 code="model_load_failed",
             ) from exc
 
+        runtime = CacheRuntime(self.cache_config)
+        try:
+            runtime.attach(model)
+        except Exception as exc:
+            with contextlib.suppress(Exception):
+                runtime.close()
+            self._empty_cuda_cache()
+            raise OpenAIAPIError(
+                f"failed to initialize cache runtime for model {model_id!r}: {exc}",
+                status_code=500,
+                error_type="server_error",
+                param=None,
+                code="model_load_failed",
+            ) from exc
+
         loaded = LoadedModel(
             model_id=model_id,
             plugin=plugin,
@@ -947,8 +971,14 @@ class NeronaModelManager:
             dtype=self.dtype,
             weight_bytes=_model_memory_bytes(model),
             budget=budget,
+            runtime=runtime,
         )
         self._loaded = loaded
+        if torch.cuda.is_available():
+            try:
+                torch.cuda.reset_peak_memory_stats()
+            except Exception:
+                logger.debug("failed to reset CUDA peak stats", exc_info=True)
         logger.info(
             "loaded model %s on %s (%s bytes)",
             model_id,
@@ -960,10 +990,46 @@ class NeronaModelManager:
     def _unload_locked(self) -> None:
         if self._loaded is None:
             return
-        logger.info("unloading model %s", self._loaded.model_id)
+        loaded = self._loaded
+        logger.info("unloading model %s", loaded.model_id)
         self._loaded = None
+        runtime = getattr(loaded, "runtime", None)
+        if runtime is not None:
+            runtime.close()
         gc.collect()
         self._empty_cuda_cache()
+
+    def diagnostics(self) -> dict[str, Any]:
+        loaded = self._loaded
+        runtime = getattr(loaded, "runtime", None) if loaded is not None else None
+        payload: dict[str, Any] = {
+            "cache_config": self.cache_config.to_dict(),
+            "cache_mode": self.cache_config.mode,
+            "loaded_model": loaded.model_id if loaded is not None else None,
+            "runtime": runtime.stats() if runtime is not None else None,
+        }
+        if loaded is not None and torch.cuda.is_available():
+            try:
+                device = loaded.device
+                index = (
+                    device.index
+                    if device.index is not None
+                    else torch.cuda.current_device()
+                )
+                payload["gpu_memory"] = {
+                    "device": int(index),
+                    "allocated_bytes": int(torch.cuda.memory_allocated(index)),
+                    "reserved_bytes": int(torch.cuda.memory_reserved(index)),
+                    "peak_allocated_bytes": int(
+                        torch.cuda.max_memory_allocated(index)
+                    ),
+                    "peak_reserved_bytes": int(
+                        torch.cuda.max_memory_reserved(index)
+                    ),
+                }
+            except Exception:
+                logger.debug("failed to collect CUDA memory stats", exc_info=True)
+        return payload
 
     def unload(self) -> None:
         with self.lock:
@@ -1015,6 +1081,9 @@ class OpenAIService:
 
     def list_models(self) -> list[ModelInfo]:
         return self.manager.list_models()
+
+    def diagnostics(self) -> dict[str, Any]:
+        return self.manager.diagnostics()
 
     def acquire(self) -> LockLease:
         self.manager.lock.acquire()
@@ -1576,6 +1645,10 @@ def create_router(service: OpenAIService) -> APIRouter:
     @router.get("/health", response_model=HealthResponse)
     async def health() -> HealthResponse:
         return HealthResponse(status="ok", model=service.manager.loaded_model_id)
+
+    @router.get("/diagnostics")
+    async def diagnostics() -> dict[str, Any]:
+        return service.diagnostics()
 
     @router.get("/v1/models", response_model=ModelList)
     async def models() -> ModelList:

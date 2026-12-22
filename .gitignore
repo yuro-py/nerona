@@ -13,9 +13,10 @@ htmlcov/
 *.log
 .DS_Store
 
-# Model weights and datasets
+# Model weights and datasets (keep deterministic benchmark fixtures)
 weights/
 datasets/
+!benchmarks/datasets/
 *.safetensors
 *.pt
 *.pth

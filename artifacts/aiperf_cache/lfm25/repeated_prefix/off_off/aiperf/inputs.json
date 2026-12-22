@@ -1,0 +1,196 @@
+{
+  "data": [
+    {
+      "session_id": "6156bb4e-1a69-4ffe-a02b-e5353b13a0b5",
+      "payloads": [
+        {
+          "prompt": "Here is a shared reference passage that every request begins with. The northern observatory sits on a granite ridge above a quiet valley. Each evening its mirrors turn toward the horizon while technicians record atmospheric clarity, wind speed, and instrument temperature in a leather ledger. Visitors are warned that the catwalk becomes slippery after sunset and that the generator must never be left unattended. The archive beneath the dome contains decades of handwritten measurements, folded star charts, and calibration notes gathered by a small team of patient engineers who believed careful observation mattered more than quick conclusions. When a question follows this passage, answer it directly and briefly using only the information you can infer from the text:",
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "1040fd1b-400b-459c-8a5f-856f67a0d24e",
+      "payloads": [
+        {
+          "prompt": "Here is a shared reference passage that every request begins with. The northern observatory sits on a granite ridge above a quiet valley. Each evening its mirrors turn toward the horizon while technicians record atmospheric clarity, wind speed, and instrument temperature in a leather ledger. Visitors are warned that the catwalk becomes slippery after sunset and that the generator must never be left unattended. The archive beneath the dome contains decades of handwritten measurements, folded star charts, and calibration notes gathered by a small team of patient engineers who believed careful observation mattered more than quick conclusions. When a question follows this passage, answer it directly and briefly using only the information you can infer from the text: Case 1: Describe the observatory's location in one sentence.",
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "34831a49-ae90-41ba-857d-4ebe813be0cf",
+      "payloads": [
+        {
+          "prompt": "Here is a shared reference passage that every request begins with. The northern observatory sits on a granite ridge above a quiet valley. Each evening its mirrors turn toward the horizon while technicians record atmospheric clarity, wind speed, and instrument temperature in a leather ledger. Visitors are warned that the catwalk becomes slippery after sunset and that the generator must never be left unattended. The archive beneath the dome contains decades of handwritten measurements, folded star charts, and calibration notes gathered by a small team of patient engineers who believed careful observation mattered more than quick conclusions. When a question follows this passage, answer it directly and briefly using only the information you can infer from the text: Case 1: Describe the observatory's location in one sentence.",
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "3e54c657-5756-494b-bf79-628a90dd283c",
+      "payloads": [
+        {
+          "prompt": "Here is a shared reference passage that every request begins with. The northern observatory sits on a granite ridge above a quiet valley. Each evening its mirrors turn toward the horizon while technicians record atmospheric clarity, wind speed, and instrument temperature in a leather ledger. Visitors are warned that the catwalk becomes slippery after sunset and that the generator must never be left unattended. The archive beneath the dome contains decades of handwritten measurements, folded star charts, and calibration notes gathered by a small team of patient engineers who believed careful observation mattered more than quick conclusions. When a question follows this passage, answer it directly and briefly using only the information you can infer from the text: Case 2: What measurements do technicians record each evening?",
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "15246461-ef95-4e93-9a8d-0a785e1511a9",
+      "payloads": [
+        {
+          "prompt": "Here is a shared reference passage that every request begins with. The northern observatory sits on a granite ridge above a quiet valley. Each evening its mirrors turn toward the horizon while technicians record atmospheric clarity, wind speed, and instrument temperature in a leather ledger. Visitors are warned that the catwalk becomes slippery after sunset and that the generator must never be left unattended. The archive beneath the dome contains decades of handwritten measurements, folded star charts, and calibration notes gathered by a small team of patient engineers who believed careful observation mattered more than quick conclusions. When a question follows this passage, answer it directly and briefly using only the information you can infer from the text: Case 2: What measurements do technicians record each evening?",
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "15f4430b-097b-4d57-853b-924984294ec4",
+      "payloads": [
+        {
+          "prompt": "Here is a shared reference passage that every request begins with. The northern observatory sits on a granite ridge above a quiet valley. Each evening its mirrors turn toward the horizon while technicians record atmospheric clarity, wind speed, and instrument temperature in a leather ledger. Visitors are warned that the catwalk becomes slippery after sunset and that the generator must never be left unattended. The archive beneath the dome contains decades of handwritten measurements, folded star charts, and calibration notes gathered by a small team of patient engineers who believed careful observation mattered more than quick conclusions. When a question follows this passage, answer it directly and briefly using only the information you can infer from the text: Case 3: Why must the generator never be left unattended?",
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "4a7baeb3-9752-48fa-849a-c23bfde2f98d",
+      "payloads": [
+        {
+          "prompt": "Here is a shared reference passage that every request begins with. The northern observatory sits on a granite ridge above a quiet valley. Each evening its mirrors turn toward the horizon while technicians record atmospheric clarity, wind speed, and instrument temperature in a leather ledger. Visitors are warned that the catwalk becomes slippery after sunset and that the generator must never be left unattended. The archive beneath the dome contains decades of handwritten measurements, folded star charts, and calibration notes gathered by a small team of patient engineers who believed careful observation mattered more than quick conclusions. When a question follows this passage, answer it directly and briefly using only the information you can infer from the text: Case 3: Why must the generator never be left unattended?",
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "fd8ab969-7d1a-4ab5-85b6-a11993b7c49f",
+      "payloads": [
+        {
+          "prompt": "Here is a shared reference passage that every request begins with. The northern observatory sits on a granite ridge above a quiet valley. Each evening its mirrors turn toward the horizon while technicians record atmospheric clarity, wind speed, and instrument temperature in a leather ledger. Visitors are warned that the catwalk becomes slippery after sunset and that the generator must never be left unattended. The archive beneath the dome contains decades of handwritten measurements, folded star charts, and calibration notes gathered by a small team of patient engineers who believed careful observation mattered more than quick conclusions. When a question follows this passage, answer it directly and briefly using only the information you can infer from the text: Case 4: What kinds of documents are stored in the archive?",
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "4c6362b4-6757-4eaf-afaf-ad9ca1ab304b",
+      "payloads": [
+        {
+          "prompt": "Here is a shared reference passage that every request begins with. The northern observatory sits on a granite ridge above a quiet valley. Each evening its mirrors turn toward the horizon while technicians record atmospheric clarity, wind speed, and instrument temperature in a leather ledger. Visitors are warned that the catwalk becomes slippery after sunset and that the generator must never be left unattended. The archive beneath the dome contains decades of handwritten measurements, folded star charts, and calibration notes gathered by a small team of patient engineers who believed careful observation mattered more than quick conclusions. When a question follows this passage, answer it directly and briefly using only the information you can infer from the text: Case 4: What kinds of documents are stored in the archive?",
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "d92974f8-0e4f-49d8-b883-fca4b73a2f90",
+      "payloads": [
+        {
+          "prompt": "Here is a shared reference passage that every request begins with. The northern observatory sits on a granite ridge above a quiet valley. Each evening its mirrors turn toward the horizon while technicians record atmospheric clarity, wind speed, and instrument temperature in a leather ledger. Visitors are warned that the catwalk becomes slippery after sunset and that the generator must never be left unattended. The archive beneath the dome contains decades of handwritten measurements, folded star charts, and calibration notes gathered by a small team of patient engineers who believed careful observation mattered more than quick conclusions. When a question follows this passage, answer it directly and briefly using only the information you can infer from the text: Case 5: What warning is given to visitors about the catwalk?",
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "78cc99a9-27ad-43b9-b7cb-ab4003137e27",
+      "payloads": [
+        {
+          "prompt": "Here is a shared reference passage that every request begins with. The northern observatory sits on a granite ridge above a quiet valley. Each evening its mirrors turn toward the horizon while technicians record atmospheric clarity, wind speed, and instrument temperature in a leather ledger. Visitors are warned that the catwalk becomes slippery after sunset and that the generator must never be left unattended. The archive beneath the dome contains decades of handwritten measurements, folded star charts, and calibration notes gathered by a small team of patient engineers who believed careful observation mattered more than quick conclusions. When a question follows this passage, answer it directly and briefly using only the information you can infer from the text: Case 5: What warning is given to visitors about the catwalk?",
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "1cc762f0-a8fb-4c2c-84a5-76942221738d",
+      "payloads": [
+        {
+          "prompt": "Here is a shared reference passage that every request begins with. The northern observatory sits on a granite ridge above a quiet valley. Each evening its mirrors turn toward the horizon while technicians record atmospheric clarity, wind speed, and instrument temperature in a leather ledger. Visitors are warned that the catwalk becomes slippery after sunset and that the generator must never be left unattended. The archive beneath the dome contains decades of handwritten measurements, folded star charts, and calibration notes gathered by a small team of patient engineers who believed careful observation mattered more than quick conclusions. When a question follows this passage, answer it directly and briefly using only the information you can infer from the text: Case 6: What did the small team of engineers value most?",
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    }
+  ]
+}

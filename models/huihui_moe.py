@@ -32,6 +32,7 @@ import torch.nn.functional as F
 from torch import nn
 
 from attention.interface import ContiguousKVCache, KVCache
+from engine.cache.attention import cached_attention, dense_causal_attention
 from engine.loader import load_safetensors, read_config, resolve_snapshot
 
 MODEL_ID = "huihui-ai/Huihui-MoE-0.8B-2E"
@@ -344,38 +345,25 @@ class Qwen3MoeAttention(nn.Module):
         )
 
         if state is not None:
-            key_states, value_states = state.kv_cache.update(
-                layer_idx, key_states, value_states
+            attn_output = cached_attention(
+                state.kv_cache,
+                layer_idx,
+                query_states,
+                key_states,
+                value_states,
+                scaling=self.scaling,
+                dropout=self.attention_dropout,
+                training=self.training,
             )
-
-        total_len = key_states.shape[-2]
-        past_len = total_len - seq_len
-
-        key_states = _repeat_kv(key_states, self.num_key_value_groups)
-        value_states = _repeat_kv(value_states, self.num_key_value_groups)
-
-        attn_weights = (
-            torch.matmul(query_states, key_states.transpose(2, 3)) * self.scaling
-        )
-
-        if seq_len > 1:
-            query_pos = torch.arange(
-                past_len, total_len, dtype=torch.long, device=hidden_states.device
+        else:
+            attn_output = dense_causal_attention(
+                query_states,
+                key_states,
+                value_states,
+                scaling=self.scaling,
+                dropout=self.attention_dropout,
+                training=self.training,
             )
-            key_pos = torch.arange(
-                total_len, dtype=torch.long, device=hidden_states.device
-            )
-            causal_mask = key_pos.unsqueeze(0) > query_pos.unsqueeze(1)
-            attn_weights = attn_weights.masked_fill(causal_mask, float("-inf"))
-
-        attn_weights = F.softmax(attn_weights, dim=-1, dtype=torch.float32).to(
-            query_states.dtype
-        )
-        if self.training and self.attention_dropout > 0:
-            attn_weights = F.dropout(
-                attn_weights, p=self.attention_dropout, training=True
-            )
-        attn_output = torch.matmul(attn_weights, value_states)
         attn_output = (
             attn_output.transpose(1, 2).contiguous().reshape(batch_size, seq_len, -1)
         )
@@ -715,6 +703,39 @@ class Qwen3MoeForCausalLM(nn.Module):
             if input_ids.shape[1] > 1:
                 input_ids = input_ids[:, -1:]
 
+        hidden_states = self.model(input_ids, state=state, last_only=True)
+        logits = self._project(hidden_states)
+        return logits, state
+
+    @torch.inference_mode()
+    def nerona_extend(
+        self,
+        input_ids: torch.Tensor,
+        state: Qwen3MoeState,
+    ) -> tuple[torch.Tensor, Qwen3MoeState]:
+        """Consume a multi-token suffix for an existing restored state."""
+        if not isinstance(input_ids, torch.Tensor):
+            raise TypeError("input_ids must be a torch.Tensor")
+        if state is None:
+            raise ValueError("nerona_extend requires an existing state")
+        if not isinstance(state, Qwen3MoeState):
+            raise TypeError(
+                f"state must be Qwen3MoeState, got {type(state).__name__}"
+            )
+        if input_ids.ndim == 1:
+            input_ids = input_ids.unsqueeze(0)
+        elif input_ids.ndim != 2:
+            raise ValueError(
+                f"input_ids must have shape [batch, seq] or [seq], got {tuple(input_ids.shape)}"
+            )
+        if input_ids.shape[1] == 0:
+            raise ValueError("input_ids must contain at least one token")
+        if (
+            input_ids.is_floating_point()
+            or input_ids.is_complex()
+            or input_ids.dtype == torch.bool
+        ):
+            raise TypeError("input_ids must have an integer dtype")
         hidden_states = self.model(input_ids, state=state, last_only=True)
         logits = self._project(hidden_states)
         return logits, state

@@ -23,6 +23,7 @@ Hub cache; the actual model implementation remains in its architecture module.
 """
 from __future__ import annotations
 
+import contextlib
 import importlib
 import inspect
 import pkgutil
@@ -33,6 +34,12 @@ from typing import Any
 
 import torch
 
+from engine.cache.runtime import (
+    DEFAULT_BLOCK_SIZE,
+    DEFAULT_RADIX_CACHE_CAPACITY,
+    CacheConfig,
+    CacheRuntime,
+)
 from engine.generation import generate_stream
 from engine.loader import find_cached_checkpoints, read_config, resolve_snapshot
 from engine.memory import (
@@ -170,9 +177,11 @@ def _ask_yes_no(label: str) -> bool:
         print("Please answer yes or no.")
 
 
-def _ask_positive_int(label: str) -> int:
+def _ask_positive_int(label: str, *, default: int | None = None) -> int:
     while True:
         value = input(label).strip()
+        if value == "" and default is not None:
+            return default
         try:
             number = int(value)
         except ValueError:
@@ -182,6 +191,45 @@ def _ask_positive_int(label: str) -> int:
             print("Please enter a positive integer.")
             continue
         return number
+
+
+def _ask_cache_config() -> CacheConfig:
+    paged = _ask_yes_no("Enable PagedAttention? [y/N]: ")
+    block_size = DEFAULT_BLOCK_SIZE
+    if paged:
+        block_size = _ask_positive_int(
+            f"PagedAttention block size [default: {DEFAULT_BLOCK_SIZE}]: ",
+            default=DEFAULT_BLOCK_SIZE,
+        )
+    radix = _ask_yes_no("Enable RadixAttention? [y/N]: ")
+    radix_capacity = DEFAULT_RADIX_CACHE_CAPACITY
+    if radix:
+        radix_capacity = _ask_positive_int(
+            "RadixAttention cache capacity in tokens "
+            f"[default: {DEFAULT_RADIX_CACHE_CAPACITY}]: ",
+            default=DEFAULT_RADIX_CACHE_CAPACITY,
+        )
+    return CacheConfig(
+        enable_paged_attention=paged,
+        enable_radix_attention=radix,
+        block_size=block_size,
+        radix_cache_capacity=radix_capacity,
+    )
+
+
+def _format_cache_config(config: CacheConfig) -> str:
+    paged = (
+        f"enabled (block size {config.block_size})"
+        if config.enable_paged_attention
+        else "disabled"
+    )
+    radix = (
+        f"enabled (capacity {config.radix_cache_capacity} tokens, "
+        f"policy {config.radix_eviction_policy})"
+        if config.enable_radix_attention
+        else "disabled"
+    )
+    return f"Cache configuration: PagedAttention: {paged}; RadixAttention: {radix}"
 
 
 def _ask_gpu_memory_utilization() -> int:
@@ -292,6 +340,8 @@ def main() -> int:
         cached = find_cached_checkpoints()
         cached_ids = {checkpoint.model_id for checkpoint in cached}
         plugin = _choose_model(plugins, cached_ids)
+        cache_config = _ask_cache_config()
+        print(_format_cache_config(cache_config))
         utilization_percent = _ask_gpu_memory_utilization()
 
         snapshot = resolve_snapshot(plugin.model_id)
@@ -343,93 +393,104 @@ def main() -> int:
                 print(f"Error: model loading ran out of memory: {exc}", file=sys.stderr)
             return 1
 
-        prompt = _ask_nonempty_text("Prompt: ")
-        thinking = False
-        if plugin.supports_thinking:
-            thinking = _ask_yes_no("Enable thinking? [y/N]: ")
-        else:
-            print("Thinking mode: not supported by this model.")
-        max_new_tokens = _ask_positive_int("Max output tokens: ")
+        runtime = CacheRuntime(cache_config)
+        stream = None
+        try:
+            runtime.attach(model)
+            prompt = _ask_nonempty_text("Prompt: ")
+            thinking = False
+            if plugin.supports_thinking:
+                thinking = _ask_yes_no("Enable thinking? [y/N]: ")
+            else:
+                print("Thinking mode: not supported by this model.")
+            max_new_tokens = _ask_positive_int("Max output tokens: ")
 
-        formatted_prompt = _format_prompt_for(model, plugin, prompt, thinking)
-        prompt_ids = tokenizer.encode(formatted_prompt)
-        prompt_tokens = len(prompt_ids)
+            formatted_prompt = _format_prompt_for(model, plugin, prompt, thinking)
+            prompt_ids = tokenizer.encode(formatted_prompt)
+            prompt_tokens = len(prompt_ids)
 
-        print(f"Device: {_cuda_description(device)}")
-        print(f"Thinking: {'enabled' if thinking else 'disabled'}")
-        weight_bytes = sum(
-            path.stat().st_size for path in snapshot.glob("*.safetensors") if path.is_file()
-        )
-        print(f"Checkpoint weights: {format_bytes(weight_bytes)}")
+            print(f"Device: {_cuda_description(device)}")
+            print(f"Thinking: {'enabled' if thinking else 'disabled'}")
+            print(_format_cache_config(cache_config))
+            weight_bytes = sum(
+                path.stat().st_size for path in snapshot.glob("*.safetensors") if path.is_file()
+            )
+            print(f"Checkpoint weights: {format_bytes(weight_bytes)}")
 
-        memory_spec = None
-        memory_spec_fn = getattr(model, "nerona_memory_spec", None)
-        if callable(memory_spec_fn):
-            memory_spec = memory_spec_fn()
-        estimate_target = getattr(model, "config", None) or config
-        estimate = estimate_memory(
-            estimate_target,
-            prompt_tokens=prompt_tokens,
-            output_tokens=max_new_tokens,
-            dtype=DEFAULT_DTYPE,
-            memory_spec=memory_spec,
-        )
-        print_estimate(estimate)
+            memory_spec = None
+            memory_spec_fn = getattr(model, "nerona_memory_spec", None)
+            if callable(memory_spec_fn):
+                memory_spec = memory_spec_fn()
+            estimate_target = getattr(model, "config", None) or config
+            estimate = estimate_memory(
+                estimate_target,
+                prompt_tokens=prompt_tokens,
+                output_tokens=max_new_tokens,
+                dtype=DEFAULT_DTYPE,
+                memory_spec=memory_spec,
+            )
+            print_estimate(estimate)
 
-        if gpu_budget is not None:
-            model_weight_bytes = _model_memory_bytes(model)
-            required_bytes = model_weight_bytes + estimate.total_bytes
-            if required_bytes > gpu_budget.available_bytes:
+            if gpu_budget is not None:
+                model_weight_bytes = _model_memory_bytes(model)
+                required_bytes = model_weight_bytes + estimate.total_bytes
+                if required_bytes > gpu_budget.available_bytes:
+                    print(
+                        f"Error: requested GPU memory utilization "
+                        f"{utilization_percent}% cannot accommodate the model and "
+                        f"workload: model weights {format_bytes(model_weight_bytes)} + "
+                        f"workload {format_bytes(estimate.total_bytes)} = "
+                        f"{format_bytes(required_bytes)}, but only "
+                        f"{format_bytes(gpu_budget.available_bytes)} is available after "
+                        f"{format_bytes(gpu_budget.occupied_bytes)} already occupied "
+                        f"under the {utilization_percent}% budget.",
+                        file=sys.stderr,
+                    )
+                    return 1
                 print(
-                    f"Error: requested GPU memory utilization "
-                    f"{utilization_percent}% cannot accommodate the model and "
-                    f"workload: model weights {format_bytes(model_weight_bytes)} + "
+                    f"GPU memory check: model {format_bytes(model_weight_bytes)} + "
                     f"workload {format_bytes(estimate.total_bytes)} = "
-                    f"{format_bytes(required_bytes)}, but only "
-                    f"{format_bytes(gpu_budget.available_bytes)} is available after "
-                    f"{format_bytes(gpu_budget.occupied_bytes)} already occupied "
-                    f"under the {utilization_percent}% budget.",
-                    file=sys.stderr,
+                    f"{format_bytes(required_bytes)} <= "
+                    f"{format_bytes(gpu_budget.available_bytes)} available "
+                    f"at {utilization_percent}%"
                 )
-                return 1
-            print(
-                f"GPU memory check: model {format_bytes(model_weight_bytes)} + "
-                f"workload {format_bytes(estimate.total_bytes)} = "
-                f"{format_bytes(required_bytes)} <= "
-                f"{format_bytes(gpu_budget.available_bytes)} available "
-                f"at {utilization_percent}%"
+
+            eos_ids = _config_eos_ids(config)
+            if tokenizer.eos_token_id is not None:
+                eos_ids.add(int(tokenizer.eos_token_id))
+            stream = generate_stream(
+                model,
+                tokenizer,
+                formatted_prompt,
+                max_new_tokens=max_new_tokens,
+                device=device,
+                eos_token_id=eos_ids or None,
+                cache_runtime=runtime,
             )
 
-        eos_ids = _config_eos_ids(config)
-        if tokenizer.eos_token_id is not None:
-            eos_ids.add(int(tokenizer.eos_token_id))
-        stream = generate_stream(
-            model,
-            tokenizer,
-            formatted_prompt,
-            max_new_tokens=max_new_tokens,
-            device=device,
-            eos_token_id=eos_ids or None,
-        )
-
-        print("\nResponse:")
-        wrote_text = False
-        for chunk in stream:
-            print(chunk, end="", flush=True)
-            wrote_text = True
-        result = stream.result
-        if result is None:
-            raise RuntimeError("Generation stream ended without a final result")
-        if wrote_text:
-            print()
-        else:
-            print("(empty response)")
-        print(
-            f"\nPrompt tokens: {result.prompt_tokens} | "
-            f"Generated tokens: {result.generated_tokens} | "
-            f"Finish reason: {result.finish_reason}"
-        )
-        return 0
+            print("\nResponse:")
+            wrote_text = False
+            for chunk in stream:
+                print(chunk, end="", flush=True)
+                wrote_text = True
+            result = stream.result
+            if result is None:
+                raise RuntimeError("Generation stream ended without a final result")
+            if wrote_text:
+                print()
+            else:
+                print("(empty response)")
+            print(
+                f"\nPrompt tokens: {result.prompt_tokens} | "
+                f"Generated tokens: {result.generated_tokens} | "
+                f"Finish reason: {result.finish_reason}"
+            )
+            return 0
+        finally:
+            if stream is not None:
+                with contextlib.suppress(Exception):
+                    stream.close()
+            runtime.close()
     except (KeyboardInterrupt, EOFError):
         print("\nInput cancelled.", file=sys.stderr)
         return 130
@@ -439,7 +500,7 @@ def main() -> int:
             file=sys.stderr,
         )
         return 1
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - top-level CLI error reporting
         print(f"Error: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1
 

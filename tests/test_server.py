@@ -12,6 +12,7 @@ import torch
 from fastapi.testclient import TestClient
 
 import server.app as server_app
+from engine.cache.runtime import CacheConfig
 from engine.loader import read_config
 from models.huihui_moe import Qwen3MoeForCausalLM
 from models.lfm25 import Lfm2ForCausalLM
@@ -174,13 +175,16 @@ def _real_plugins() -> dict[str, Any]:
     }
 
 
-def _real_manager(snapshots, *, min_new_tokens: int = 0):
+def _real_manager(
+    snapshots, *, min_new_tokens: int = 0, cache_config: CacheConfig | None = None
+):
     tokenizer = RecordingTokenizer(eos_token_id=2)
     manager = NeronaModelManager(
         _real_plugins(),
         device="cpu",
         dtype=torch.float32,
         min_new_tokens=min_new_tokens,
+        cache_config=cache_config,
         snapshot_resolver=lambda model_id: snapshots[model_id],
         tokenizer_factory=lambda _snapshot: tokenizer,
         config_reader=read_config,
@@ -1482,3 +1486,253 @@ def test_launcher_configures_host_port_model_and_utilization(monkeypatch):
         server_app.main(["--port", "70000"])
     with pytest.raises(SystemExit):
         server_app.main(["--min-new-tokens", "-1"])
+
+
+@pytest.mark.parametrize("model_id", ALL_MODEL_IDS)
+@pytest.mark.parametrize("paged", [False, True], ids=["contiguous", "paged"])
+def test_radix_cache_reuse_across_api_requests_with_diagnostics(
+    tiny_model_snapshots, model_id, paged
+):
+    cache_config = CacheConfig(
+        enable_paged_attention=paged,
+        enable_radix_attention=True,
+        block_size=2,
+        radix_cache_capacity=64,
+    )
+    manager, _ = _real_manager(
+        tiny_model_snapshots, cache_config=cache_config
+    )
+    app = create_app(manager=manager)
+
+    with TestClient(app) as client:
+        before = client.get("/diagnostics").json()
+        assert before["cache_config"]["enable_radix_attention"] is True
+        assert before["cache_config"]["enable_paged_attention"] is paged
+        assert before["loaded_model"] is None
+        assert before["runtime"] is None
+
+        payload = {
+            "model": model_id,
+            "messages": [{"role": "user", "content": "Repeat me"}],
+            "max_tokens": 3,
+            "temperature": 0,
+        }
+        first = client.post("/v1/chat/completions", json=payload)
+        assert first.status_code == 200, first.text
+        first_choice = first.json()["choices"][0]["message"]["content"]
+
+        after_first = client.get("/diagnostics").json()
+        assert after_first["loaded_model"] == model_id
+        runtime_first = after_first["runtime"]
+        assert runtime_first["config"]["enable_radix_attention"] is True
+        assert runtime_first["radix"]["cached_tokens"] == 3
+        assert runtime_first["generation"]["sequences"] == 1
+        assert runtime_first["generation"]["radix_misses"] == 1
+        assert runtime_first["generation"]["reused_prefix_tokens"] == 0
+        if paged:
+            assert runtime_first["paged"]["active_blocks"] >= 1
+            assert runtime_first["paged"]["block_size"] == 2
+        else:
+            assert runtime_first["paged"] is None
+
+        second = client.post("/v1/chat/completions", json=payload)
+        assert second.status_code == 200, second.text
+        assert second.json()["choices"][0]["message"]["content"] == first_choice
+
+        stream = client.post(
+            "/v1/chat/completions",
+            json={**payload, "stream": True},
+        )
+        assert stream.status_code == 200, stream.text
+        events = _parse_sse(stream.text)
+        streamed = "".join(
+            event["choices"][0].get("delta", {}).get("content", "")
+            for event in events
+        )
+        assert streamed == first_choice
+
+        after = client.get("/diagnostics").json()
+        runtime = after["runtime"]
+        assert runtime["generation"]["sequences"] == 3
+        assert runtime["generation"]["radix_hits"] >= 2
+        assert runtime["generation"]["reused_prefix_tokens"] >= 6
+        assert runtime["radix"]["hits"] >= 2
+        assert runtime["radix"]["active_leases"] == 0
+        if paged:
+            assert runtime["paged"]["active_blocks"] >= 1
+            assert runtime["paged"]["cow_copies"] >= 0
+
+        loaded = manager._loaded
+        assert loaded is not None and loaded.runtime is not None
+        old_runtime = loaded.runtime
+        old_manager = old_runtime.block_manager if paged else None
+        manager.unload()
+        assert old_runtime.closed
+        assert old_runtime.radix_cache is not None
+        assert old_runtime.radix_cache.stats()["active_leases"] == 0
+        if old_manager is not None:
+            old_manager.assert_empty()
+        unloaded = client.get("/diagnostics").json()
+        assert unloaded["loaded_model"] is None
+        assert unloaded["runtime"] is None
+
+        # Reloading uses a fresh runtime and starts from a cold cache.
+        third = client.post("/v1/chat/completions", json=payload)
+        assert third.status_code == 200, third.text
+        reloaded = client.get("/diagnostics").json()["runtime"]
+        assert reloaded["generation"]["sequences"] == 1
+        assert reloaded["generation"]["radix_hits"] == 0
+        assert reloaded["generation"]["radix_misses"] == 1
+    manager.close()
+
+
+@pytest.mark.parametrize("model_id", ALL_MODEL_IDS)
+def test_streaming_requests_release_paged_blocks_without_radix(
+    tiny_model_snapshots, model_id
+):
+    cache_config = CacheConfig(
+        enable_paged_attention=True,
+        enable_radix_attention=False,
+        block_size=2,
+        radix_cache_capacity=32,
+    )
+    manager, _ = _real_manager(
+        tiny_model_snapshots, cache_config=cache_config
+    )
+    app = create_app(manager=manager)
+    with TestClient(app) as client:
+        stream = client.post(
+            "/v1/chat/completions",
+            json={
+                "model": model_id,
+                "messages": [{"role": "user", "content": "Hi"}],
+                "max_tokens": 4,
+                "temperature": 0,
+                "stream": True,
+            },
+        )
+        assert stream.status_code == 200, stream.text
+        assert stream.text.endswith("\n\n")
+        diagnostics = client.get("/diagnostics").json()["runtime"]
+        assert diagnostics["paged"] is not None
+        assert diagnostics["paged"]["active_blocks"] == 0
+        assert diagnostics["paged"]["allocated_blocks"] >= 1
+        assert diagnostics["radix"] is None
+    manager.close()
+
+
+def test_cache_config_is_independent_of_openai_response_schema(
+    tiny_model_snapshots,
+):
+    cache_config = CacheConfig(
+        enable_paged_attention=True,
+        enable_radix_attention=True,
+        block_size=4,
+        radix_cache_capacity=16,
+    )
+    manager, _ = _real_manager(
+        tiny_model_snapshots, cache_config=cache_config
+    )
+    app = create_app(manager=manager)
+    with TestClient(app) as client:
+        models = client.get("/v1/models").json()
+        assert set(models) == {"object", "data"}
+        assert set(models["data"][0]) == {"id", "object", "created", "owned_by"}
+        response = client.post(
+            "/v1/chat/completions",
+            json={
+                "model": LFM_ID,
+                "messages": [{"role": "user", "content": "Hi"}],
+                "max_tokens": 1,
+                "temperature": 0,
+            },
+        )
+        assert response.status_code == 200, response.text
+        body = response.json()
+        assert "diagnostics" not in body
+        assert set(body) == {
+            "id",
+            "object",
+            "created",
+            "model",
+            "choices",
+            "usage",
+        }
+        diagnostics = client.get("/diagnostics").json()
+        assert diagnostics["cache_config"] == cache_config.to_dict()
+        assert diagnostics["cache_mode"] == "paged+radix"
+        assert diagnostics["runtime"]["attached_model"] == "Lfm2ForCausalLM"
+    manager.close()
+
+
+def test_server_cli_cache_flags_and_validation(monkeypatch):
+    captured: dict[str, Any] = {}
+
+    def fake_create_app(**kwargs):
+        captured.setdefault("calls", []).append(kwargs)
+        return object()
+
+    monkeypatch.setattr(server_app, "create_app", fake_create_app)
+    monkeypatch.setattr(server_app.uvicorn, "run", lambda *args, **kwargs: None)
+
+    code = server_app.main(
+        [
+            "--enable-paged-attention",
+            "--enable-radix-attention",
+            "--block-size",
+            "8",
+            "--radix-cache-capacity",
+            "64",
+            "--device",
+            "cpu",
+        ]
+    )
+    assert code == 0
+    config = captured["calls"][-1]["cache_config"]
+    assert config == CacheConfig(
+        enable_paged_attention=True,
+        enable_radix_attention=True,
+        block_size=8,
+        radix_cache_capacity=64,
+    )
+
+    # Default invocation keeps all cache features disabled and omits the
+    # cache_config kwarg to preserve existing launcher callers/tests.
+    code = server_app.main(["--device", "cpu"])
+    assert code == 0
+    assert "cache_config" not in captured["calls"][-1]
+
+    code = server_app.main(
+        ["--enable-paged-attention", "--block-size", "16", "--device", "cpu"]
+    )
+    assert code == 0
+    assert captured["calls"][-1]["cache_config"] == CacheConfig(
+        enable_paged_attention=True, block_size=16
+    )
+
+    for bad_args in (
+        ["--block-size", "0"],
+        ["--block-size", "-4"],
+        ["--radix-cache-capacity", "0"],
+        ["--radix-cache-capacity", "abc"],
+    ):
+        with pytest.raises(SystemExit):
+            server_app.main(bad_args)
+
+
+def test_create_app_cache_config_validation(tiny_model_snapshots):
+    manager, _ = _real_manager(tiny_model_snapshots)
+    with pytest.raises(TypeError):
+        create_app(manager=manager, cache_config="not-a-config")  # type: ignore[arg-type]
+    with pytest.raises(ValueError):
+        create_app(
+            manager=manager,
+            cache_config=CacheConfig(enable_paged_attention=True),
+            block_size=4,
+        )
+    with pytest.raises(ValueError):
+        create_app(
+            manager=manager,
+            enable_paged_attention=True,
+            cache_config=CacheConfig(),
+        )

@@ -1,6 +1,6 @@
-"""Future RadixAttention prefix-cache backend.
+"""Compatibility exports for the RadixAttention prefix cache backend."""
+from __future__ import annotations
 
-Not implemented yet. A future implementation will use a prefix tree and the
-:class:`attention.interface.PrefixCache` interface to cache token prefixes and
-opaque model state snapshots. It is a prefix cache, not an attention kernel.
-"""
+from engine.cache.radix import RadixPrefixCache
+
+__all__ = ["RadixPrefixCache"]

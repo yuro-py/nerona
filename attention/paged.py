@@ -1,6 +1,7 @@
-"""Future PagedAttention KV-cache backend.
+"""Compatibility exports for the PagedAttention cache backend."""
+from __future__ import annotations
 
-Not implemented yet. A future implementation will manage block allocation and
-access behind the :class:`attention.interface.KVCache` interface; it is not an
-attention kernel and does not replace full-attention math.
-"""
+from engine.cache.block_manager import PagedBlockManager
+from engine.cache.paged import PagedCacheSnapshot, PagedKVCache
+
+__all__ = ["PagedBlockManager", "PagedCacheSnapshot", "PagedKVCache"]

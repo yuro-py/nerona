@@ -1,0 +1,70 @@
+{
+  "cells": 24,
+  "validation_failures": [],
+  "gpu_missing": [],
+  "cold_start_count": 24,
+  "profiling_completed_counts": [
+    100
+  ],
+  "warmup_completed_counts": [
+    10
+  ],
+  "error_rates": [
+    0.0
+  ],
+  "aiperf_native_telemetry_empty_cells": 24,
+  "comparison_to_original": {
+    "original_cells": 24,
+    "validation_cells": 24
+  },
+  "top_variability": [
+    {
+      "model": "lfm2-5-350m",
+      "workload": "unrelated_prompts",
+      "mode": "paged_only",
+      "latency_cv_pct": 25.9
+    },
+    {
+      "model": "huihui-moe-0-8b-2e",
+      "workload": "unrelated_prompts",
+      "mode": "radix_only",
+      "latency_cv_pct": 21.56
+    },
+    {
+      "model": "huihui-moe-0-8b-2e",
+      "workload": "repeated_prefix",
+      "mode": "off_off",
+      "latency_cv_pct": 17.82
+    },
+    {
+      "model": "lfm2-5-350m",
+      "workload": "unrelated_prompts",
+      "mode": "radix_only",
+      "latency_cv_pct": 17.23
+    },
+    {
+      "model": "lfm2-5-350m",
+      "workload": "repeated_prefix",
+      "mode": "paged_only",
+      "latency_cv_pct": 15.48
+    }
+  ],
+  "anomalies": [
+    "huihui-moe-0-8b-2e / repeated_prefix / off_off: MAX>2xP50, 2 req>2x median (latency mean=1109.25 ms, p50=1059.07 ms, p95=1291.18 ms, max=2265.41 ms at request #62)",
+    "huihui-moe-0-8b-2e / repeated_prefix / radix_only: TTFT_CV>50% (latency mean=1061.39 ms, p50=1048.02 ms, p95=1185.40 ms, max=1573.32 ms at request #6)",
+    "huihui-moe-0-8b-2e / repeated_prefix / paged_radix: TTFT_CV>50% (latency mean=2032.00 ms, p50=2004.49 ms, p95=2259.67 ms, max=2724.32 ms at request #97)",
+    "huihui-moe-0-8b-2e / unrelated_prompts / off_off: TTFT_CV>50% (latency mean=1022.20 ms, p50=970.57 ms, p95=1317.13 ms, max=1784.40 ms at request #39)",
+    "huihui-moe-0-8b-2e / unrelated_prompts / radix_only: TTFT_CV>50%, MAX>2xP50, 1 req>2x median (latency mean=1019.59 ms, p50=966.69 ms, p95=1264.32 ms, max=2758.98 ms at request #1)",
+    "huihui-moe-0-8b-2e / unrelated_prompts / paged_radix: TTFT_CV>50%, MAX>2xP50, 1 req>2x median (latency mean=1454.61 ms, p50=1387.73 ms, p95=1725.21 ms, max=3009.80 ms at request #69)",
+    "lfm2-5-350m / repeated_prefix / off_off: MAX>2xP50, 1 req>2x median (latency mean=349.53 ms, p50=338.29 ms, p95=394.86 ms, max=712.75 ms at request #20)",
+    "lfm2-5-350m / repeated_prefix / paged_only: MAX>2xP50, 1 req>2x median (latency mean=583.20 ms, p50=560.51 ms, p95=674.33 ms, max=1133.20 ms at request #62)",
+    "lfm2-5-350m / repeated_prefix / paged_radix: TTFT_CV>50% (latency mean=575.68 ms, p50=552.42 ms, p95=661.19 ms, max=1076.56 ms at request #32)",
+    "lfm2-5-350m / unrelated_prompts / paged_only: LAT_CV>25%, MAX>2xP50, 2 req>2x median (latency mean=478.55 ms, p50=462.81 ms, p95=535.56 ms, max=1522.85 ms at request #66)",
+    "lfm2-5-350m / unrelated_prompts / radix_only: TTFT_CV>50%, MAX>2xP50, 1 req>2x median (latency mean=339.53 ms, p50=331.21 ms, p95=367.91 ms, max=874.09 ms at request #32)",
+    "lfm2-5-350m / unrelated_prompts / paged_radix: TTFT_CV>50% (latency mean=444.57 ms, p50=437.03 ms, p95=481.77 ms, max=807.08 ms at request #66)",
+    "qwen3-5-0-8b / repeated_prefix / radix_only: TTFT_CV>50%, MAX>2xP50, 1 req>2x median (latency mean=771.29 ms, p50=753.41 ms, p95=866.18 ms, max=1597.46 ms at request #78)",
+    "qwen3-5-0-8b / repeated_prefix / paged_radix: TTFT_CV>50% (latency mean=1050.55 ms, p50=1012.86 ms, p95=1310.90 ms, max=2003.76 ms at request #32)",
+    "qwen3-5-0-8b / unrelated_prompts / radix_only: TTFT_CV>50% (latency mean=817.69 ms, p50=792.19 ms, p95=955.18 ms, max=1342.64 ms at request #13)",
+    "qwen3-5-0-8b / unrelated_prompts / paged_radix: TTFT_CV>50% (latency mean=953.20 ms, p50=935.73 ms, p95=1155.20 ms, max=1259.73 ms at request #40)"
+  ]
+}

@@ -35,12 +35,16 @@ Streaming decode:
 """
 from __future__ import annotations
 
+import contextlib
 import inspect
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from typing import Any
 
 import torch
+
+from engine.cache.runtime import CacheRuntime
+from engine.cache.state import release_state, restore_state
 
 
 @dataclass
@@ -116,6 +120,10 @@ class GenerationStream:
         close = getattr(self._iterator, "close", None)
         if callable(close):
             close()
+
+    def __del__(self) -> None:  # pragma: no cover - safety net for leaks
+        with contextlib.suppress(Exception):
+            self.close()
 
     def __next__(self) -> str:
         if self._done:
@@ -306,6 +314,30 @@ def _prepare_generation(
     return input_ids, prompt_tokens, eos_ids, stop_ids
 
 
+def _resolve_cache_runtime(
+    model: torch.nn.Module,
+    cache_runtime: CacheRuntime | None,
+) -> CacheRuntime | None:
+    runtime = cache_runtime
+    if runtime is None:
+        runtime = getattr(model, "_nerona_cache_runtime", None)
+    if runtime is None:
+        return None
+    if not isinstance(runtime, CacheRuntime):
+        raise TypeError(
+            "cache_runtime must be a CacheRuntime or None, got "
+            f"{type(runtime).__name__}"
+        )
+    attached = getattr(model, "_nerona_cache_runtime", None)
+    if attached is None:
+        runtime.attach(model)
+    elif attached is not runtime:
+        raise RuntimeError(
+            "model already has a different CacheRuntime attached"
+        )
+    return runtime
+
+
 def _iter_generated_token_ids(
     model: torch.nn.Module,
     input_ids: torch.Tensor,
@@ -318,6 +350,7 @@ def _iter_generated_token_ids(
     eos_ids: set[int],
     stop_ids: set[int],
     use_cache: bool,
+    cache_runtime: CacheRuntime | None = None,
 ) -> Iterator[int]:
     """Yield accepted token IDs and return the finish reason via StopIteration."""
     if max_new_tokens == 0:
@@ -346,37 +379,138 @@ def _iter_generated_token_ids(
 
     nerona_step = getattr(model, "nerona_step", None)
     if callable(nerona_step):
+        runtime = _resolve_cache_runtime(model, cache_runtime)
+        if (
+            use_cache
+            and runtime is not None
+            and (runtime.paged_enabled or runtime.radix_enabled)
+            and not callable(getattr(model, "_new_state", None))
+        ):
+            raise RuntimeError(
+                "PagedAttention/RadixAttention requires a stateful model "
+                "implementing nerona_step() and _new_state()"
+            )
+
         if use_cache:
-            logits, state = nerona_step(input_ids, state=None)
-            logits = _last_token_logits(logits)
-            for step in range(max_new_tokens):
-                next_id = pick_next(logits, step)
-                reason = classify(next_id)
-                if reason is not None:
-                    return reason
-                yield next_id
-                if step + 1 >= max_new_tokens:
-                    return "length"
-                next_token = input_ids.new_tensor([[next_id]])
-                logits, state = nerona_step(next_token, state=state)
-                logits = _last_token_logits(logits)
+            prompt_ids = [int(token_id) for token_id in input_ids[0].tolist()]
+            radix = (
+                runtime
+                if runtime is not None and runtime.radix_enabled
+                else None
+            )
+            if runtime is not None:
+                runtime.record_sequence_start(prompt_tokens=len(prompt_ids))
+
+            state = None
+            full_prefix_hit = False
+            try:
+                if radix is not None:
+                    match = radix.lookup_prefix(prompt_ids)
+                    if match is not None:
+                        matched = int(match.matched_tokens)
+                        snapshot = match.state
+                        if matched <= 0 or matched > len(prompt_ids):
+                            radix.release_match(match)
+                            raise RuntimeError(
+                                f"radix cache returned invalid prefix length "
+                                f"{matched} for a {len(prompt_ids)}-token prompt"
+                            )
+                        try:
+                            restored = restore_state(model, snapshot)
+                            snapshot_logits = getattr(snapshot, "last_logits", None)
+                        finally:
+                            radix.release_match(match)
+                        state = restored
+                        suffix = input_ids[:, matched:]
+                        suffix_tokens = int(suffix.shape[1])
+                        if suffix_tokens == 0:
+                            if not isinstance(snapshot_logits, torch.Tensor):
+                                raise RuntimeError(
+                                    "radix prefix hit has no prompt-end logits"
+                                )
+                            logits = _last_token_logits(snapshot_logits)
+                            if logits.device != input_ids.device:
+                                logits = logits.to(input_ids.device)
+                            radix.record_radix_hit(
+                                matched_tokens=matched,
+                                prompt_tokens=len(prompt_ids),
+                                suffix_tokens=0,
+                            )
+                            full_prefix_hit = True
+                        else:
+                            extend_fn = getattr(model, "nerona_extend", None)
+                            if not callable(extend_fn):
+                                raise RuntimeError(
+                                    "RadixAttention suffix prefill requires the "
+                                    "model to implement nerona_extend()"
+                                )
+                            logits, state = extend_fn(suffix, state=state)
+                            logits = _last_token_logits(logits)
+                            radix.record_radix_hit(
+                                matched_tokens=matched,
+                                prompt_tokens=len(prompt_ids),
+                                suffix_tokens=suffix_tokens,
+                            )
+                    else:
+                        radix.record_radix_miss(
+                            prompt_tokens=len(prompt_ids)
+                        )
+
+                if state is None:
+                    logits, state = nerona_step(input_ids, state=None)
+                    logits = _last_token_logits(logits)
+
+                if radix is not None and not full_prefix_hit:
+                    radix.insert_prefix(
+                        prompt_ids,
+                        state,
+                        last_logits=logits,
+                        model=model,
+                    )
+
+                for step in range(max_new_tokens):
+                    next_id = pick_next(logits, step)
+                    reason = classify(next_id)
+                    if reason is not None:
+                        return reason
+                    yield next_id
+                    if step + 1 >= max_new_tokens:
+                        return "length"
+                    if runtime is not None:
+                        runtime.record_decode_step()
+                    next_token = input_ids.new_tensor([[next_id]])
+                    logits, state = nerona_step(next_token, state=state)
+                    logits = _last_token_logits(logits)
+            finally:
+                release_state(state)
         else:
             current_ids = input_ids
             for step in range(max_new_tokens):
-                logits, _ = nerona_step(current_ids, state=None)
-                logits = _last_token_logits(logits)
-                next_id = pick_next(logits, step)
-                reason = classify(next_id)
-                if reason is not None:
-                    return reason
-                yield next_id
-                if step + 1 >= max_new_tokens:
-                    return "length"
-                current_ids = torch.cat(
-                    [current_ids, input_ids.new_tensor([[next_id]])], dim=1
-                )
+                logits, temp_state = nerona_step(current_ids, state=None)
+                try:
+                    logits = _last_token_logits(logits)
+                    next_id = pick_next(logits, step)
+                    reason = classify(next_id)
+                    if reason is not None:
+                        return reason
+                    yield next_id
+                    if step + 1 >= max_new_tokens:
+                        return "length"
+                    current_ids = torch.cat(
+                        [current_ids, input_ids.new_tensor([[next_id]])], dim=1
+                    )
+                finally:
+                    release_state(temp_state)
         return "length"
 
+    runtime = _resolve_cache_runtime(model, cache_runtime)
+    if use_cache and runtime is not None and (
+        runtime.paged_enabled or runtime.radix_enabled
+    ):
+        raise RuntimeError(
+            "PagedAttention/RadixAttention requires a model implementing "
+            "nerona_step() and _new_state()"
+        )
     forward_fn, accepts_past, accepts_use_cache = _forward_capabilities(model)
 
     def call_forward(ids: torch.Tensor, past=None, cache_enabled: bool = False):
@@ -427,7 +561,6 @@ def _iter_generated_token_ids(
             logits = _last_token_logits(output)
     return "length"
 
-
 def _collect_generation(
     tokenizer,
     token_iter: Iterator[int],
@@ -438,23 +571,27 @@ def _collect_generation(
     generated_ids: list[int] = []
     finish_reason = "length"
     decoder = _make_stream_decoder(tokenizer) if on_text is not None else None
+    try:
+        while True:
+            try:
+                token_id = next(token_iter)
+            except StopIteration as stop:
+                finish_reason = stop.value if isinstance(stop.value, str) else "length"
+                break
+            generated_ids.append(token_id)
+            if decoder is not None:
+                piece = decoder.add(token_id)
+                if piece:
+                    on_text(piece)
 
-    while True:
-        try:
-            token_id = next(token_iter)
-        except StopIteration as stop:
-            finish_reason = stop.value if isinstance(stop.value, str) else "length"
-            break
-        generated_ids.append(token_id)
         if decoder is not None:
-            piece = decoder.add(token_id)
-            if piece:
-                on_text(piece)
-
-    if decoder is not None:
-        tail = decoder.flush()
-        if tail:
-            on_text(tail)
+            tail = decoder.flush()
+            if tail:
+                on_text(tail)
+    finally:
+        close = getattr(token_iter, "close", None)
+        if callable(close):
+            close()
 
     text = tokenizer.decode(generated_ids) if generated_ids else ""
     return GenerationResult(
@@ -474,30 +611,34 @@ def _stream_text_chunks(
     generated_ids: list[int] = []
     finish_reason = "length"
     decoder = _make_stream_decoder(tokenizer)
+    try:
+        while True:
+            try:
+                token_id = next(token_iter)
+            except StopIteration as stop:
+                finish_reason = stop.value if isinstance(stop.value, str) else "length"
+                break
+            generated_ids.append(token_id)
+            piece = decoder.add(token_id)
+            if piece:
+                yield piece
 
-    while True:
-        try:
-            token_id = next(token_iter)
-        except StopIteration as stop:
-            finish_reason = stop.value if isinstance(stop.value, str) else "length"
-            break
-        generated_ids.append(token_id)
-        piece = decoder.add(token_id)
-        if piece:
-            yield piece
+        tail = decoder.flush()
+        if tail:
+            yield tail
 
-    tail = decoder.flush()
-    if tail:
-        yield tail
-
-    text = tokenizer.decode(generated_ids) if generated_ids else ""
-    return GenerationResult(
-        text=text,
-        token_ids=generated_ids,
-        prompt_tokens=prompt_tokens,
-        generated_tokens=len(generated_ids),
-        finish_reason=finish_reason,
-    )
+        text = tokenizer.decode(generated_ids) if generated_ids else ""
+        return GenerationResult(
+            text=text,
+            token_ids=generated_ids,
+            prompt_tokens=prompt_tokens,
+            generated_tokens=len(generated_ids),
+            finish_reason=finish_reason,
+        )
+    finally:
+        close = getattr(token_iter, "close", None)
+        if callable(close):
+            close()
 
 
 @torch.inference_mode()
@@ -517,9 +658,11 @@ def generate(
     prompt_formatter: Callable[[str], str] | None = None,
     use_cache: bool = True,
     on_text: Callable[[str], None] | None = None,
+    cache_runtime: CacheRuntime | None = None,
 ) -> GenerationResult:
     if on_text is not None and not callable(on_text):
         raise TypeError("on_text must be callable or None")
+    runtime = _resolve_cache_runtime(model, cache_runtime)
 
     input_ids, prompt_tokens, eos_ids, stop_ids = _prepare_generation(
         model,
@@ -546,6 +689,7 @@ def generate(
         eos_ids=eos_ids,
         stop_ids=stop_ids,
         use_cache=use_cache,
+        cache_runtime=runtime,
     )
     return _collect_generation(
         tokenizer,
@@ -571,6 +715,7 @@ def generate_stream(
     stop_token_ids: set[int] | list[int] | tuple[int, ...] | None = None,
     prompt_formatter: Callable[[str], str] | None = None,
     use_cache: bool = True,
+    cache_runtime: CacheRuntime | None = None,
 ) -> GenerationStream:
     """Return a streaming iterator of decoded text deltas.
 
@@ -578,6 +723,7 @@ def generate_stream(
     exhausting the iterator, ``stream.result`` contains the final
     :class:`GenerationResult`.
     """
+    runtime = _resolve_cache_runtime(model, cache_runtime)
     input_ids, prompt_tokens, eos_ids, stop_ids = _prepare_generation(
         model,
         tokenizer,
@@ -603,6 +749,7 @@ def generate_stream(
         eos_ids=eos_ids,
         stop_ids=stop_ids,
         use_cache=use_cache,
+        cache_runtime=runtime,
     )
     return GenerationStream(
         _stream_text_chunks(tokenizer, token_iter, prompt_tokens)

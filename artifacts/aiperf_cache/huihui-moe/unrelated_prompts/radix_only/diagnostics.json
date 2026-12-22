@@ -1,0 +1,64 @@
+{
+  "cache_config": {
+    "enable_paged_attention": false,
+    "enable_radix_attention": true,
+    "block_size": 16,
+    "radix_cache_capacity": 4096,
+    "radix_eviction_policy": "lru"
+  },
+  "cache_mode": "contiguous+radix",
+  "loaded_model": "huihui-ai/Huihui-MoE-0.8B-2E",
+  "runtime": {
+    "config": {
+      "enable_paged_attention": false,
+      "enable_radix_attention": true,
+      "block_size": 16,
+      "radix_cache_capacity": 4096,
+      "radix_eviction_policy": "lru"
+    },
+    "mode": "contiguous+radix",
+    "paged_enabled": false,
+    "radix_enabled": true,
+    "attached_model": "Qwen3MoeForCausalLM",
+    "paged": null,
+    "radix": {
+      "policy": "lru",
+      "capacity": 4096,
+      "cached_tokens": 780,
+      "cached_entries": 12,
+      "tree_nodes": 15,
+      "active_leases": 0,
+      "lookups": 12,
+      "hits": 0,
+      "misses": 12,
+      "tokens_reused": 0,
+      "inserts": 12,
+      "inserts_replaced": 0,
+      "inserts_rejected": 0,
+      "evictions": 0,
+      "evicted_tokens": 0,
+      "invalidations": 0,
+      "invalidated_tokens": 0,
+      "clears": 0
+    },
+    "generation": {
+      "sequences": 12,
+      "radix_hits": 0,
+      "radix_full_hits": 0,
+      "radix_suffix_hits": 0,
+      "radix_misses": 12,
+      "prompt_tokens": 780,
+      "reused_prefix_tokens": 0,
+      "prefill_tokens_computed": 780,
+      "prefill_calls": 12,
+      "decode_steps": 372
+    }
+  },
+  "gpu_memory": {
+    "device": 0,
+    "allocated_bytes": 1813817344,
+    "reserved_bytes": 1849688064,
+    "peak_allocated_bytes": 1833968128,
+    "peak_reserved_bytes": 1849688064
+  }
+}

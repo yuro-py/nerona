@@ -1,0 +1,256 @@
+{
+  "data": [
+    {
+      "session_id": "d503e1cf-bea4-499c-85a4-0ef675ceb3e6",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "A harbor engineer is comparing daily tide gauge readings with local weather records. Explain how the gauge measures changing sea level, why atmospheric pressure and wind can shift the observed height, and how the engineer would separate a long-term trend from short storm surges using only a table of hourly observations."
+            }
+          ],
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_completion_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "45aa90d0-84cc-4199-89c7-4ae13b9b6851",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "A woodworking student is learning to sharpen a bench chisel on a flat water stone. Describe how to establish a consistent bevel angle, how to raise a burr along the cutting edge, and how to verify that the edge is straight before polishing it on a leather strop."
+            }
+          ],
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_completion_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "a3444438-13a3-4500-8da6-1f9982b56fc0",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "During a winter expedition, a radio operator notices that a battery pack loses capacity much faster than its label predicts. Discuss how cold temperatures affect electrochemical reactions inside the cells and suggest three practical ways the team could keep essential instruments running overnight."
+            }
+          ],
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_completion_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "8a32f91f-9092-42ee-b679-ba7611e0eace",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "A city planner wants to convert an abandoned rail corridor into a walking path lined with native shrubs. Outline the steps for surveying the right of way, assessing drainage and soil contamination, and choosing a planting schedule that will survive both summer heat and occasional flooding."
+            }
+          ],
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_completion_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "00eab02f-d533-49c7-964f-710003f5727d",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "A librarian is designing a catalog for a collection of nineteenth century maps. Explain how to record titles, dates, publishers, scale, and physical condition consistently, and why cross-referencing place names that changed over time helps researchers find the items they need."
+            }
+          ],
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_completion_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "7b99c013-8731-477a-a3d0-7658c8be05a5",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "An astronomy club is preparing a public viewing night with three telescopes aimed at the Moon, a bright planet, and a distant star cluster. Describe how to set up the instruments before sunset, how to explain magnification to beginners, and how to keep lines moving safely in the dark."
+            }
+          ],
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_completion_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "a4e5d84e-a0f6-4175-b4d9-19458cdb9404",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "A beekeeper notices fewer foraging bees in a hillside orchard after a cool, rainy spring. Compare possible explanations involving weather, pesticide exposure, food availability, and hive health, and describe what simple observations over the next month would help distinguish among them."
+            }
+          ],
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_completion_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "39155b13-aa85-4f9c-b326-f4d5577810c6",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "A software team is migrating a small archive service from a single server to several replicas. Explain why immutable timestamped backups are important during the transition, how checksums detect corrupted files, and what tests should confirm that clients still receive the same responses they did before."
+            }
+          ],
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_completion_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "f63a9c60-5844-4a7b-bc30-7e2b2e1db3cf",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "A sailmaker is repairing a torn mainsail before a weekend regatta. Describe how to inspect the cloth around the tear, choose a patch shape that spreads tension evenly, align the threads of the patch with the original weave, and sew a seam that will not pucker when the sail is raised."
+            }
+          ],
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_completion_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "c4e9130d-d9f2-4525-a121-9b7e93dda0d3",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "A museum conservator is preparing an exhibit of eighteenth-century scientific instruments. Discuss how temperature, humidity, and light affect brass and glass components, why gloves are worn when handling metal fittings, and how display cases can be monitored without disturbing the objects."
+            }
+          ],
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_completion_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "7306a886-b95d-4010-9463-0093e11a9eba",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "A secondary school teacher wants students to measure the speed of sound using two microphones and a classroom computer. Explain how to space the microphones, how to detect the arrival time of a sharp clap, and how repeating each trial can reduce the effect of random errors."
+            }
+          ],
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_completion_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "21c0145a-b21d-48be-a0ab-e5d6a00ab343",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "A mountain refuge manager is planning a new footbridge across a rocky stream. Explain what information about flood levels, span length, and expected foot traffic is needed before choosing materials, and why building the bridge slightly above the highest recorded debris line matters."
+            }
+          ],
+          "model": "LiquidAI/LFM2.5-350M",
+          "stream": true,
+          "max_completion_tokens": 32,
+          "temperature": 0,
+          "seed": 42,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    }
+  ]
+}

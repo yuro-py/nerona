@@ -20,6 +20,11 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from engine.cache.runtime import (
+    DEFAULT_BLOCK_SIZE,
+    DEFAULT_RADIX_CACHE_CAPACITY,
+    CacheConfig,
+)
 from engine.memory import (
     GPU_MEMORY_UTILIZATION_DEFAULT,
     GPU_MEMORY_UTILIZATION_MAX,
@@ -95,11 +100,72 @@ def create_app(
     model: str | None = None,
     gpu_memory_utilization: int | None = None,
     min_new_tokens: int | None = None,
+    cache_config: CacheConfig | None = None,
+    enable_paged_attention: bool | None = None,
+    enable_radix_attention: bool | None = None,
+    block_size: int | None = None,
+    radix_cache_capacity: int | None = None,
+    radix_eviction_policy: str | None = None,
     device: str | torch.device | None = None,
     dtype: str | torch.dtype | None = None,
     plugins: dict | None = None,
 ) -> FastAPI:
     """Create the API app; service/manager injection is useful for tests."""
+    if cache_config is not None and not isinstance(cache_config, CacheConfig):
+        raise TypeError("cache_config must be a CacheConfig or None")
+    overrides = {
+        "enable_paged_attention": enable_paged_attention,
+        "enable_radix_attention": enable_radix_attention,
+        "block_size": block_size,
+        "radix_cache_capacity": radix_cache_capacity,
+        "radix_eviction_policy": radix_eviction_policy,
+    }
+    any_overrides = any(value is not None for value in overrides.values())
+    if cache_config is not None and any_overrides:
+        raise ValueError(
+            "pass either cache_config or individual cache options, not both"
+        )
+    if cache_config is None:
+        injected_manager = (
+            manager
+            if manager is not None
+            else (
+                getattr(service, "manager", None)
+                if service is not None
+                else None
+            )
+        )
+        injected_config = getattr(injected_manager, "cache_config", None)
+        if (
+            not any_overrides
+            and isinstance(injected_config, CacheConfig)
+        ):
+            cache_config = injected_config
+        else:
+            defaults = CacheConfig()
+            cache_config = CacheConfig(
+                enable_paged_attention=(
+                    defaults.enable_paged_attention
+                    if enable_paged_attention is None
+                    else enable_paged_attention
+                ),
+                enable_radix_attention=(
+                    defaults.enable_radix_attention
+                    if enable_radix_attention is None
+                    else enable_radix_attention
+                ),
+                block_size=defaults.block_size if block_size is None else block_size,
+                radix_cache_capacity=(
+                    defaults.radix_cache_capacity
+                    if radix_cache_capacity is None
+                    else radix_cache_capacity
+                ),
+                radix_eviction_policy=(
+                    defaults.radix_eviction_policy
+                    if radix_eviction_policy is None
+                    else radix_eviction_policy
+                ),
+            )
     if service is None:
         if manager is None:
             discovered = plugins if plugins is not None else discover_plugins()
@@ -147,10 +213,31 @@ def create_app(
                 dtype=_parse_dtype(selected_dtype),
                 gpu_memory_utilization=utilization,
                 min_new_tokens=selected_min_new_tokens,
+                cache_config=cache_config,
             )
             service = OpenAIService(manager)
         else:
+            manager_config = getattr(manager, "cache_config", None)
+            if (
+                cache_config is not None
+                and manager_config is not None
+                and cache_config != manager_config
+            ):
+                raise ValueError(
+                    "cache_config does not match the injected manager configuration"
+                )
             service = OpenAIService(manager, min_new_tokens=min_new_tokens)
+    else:
+        active_manager = manager if manager is not None else service.manager
+        manager_config = getattr(active_manager, "cache_config", None)
+        if (
+            manager_config is not None
+            and cache_config is not None
+            and cache_config != manager_config
+        ):
+            raise ValueError(
+                "cache_config does not match the injected manager configuration"
+            )
 
     active_manager = service.manager
 
@@ -285,6 +372,40 @@ def _build_parser() -> argparse.ArgumentParser:
         help="model compute/load dtype (default: float16 on CUDA, float32 on CPU)",
     )
     parser.add_argument(
+        "--enable-paged-attention",
+        action="store_true",
+        help=(
+            "store full-attention KV in fixed-size paged blocks "
+            "(default: disabled)"
+        ),
+    )
+    parser.add_argument(
+        "--enable-radix-attention",
+        action="store_true",
+        help=(
+            "cache token-ID prefixes and model states for cross-request reuse "
+            "(default: disabled)"
+        ),
+    )
+    parser.add_argument(
+        "--block-size",
+        type=int,
+        default=DEFAULT_BLOCK_SIZE,
+        help=(
+            "tokens per physical block when PagedAttention is enabled "
+            f"(default: {DEFAULT_BLOCK_SIZE})"
+        ),
+    )
+    parser.add_argument(
+        "--radix-cache-capacity",
+        type=int,
+        default=DEFAULT_RADIX_CACHE_CAPACITY,
+        help=(
+            "maximum cached prefix tokens when RadixAttention is enabled "
+            f"(default: {DEFAULT_RADIX_CACHE_CAPACITY})"
+        ),
+    )
+    parser.add_argument(
         "--log-level",
         default=os.getenv("NERONA_LOG_LEVEL", "info").lower(),
         choices=["critical", "error", "warning", "info", "debug", "trace"],
@@ -309,15 +430,31 @@ def main(argv: list[str] | None = None) -> int:
         )
     if args.min_new_tokens < 0:
         parser.error("--min-new-tokens must be >= 0")
+    if args.block_size <= 0:
+        parser.error("--block-size must be > 0")
+    if args.radix_cache_capacity <= 0:
+        parser.error("--radix-cache-capacity must be > 0")
     try:
-        application = create_app(
-            model=args.model,
-            gpu_memory_utilization=args.gpu_memory_utilization,
-            min_new_tokens=args.min_new_tokens,
-            device=args.device,
-            dtype=args.dtype,
+        cache_config = CacheConfig(
+            enable_paged_attention=args.enable_paged_attention,
+            enable_radix_attention=args.enable_radix_attention,
+            block_size=args.block_size,
+            radix_cache_capacity=args.radix_cache_capacity,
         )
-    except (ValueError, RuntimeError) as exc:
+    except (TypeError, ValueError) as exc:
+        parser.error(str(exc))
+    create_kwargs = {
+        "model": args.model,
+        "gpu_memory_utilization": args.gpu_memory_utilization,
+        "min_new_tokens": args.min_new_tokens,
+        "device": args.device,
+        "dtype": args.dtype,
+    }
+    if cache_config != CacheConfig():
+        create_kwargs["cache_config"] = cache_config
+    try:
+        application = create_app(**create_kwargs)
+    except (ValueError, TypeError, RuntimeError) as exc:
         parser.error(str(exc))
     logging.basicConfig(level=getattr(logging, args.log_level.upper(), logging.INFO))
     uvicorn.run(
