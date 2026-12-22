@@ -98,8 +98,17 @@ class GenerationStream:
         self.result: GenerationResult | None = None
         self._done = False
 
-    def __iter__(self) -> "GenerationStream":
+    def __iter__(self) -> GenerationStream:
         return self
+
+    def close(self) -> None:
+        """Close the underlying generator and release any held model state."""
+        if self._done:
+            return
+        self._done = True
+        close = getattr(self._iterator, "close", None)
+        if callable(close):
+            close()
 
     def __next__(self) -> str:
         if self._done:
