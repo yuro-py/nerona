@@ -1,3 +1,5 @@
+![Banner](./nerona-imu.jpg)
+
 # nerona
 
 Nerona is a small, local inference engine and OpenAI-compatible HTTP server for
