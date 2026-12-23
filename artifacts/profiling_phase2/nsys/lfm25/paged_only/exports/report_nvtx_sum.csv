@@ -1,0 +1,25 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Style,Range
+20.1,245838573,1,245838573.0,245838573.0,245838573,245838573,0.0,PushPop,:P2|lfm25|paged_only|repeated_prefix_cold|DECODE
+18.3,222784916,1,222784916.0,222784916.0,222784916,222784916,0.0,PushPop,:P2|lfm25|paged_only|repeated_prefix_suffix|DECODE
+18.2,222337732,1,222337732.0,222337732.0,222337732,222337732,0.0,PushPop,:P2|lfm25|paged_only|repeated_prefix_full|DECODE
+18.1,221111624,1,221111624.0,221111624.0,221111624,221111624,0.0,PushPop,:P2|lfm25|paged_only|unrelated_prompt_cold|DECODE
+5.1,62497341,1,62497341.0,62497341.0,62497341,62497341,0.0,PushPop,:P2|lfm25|paged_only|repeated_prefix_cold|PREFILL
+4.8,58654029,1,58654029.0,58654029.0,58654029,58654029,0.0,PushPop,:P2|lfm25|paged_only|repeated_prefix_suffix|PREFILL
+4.8,58280370,1,58280370.0,58280370.0,58280370,58280370,0.0,PushPop,:P2SEED|lfm25|paged_only|repeated_prefix_full|PREFILL
+4.8,58064599,1,58064599.0,58064599.0,58064599,58064599,0.0,PushPop,:P2|lfm25|paged_only|repeated_prefix_full|PREFILL
+3.4,41959032,1,41959032.0,41959032.0,41959032,41959032,0.0,PushPop,:P2SEED|lfm25|paged_only|repeated_prefix_suffix|PREFILL
+2.2,26281246,1,26281246.0,26281246.0,26281246,26281246,0.0,PushPop,:P2|lfm25|paged_only|unrelated_prompt_cold|PREFILL
+0.0,337486,1,337486.0,337486.0,337486,337486,0.0,PushPop,:P2SEED|lfm25|paged_only|repeated_prefix_suffix|SAMPLE0
+0.0,321467,1,321467.0,321467.0,321467,321467,0.0,PushPop,:P2|lfm25|paged_only|repeated_prefix_suffix|SAMPLE0
+0.0,309041,1,309041.0,309041.0,309041,309041,0.0,PushPop,:P2SEED|lfm25|paged_only|repeated_prefix_full|SAMPLE0
+0.0,293550,1,293550.0,293550.0,293550,293550,0.0,PushPop,:P2|lfm25|paged_only|repeated_prefix_cold|SAMPLE0
+0.0,233096,1,233096.0,233096.0,233096,233096,0.0,PushPop,:P2|lfm25|paged_only|repeated_prefix_full|SAMPLE0
+0.0,226849,1,226849.0,226849.0,226849,226849,0.0,PushPop,:P2|lfm25|paged_only|unrelated_prompt_cold|SAMPLE0
+0.0,150206,1,150206.0,150206.0,150206,150206,0.0,PushPop,:P2|lfm25|paged_only|repeated_prefix_full|CLEANUP
+0.0,140610,1,140610.0,140610.0,140610,140610,0.0,PushPop,:P2|lfm25|paged_only|repeated_prefix_cold|CLEANUP
+0.0,135689,1,135689.0,135689.0,135689,135689,0.0,PushPop,:P2|lfm25|paged_only|repeated_prefix_suffix|CLEANUP
+0.0,126948,1,126948.0,126948.0,126948,126948,0.0,PushPop,:P2SEED|lfm25|paged_only|repeated_prefix_full|CLEANUP
+0.0,113432,1,113432.0,113432.0,113432,113432,0.0,PushPop,:P2SEED|lfm25|paged_only|repeated_prefix_suffix|CLEANUP
+0.0,88191,1,88191.0,88191.0,88191,88191,0.0,PushPop,:P2|lfm25|paged_only|unrelated_prompt_cold|CLEANUP
+0.0,5461,1,5461.0,5461.0,5461,5461,0.0,PushPop,:P2SEED|lfm25|paged_only|repeated_prefix_full|DECODE
+0.0,4696,1,4696.0,4696.0,4696,4696,0.0,PushPop,:P2SEED|lfm25|paged_only|repeated_prefix_suffix|DECODE

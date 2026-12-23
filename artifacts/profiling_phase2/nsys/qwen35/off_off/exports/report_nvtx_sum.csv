@@ -1,0 +1,25 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Style,Range
+16.9,3499228775,1,3499228775.0,3499228775.0,3499228775,3499228775,0.0,PushPop,:P2|qwen35|off_off|repeated_prefix_suffix|PREFILL
+16.9,3498035957,1,3498035957.0,3498035957.0,3498035957,3498035957,0.0,PushPop,:P2SEED|qwen35|off_off|repeated_prefix_full|PREFILL
+16.9,3497388663,1,3497388663.0,3497388663.0,3497388663,3497388663,0.0,PushPop,:P2|qwen35|off_off|repeated_prefix_full|PREFILL
+15.8,3256069872,1,3256069872.0,3256069872.0,3256069872,3256069872,0.0,PushPop,:P2|qwen35|off_off|repeated_prefix_cold|PREFILL
+15.3,3160055426,1,3160055426.0,3160055426.0,3160055426,3160055426,0.0,PushPop,:P2SEED|qwen35|off_off|repeated_prefix_suffix|PREFILL
+7.8,1606432225,1,1606432225.0,1606432225.0,1606432225,1606432225,0.0,PushPop,:P2|qwen35|off_off|unrelated_prompt_cold|PREFILL
+2.6,541148245,1,541148245.0,541148245.0,541148245,541148245,0.0,PushPop,:P2|qwen35|off_off|repeated_prefix_suffix|DECODE
+2.6,538594989,1,538594989.0,538594989.0,538594989,538594989,0.0,PushPop,:P2|qwen35|off_off|repeated_prefix_full|DECODE
+2.6,535690114,1,535690114.0,535690114.0,535690114,535690114,0.0,PushPop,:P2|qwen35|off_off|repeated_prefix_cold|DECODE
+2.6,535004454,1,535004454.0,535004454.0,535004454,535004454,0.0,PushPop,:P2|qwen35|off_off|unrelated_prompt_cold|DECODE
+0.0,677331,1,677331.0,677331.0,677331,677331,0.0,PushPop,:P2SEED|qwen35|off_off|repeated_prefix_suffix|SAMPLE0
+0.0,665818,1,665818.0,665818.0,665818,665818,0.0,PushPop,:P2|qwen35|off_off|repeated_prefix_suffix|SAMPLE0
+0.0,646679,1,646679.0,646679.0,646679,646679,0.0,PushPop,:P2SEED|qwen35|off_off|repeated_prefix_full|SAMPLE0
+0.0,638519,1,638519.0,638519.0,638519,638519,0.0,PushPop,:P2|qwen35|off_off|unrelated_prompt_cold|SAMPLE0
+0.0,631175,1,631175.0,631175.0,631175,631175,0.0,PushPop,:P2|qwen35|off_off|repeated_prefix_full|SAMPLE0
+0.0,477037,1,477037.0,477037.0,477037,477037,0.0,PushPop,:P2|qwen35|off_off|repeated_prefix_cold|SAMPLE0
+0.0,56072,1,56072.0,56072.0,56072,56072,0.0,PushPop,:P2|qwen35|off_off|repeated_prefix_suffix|CLEANUP
+0.0,55744,1,55744.0,55744.0,55744,55744,0.0,PushPop,:P2|qwen35|off_off|unrelated_prompt_cold|CLEANUP
+0.0,55045,1,55045.0,55045.0,55045,55045,0.0,PushPop,:P2SEED|qwen35|off_off|repeated_prefix_suffix|CLEANUP
+0.0,52440,1,52440.0,52440.0,52440,52440,0.0,PushPop,:P2|qwen35|off_off|repeated_prefix_full|CLEANUP
+0.0,44430,1,44430.0,44430.0,44430,44430,0.0,PushPop,:P2SEED|qwen35|off_off|repeated_prefix_full|CLEANUP
+0.0,42366,1,42366.0,42366.0,42366,42366,0.0,PushPop,:P2|qwen35|off_off|repeated_prefix_cold|CLEANUP
+0.0,11288,1,11288.0,11288.0,11288,11288,0.0,PushPop,:P2SEED|qwen35|off_off|repeated_prefix_full|DECODE
+0.0,10921,1,10921.0,10921.0,10921,10921,0.0,PushPop,:P2SEED|qwen35|off_off|repeated_prefix_suffix|DECODE

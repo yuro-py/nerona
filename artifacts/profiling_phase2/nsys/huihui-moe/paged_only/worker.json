@@ -1,0 +1,1068 @@
+{
+  "phase": "nsys",
+  "model_id": "huihui-ai/Huihui-MoE-0.8B-2E",
+  "model_slug": "huihui-moe",
+  "mode": "paged_only",
+  "cache_config": {
+    "enable_paged_attention": true,
+    "enable_radix_attention": false,
+    "block_size": 16,
+    "radix_cache_capacity": 4096,
+    "radix_eviction_policy": "lru"
+  },
+  "nsys_output_tokens": 4,
+  "seed_output_tokens": 1,
+  "warmup_ms": 1317.0935299967823,
+  "scenarios": [
+    {
+      "model_id": "huihui-ai/Huihui-MoE-0.8B-2E",
+      "mode": "paged_only",
+      "scenario": "repeated_prefix_cold",
+      "scenario_label": "Repeated-prefix cold (seed prompt, no suffix)",
+      "seed_kind": null,
+      "seed_tokens_prompt": 0,
+      "seed_output_tokens": 0,
+      "prompt_tokens": 132,
+      "output_tokens": 4,
+      "tokens": [
+        330,
+        785,
+        13823,
+        1969
+      ],
+      "finish_reason": "length",
+      "match": {
+        "radix_enabled": false,
+        "lookup_hit": false,
+        "matched_tokens": 0,
+        "suffix_tokens": 132,
+        "full_hit": false,
+        "radix_miss": false
+      },
+      "runtime_stats_before": {
+        "config": {
+          "enable_paged_attention": true,
+          "enable_radix_attention": false,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "paged+no-radix",
+        "paged_enabled": true,
+        "radix_enabled": false,
+        "attached_model": "Qwen3MoeForCausalLM",
+        "paged": {
+          "block_size": 16,
+          "max_blocks": null,
+          "allocated_blocks": 0,
+          "active_blocks": 0,
+          "free_blocks": 0,
+          "peak_active_blocks": 0,
+          "reused_blocks": 0,
+          "freed_blocks": 0,
+          "cow_copies": 0,
+          "retains": 0,
+          "append_writes": 0,
+          "tokens_written": 0
+        },
+        "radix": null,
+        "generation": {
+          "sequences": 0,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 0,
+          "prompt_tokens": 0,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 0,
+          "prefill_calls": 0,
+          "decode_steps": 0
+        }
+      },
+      "runtime_stats_after": {
+        "config": {
+          "enable_paged_attention": true,
+          "enable_radix_attention": false,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "paged+no-radix",
+        "paged_enabled": true,
+        "radix_enabled": false,
+        "attached_model": "Qwen3MoeForCausalLM",
+        "paged": {
+          "block_size": 16,
+          "max_blocks": null,
+          "allocated_blocks": 9,
+          "active_blocks": 0,
+          "free_blocks": 9,
+          "peak_active_blocks": 9,
+          "reused_blocks": 0,
+          "freed_blocks": 9,
+          "cow_copies": 0,
+          "retains": 0,
+          "append_writes": 112,
+          "tokens_written": 3780
+        },
+        "radix": null,
+        "generation": {
+          "sequences": 1,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 0,
+          "prompt_tokens": 132,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 0,
+          "prefill_calls": 0,
+          "decode_steps": 3
+        }
+      },
+      "runtime_stats_delta": {
+        "generation.decode_steps": 3,
+        "generation.prompt_tokens": 132,
+        "generation.sequences": 1,
+        "paged.allocated_blocks": 9,
+        "paged.append_writes": 112,
+        "paged.free_blocks": 9,
+        "paged.freed_blocks": 9,
+        "paged.peak_active_blocks": 9,
+        "paged.tokens_written": 3780
+      }
+    },
+    {
+      "model_id": "huihui-ai/Huihui-MoE-0.8B-2E",
+      "mode": "paged_only",
+      "scenario": "repeated_prefix_suffix",
+      "scenario_label": "Repeated-prefix radix suffix hit (shared base + Case 1)",
+      "seed_kind": "shared_base",
+      "seed_tokens_prompt": 132,
+      "seed_output_tokens": 1,
+      "prompt_tokens": 146,
+      "output_tokens": 4,
+      "tokens": [
+        11538,
+        220,
+        17,
+        25
+      ],
+      "finish_reason": "length",
+      "match": {
+        "radix_enabled": false,
+        "lookup_hit": false,
+        "matched_tokens": 0,
+        "suffix_tokens": 146,
+        "full_hit": false,
+        "radix_miss": false
+      },
+      "runtime_stats_before": {
+        "config": {
+          "enable_paged_attention": true,
+          "enable_radix_attention": false,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "paged+no-radix",
+        "paged_enabled": true,
+        "radix_enabled": false,
+        "attached_model": "Qwen3MoeForCausalLM",
+        "paged": {
+          "block_size": 16,
+          "max_blocks": null,
+          "allocated_blocks": 9,
+          "active_blocks": 0,
+          "free_blocks": 9,
+          "peak_active_blocks": 9,
+          "reused_blocks": 0,
+          "freed_blocks": 9,
+          "cow_copies": 0,
+          "retains": 0,
+          "append_writes": 28,
+          "tokens_written": 3696
+        },
+        "radix": null,
+        "generation": {
+          "sequences": 1,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 0,
+          "prompt_tokens": 132,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 0,
+          "prefill_calls": 0,
+          "decode_steps": 0
+        }
+      },
+      "runtime_stats_after": {
+        "config": {
+          "enable_paged_attention": true,
+          "enable_radix_attention": false,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "paged+no-radix",
+        "paged_enabled": true,
+        "radix_enabled": false,
+        "attached_model": "Qwen3MoeForCausalLM",
+        "paged": {
+          "block_size": 16,
+          "max_blocks": null,
+          "allocated_blocks": 10,
+          "active_blocks": 0,
+          "free_blocks": 10,
+          "peak_active_blocks": 10,
+          "reused_blocks": 9,
+          "freed_blocks": 19,
+          "cow_copies": 0,
+          "retains": 0,
+          "append_writes": 140,
+          "tokens_written": 7868
+        },
+        "radix": null,
+        "generation": {
+          "sequences": 2,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 0,
+          "prompt_tokens": 278,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 0,
+          "prefill_calls": 0,
+          "decode_steps": 3
+        }
+      },
+      "runtime_stats_delta": {
+        "generation.decode_steps": 3,
+        "generation.prompt_tokens": 146,
+        "generation.sequences": 1,
+        "paged.allocated_blocks": 1,
+        "paged.append_writes": 112,
+        "paged.free_blocks": 1,
+        "paged.freed_blocks": 10,
+        "paged.peak_active_blocks": 1,
+        "paged.reused_blocks": 9,
+        "paged.tokens_written": 4172
+      }
+    },
+    {
+      "model_id": "huihui-ai/Huihui-MoE-0.8B-2E",
+      "mode": "paged_only",
+      "scenario": "repeated_prefix_full",
+      "scenario_label": "Repeated-prefix radix full hit (same prompt repeated)",
+      "seed_kind": "exact_prompt",
+      "seed_tokens_prompt": 146,
+      "seed_output_tokens": 1,
+      "prompt_tokens": 146,
+      "output_tokens": 4,
+      "tokens": [
+        11538,
+        220,
+        17,
+        25
+      ],
+      "finish_reason": "length",
+      "match": {
+        "radix_enabled": false,
+        "lookup_hit": false,
+        "matched_tokens": 0,
+        "suffix_tokens": 146,
+        "full_hit": false,
+        "radix_miss": false
+      },
+      "runtime_stats_before": {
+        "config": {
+          "enable_paged_attention": true,
+          "enable_radix_attention": false,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "paged+no-radix",
+        "paged_enabled": true,
+        "radix_enabled": false,
+        "attached_model": "Qwen3MoeForCausalLM",
+        "paged": {
+          "block_size": 16,
+          "max_blocks": null,
+          "allocated_blocks": 10,
+          "active_blocks": 0,
+          "free_blocks": 10,
+          "peak_active_blocks": 10,
+          "reused_blocks": 0,
+          "freed_blocks": 10,
+          "cow_copies": 0,
+          "retains": 0,
+          "append_writes": 28,
+          "tokens_written": 4088
+        },
+        "radix": null,
+        "generation": {
+          "sequences": 1,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 0,
+          "prompt_tokens": 146,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 0,
+          "prefill_calls": 0,
+          "decode_steps": 0
+        }
+      },
+      "runtime_stats_after": {
+        "config": {
+          "enable_paged_attention": true,
+          "enable_radix_attention": false,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "paged+no-radix",
+        "paged_enabled": true,
+        "radix_enabled": false,
+        "attached_model": "Qwen3MoeForCausalLM",
+        "paged": {
+          "block_size": 16,
+          "max_blocks": null,
+          "allocated_blocks": 10,
+          "active_blocks": 0,
+          "free_blocks": 10,
+          "peak_active_blocks": 10,
+          "reused_blocks": 10,
+          "freed_blocks": 20,
+          "cow_copies": 0,
+          "retains": 0,
+          "append_writes": 140,
+          "tokens_written": 8260
+        },
+        "radix": null,
+        "generation": {
+          "sequences": 2,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 0,
+          "prompt_tokens": 292,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 0,
+          "prefill_calls": 0,
+          "decode_steps": 3
+        }
+      },
+      "runtime_stats_delta": {
+        "generation.decode_steps": 3,
+        "generation.prompt_tokens": 146,
+        "generation.sequences": 1,
+        "paged.append_writes": 112,
+        "paged.freed_blocks": 10,
+        "paged.reused_blocks": 10,
+        "paged.tokens_written": 4172
+      }
+    },
+    {
+      "model_id": "huihui-ai/Huihui-MoE-0.8B-2E",
+      "mode": "paged_only",
+      "scenario": "unrelated_prompt_cold",
+      "scenario_label": "Unrelated-prompt fresh-runtime cold request",
+      "seed_kind": null,
+      "seed_tokens_prompt": 0,
+      "seed_output_tokens": 0,
+      "prompt_tokens": 69,
+      "output_tokens": 4,
+      "tokens": [
+        785,
+        56411,
+        23576,
+        5711
+      ],
+      "finish_reason": "length",
+      "match": {
+        "radix_enabled": false,
+        "lookup_hit": false,
+        "matched_tokens": 0,
+        "suffix_tokens": 69,
+        "full_hit": false,
+        "radix_miss": false
+      },
+      "runtime_stats_before": {
+        "config": {
+          "enable_paged_attention": true,
+          "enable_radix_attention": false,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "paged+no-radix",
+        "paged_enabled": true,
+        "radix_enabled": false,
+        "attached_model": "Qwen3MoeForCausalLM",
+        "paged": {
+          "block_size": 16,
+          "max_blocks": null,
+          "allocated_blocks": 0,
+          "active_blocks": 0,
+          "free_blocks": 0,
+          "peak_active_blocks": 0,
+          "reused_blocks": 0,
+          "freed_blocks": 0,
+          "cow_copies": 0,
+          "retains": 0,
+          "append_writes": 0,
+          "tokens_written": 0
+        },
+        "radix": null,
+        "generation": {
+          "sequences": 0,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 0,
+          "prompt_tokens": 0,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 0,
+          "prefill_calls": 0,
+          "decode_steps": 0
+        }
+      },
+      "runtime_stats_after": {
+        "config": {
+          "enable_paged_attention": true,
+          "enable_radix_attention": false,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "paged+no-radix",
+        "paged_enabled": true,
+        "radix_enabled": false,
+        "attached_model": "Qwen3MoeForCausalLM",
+        "paged": {
+          "block_size": 16,
+          "max_blocks": null,
+          "allocated_blocks": 5,
+          "active_blocks": 0,
+          "free_blocks": 5,
+          "peak_active_blocks": 5,
+          "reused_blocks": 0,
+          "freed_blocks": 5,
+          "cow_copies": 0,
+          "retains": 0,
+          "append_writes": 112,
+          "tokens_written": 2016
+        },
+        "radix": null,
+        "generation": {
+          "sequences": 1,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 0,
+          "prompt_tokens": 69,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 0,
+          "prefill_calls": 0,
+          "decode_steps": 3
+        }
+      },
+      "runtime_stats_delta": {
+        "generation.decode_steps": 3,
+        "generation.prompt_tokens": 69,
+        "generation.sequences": 1,
+        "paged.allocated_blocks": 5,
+        "paged.append_writes": 112,
+        "paged.free_blocks": 5,
+        "paged.freed_blocks": 5,
+        "paged.peak_active_blocks": 5,
+        "paged.tokens_written": 2016
+      }
+    }
+  ],
+  "telemetry": {
+    "error": null,
+    "interval_s": 0.25,
+    "sample_count": 28,
+    "samples": [
+      {
+        "t_s": 0.0011,
+        "pstate": "P5",
+        "temp_c": 58.0,
+        "gpu_util_pct": 56.0,
+        "memory_util_pct": 19.0,
+        "memory_used_mib": 2070.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 12.684,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 0.0038,
+        "pstate": "P5",
+        "temp_c": 58.0,
+        "gpu_util_pct": 56.0,
+        "memory_util_pct": 19.0,
+        "memory_used_mib": 2070.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 12.684,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 0.2542,
+        "pstate": "P5",
+        "temp_c": 58.0,
+        "gpu_util_pct": 56.0,
+        "memory_util_pct": 19.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 12.684,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 0.51,
+        "pstate": "P5",
+        "temp_c": 58.0,
+        "gpu_util_pct": 4.0,
+        "memory_util_pct": 2.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 12.455,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 0.7612,
+        "pstate": "P5",
+        "temp_c": 58.0,
+        "gpu_util_pct": 0.0,
+        "memory_util_pct": 0.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 12.325,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 1.0116,
+        "pstate": "P5",
+        "temp_c": 58.0,
+        "gpu_util_pct": 0.0,
+        "memory_util_pct": 0.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 12.206,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 1.2739,
+        "pstate": "P5",
+        "temp_c": 58.0,
+        "gpu_util_pct": 0.0,
+        "memory_util_pct": 0.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 12.031,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 1.8133,
+        "pstate": "P5",
+        "temp_c": 59.0,
+        "gpu_util_pct": 0.0,
+        "memory_util_pct": 0.0,
+        "memory_used_mib": 2098.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 12.909,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 2.0637,
+        "pstate": "P5",
+        "temp_c": 58.0,
+        "gpu_util_pct": 0.0,
+        "memory_util_pct": 0.0,
+        "memory_used_mib": 2104.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 12.898,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 2.314,
+        "pstate": "P5",
+        "temp_c": 59.0,
+        "gpu_util_pct": 74.0,
+        "memory_util_pct": 68.0,
+        "memory_used_mib": 2116.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 13.552,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 2.5643,
+        "pstate": "P5",
+        "temp_c": 59.0,
+        "gpu_util_pct": 95.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2118.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 14.295,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN"
+        ],
+        "throttle_reasons_hex": "0x0000000000000024"
+      },
+      {
+        "t_s": 2.8148,
+        "pstate": "P5",
+        "temp_c": 59.0,
+        "gpu_util_pct": 85.0,
+        "memory_util_pct": 80.0,
+        "memory_used_mib": 2118.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 15.028,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 3.0821,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 91.0,
+        "memory_util_pct": 88.0,
+        "memory_used_mib": 2118.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 16.156,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 3.3326,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 95.0,
+        "memory_used_mib": 2118.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.184,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 3.5832,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 95.0,
+        "memory_used_mib": 2118.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.61,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 3.8336,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 95.0,
+        "memory_used_mib": 2118.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.849,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 4.084,
+        "pstate": "P5",
+        "temp_c": 59.0,
+        "gpu_util_pct": 69.0,
+        "memory_util_pct": 63.0,
+        "memory_used_mib": 2120.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.758,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 4.3358,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 68.0,
+        "memory_util_pct": 62.0,
+        "memory_used_mib": 2120.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.387,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 4.5861,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 95.0,
+        "memory_used_mib": 2120.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.87,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 4.8364,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 98.0,
+        "memory_util_pct": 96.0,
+        "memory_used_mib": 2120.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.977,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 5.1034,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 98.0,
+        "memory_util_pct": 97.0,
+        "memory_used_mib": 2120.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 19.145,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 5.4352,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 99.0,
+        "memory_util_pct": 96.0,
+        "memory_used_mib": 2120.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 19.416,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 5.6856,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 95.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2120.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 19.211,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 5.936,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 85.0,
+        "memory_util_pct": 80.0,
+        "memory_used_mib": 2120.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.872,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 6.1863,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 88.0,
+        "memory_util_pct": 87.0,
+        "memory_used_mib": 2120.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.583,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 6.4368,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 96.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2120.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.53,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 6.6872,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 84.0,
+        "memory_util_pct": 79.0,
+        "memory_used_mib": 2120.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.201,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 9.8855,
+        "pstate": "P5",
+        "temp_c": 58.0,
+        "gpu_util_pct": 0.0,
+        "memory_util_pct": 0.0,
+        "memory_used_mib": 2120.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1455.0,
+        "gfx_clock_mhz": 1455.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 10.539,
+        "throttle_reasons": [
+          "SW_POWER_CAP"
+        ],
+        "throttle_reasons_hex": "0x0000000000000004"
+      }
+    ],
+    "pstate_counts": {
+      "P5": 28
+    },
+    "throttle_reason_counts": {
+      "SW_POWER_CAP": 28,
+      "SW_THERMAL_SLOWDOWN": 25,
+      "UNKNOWN_0x400": 26
+    },
+    "sm_clock_mhz": {
+      "min": 1455.0,
+      "max": 1747.0,
+      "mean": 1736.571
+    },
+    "gfx_clock_mhz": {
+      "min": 1455.0,
+      "max": 1747.0,
+      "mean": 1736.571
+    },
+    "mem_clock_mhz": {
+      "min": 780.0,
+      "max": 780.0,
+      "mean": 780.0
+    },
+    "power_w": {
+      "min": 10.539,
+      "max": 19.416,
+      "mean": 15.894
+    },
+    "temp_c": {
+      "min": 58.0,
+      "max": 60.0,
+      "mean": 59.179
+    },
+    "gpu_util_pct": {
+      "min": 0.0,
+      "max": 99.0,
+      "mean": 63.75
+    },
+    "memory_util_pct": {
+      "min": 0.0,
+      "max": 97.0,
+      "mean": 57.643
+    },
+    "memory_used_mib": {
+      "min": 2070.88,
+      "max": 2120.88,
+      "mean": 2111.094
+    }
+  },
+  "completed_at": 1798026797.5749931
+}

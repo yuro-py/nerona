@@ -1,0 +1,5281 @@
+{
+  "phase": "instrument",
+  "model_id": "huihui-ai/Huihui-MoE-0.8B-2E",
+  "model_slug": "huihui-moe",
+  "mode": "paged_radix",
+  "cache_config": {
+    "enable_paged_attention": true,
+    "enable_radix_attention": true,
+    "block_size": 16,
+    "radix_cache_capacity": 4096,
+    "radix_eviction_policy": "lru"
+  },
+  "output_tokens": 32,
+  "seed_output_tokens": 1,
+  "warmup_ms": 1639.1983809990052,
+  "scenarios": [
+    {
+      "model_id": "huihui-ai/Huihui-MoE-0.8B-2E",
+      "mode": "paged_radix",
+      "scenario": "repeated_prefix_cold",
+      "scenario_label": "Repeated-prefix cold (seed prompt, no suffix)",
+      "endpoint_type": "completions",
+      "seed_kind": null,
+      "seed_tokens_prompt": 0,
+      "seed_output_tokens": 0,
+      "seed_tokens": [],
+      "prompt_tokens": 132,
+      "output_tokens": 32,
+      "tokens": [
+        330,
+        785,
+        13823,
+        1969,
+        2581,
+        387,
+        2115,
+        650,
+        84906,
+        1,
+        374,
+        264,
+        9958,
+        429,
+        279,
+        13823,
+        374,
+        1112,
+        5267,
+        16141,
+        510,
+        785,
+        13823,
+        374,
+        264,
+        9023,
+        2355,
+        2530,
+        429,
+        1969,
+        387,
+        8604
+      ],
+      "finish_reason": "length",
+      "match": {
+        "radix_enabled": true,
+        "lookup_hit": false,
+        "matched_tokens": 0,
+        "suffix_tokens": 132,
+        "full_hit": false,
+        "radix_miss": true
+      },
+      "timing": {
+        "tokenize_ms": 1.0416619988973252,
+        "prefill_ms": 534.9363679997623,
+        "sample0_ms": 0.27192599736736156,
+        "ttft_ms": 536.249955996027,
+        "decode_ms": 4342.077620000055,
+        "decode_steps": 31,
+        "itl_ms": 140.06702000000175,
+        "cleanup_ms": 0.204075997316977,
+        "total_ms": 4878.531651993399,
+        "cuda_event": {
+          "prefill_ms": 534.877197265625,
+          "sample0_ms": 0.23535999655723572,
+          "ttft_ms": 535.1125572621822,
+          "decode_ms": 4341.953125,
+          "itl_ms": 140.06300403225808,
+          "cleanup_ms": 0.182559996843338,
+          "total_ms": 4877.248242259026
+        },
+        "phases": {
+          "prefill": {
+            "wall_ms": 534.9363679997623,
+            "cuda_event_ms": 534.877197265625
+          },
+          "sample0": {
+            "wall_ms": 0.27192599736736156,
+            "cuda_event_ms": 0.23535999655723572
+          },
+          "decode": {
+            "wall_ms": 4342.077620000055,
+            "cuda_event_ms": 4341.953125
+          }
+        }
+      },
+      "runtime_stats_before": {
+        "config": {
+          "enable_paged_attention": true,
+          "enable_radix_attention": true,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "paged+radix",
+        "paged_enabled": true,
+        "radix_enabled": true,
+        "attached_model": "Qwen3MoeForCausalLM",
+        "paged": {
+          "block_size": 16,
+          "max_blocks": null,
+          "allocated_blocks": 0,
+          "active_blocks": 0,
+          "free_blocks": 0,
+          "peak_active_blocks": 0,
+          "reused_blocks": 0,
+          "freed_blocks": 0,
+          "cow_copies": 0,
+          "retains": 0,
+          "append_writes": 0,
+          "tokens_written": 0
+        },
+        "radix": {
+          "policy": "lru",
+          "capacity": 4096,
+          "cached_tokens": 0,
+          "cached_entries": 0,
+          "tree_nodes": 1,
+          "active_leases": 0,
+          "lookups": 0,
+          "hits": 0,
+          "misses": 0,
+          "tokens_reused": 0,
+          "inserts": 0,
+          "inserts_replaced": 0,
+          "inserts_rejected": 0,
+          "evictions": 0,
+          "evicted_tokens": 0,
+          "invalidations": 0,
+          "invalidated_tokens": 0,
+          "clears": 0
+        },
+        "generation": {
+          "sequences": 0,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 0,
+          "prompt_tokens": 0,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 0,
+          "prefill_calls": 0,
+          "decode_steps": 0
+        }
+      },
+      "runtime_stats_after": {
+        "config": {
+          "enable_paged_attention": true,
+          "enable_radix_attention": true,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "paged+radix",
+        "paged_enabled": true,
+        "radix_enabled": true,
+        "attached_model": "Qwen3MoeForCausalLM",
+        "paged": {
+          "block_size": 16,
+          "max_blocks": null,
+          "allocated_blocks": 12,
+          "active_blocks": 9,
+          "free_blocks": 3,
+          "peak_active_blocks": 12,
+          "reused_blocks": 0,
+          "freed_blocks": 3,
+          "cow_copies": 1,
+          "retains": 9,
+          "append_writes": 896,
+          "tokens_written": 4564
+        },
+        "radix": {
+          "policy": "lru",
+          "capacity": 4096,
+          "cached_tokens": 132,
+          "cached_entries": 1,
+          "tree_nodes": 2,
+          "active_leases": 0,
+          "lookups": 1,
+          "hits": 0,
+          "misses": 1,
+          "tokens_reused": 0,
+          "inserts": 1,
+          "inserts_replaced": 0,
+          "inserts_rejected": 0,
+          "evictions": 0,
+          "evicted_tokens": 0,
+          "invalidations": 0,
+          "invalidated_tokens": 0,
+          "clears": 0
+        },
+        "generation": {
+          "sequences": 1,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 1,
+          "prompt_tokens": 132,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 132,
+          "prefill_calls": 1,
+          "decode_steps": 31
+        }
+      },
+      "runtime_stats_delta": {
+        "generation.decode_steps": 31,
+        "generation.prefill_calls": 1,
+        "generation.prefill_tokens_computed": 132,
+        "generation.prompt_tokens": 132,
+        "generation.radix_misses": 1,
+        "generation.sequences": 1,
+        "paged.active_blocks": 9,
+        "paged.allocated_blocks": 12,
+        "paged.append_writes": 896,
+        "paged.cow_copies": 1,
+        "paged.free_blocks": 3,
+        "paged.freed_blocks": 3,
+        "paged.peak_active_blocks": 12,
+        "paged.retains": 9,
+        "paged.tokens_written": 4564,
+        "radix.cached_entries": 1,
+        "radix.cached_tokens": 132,
+        "radix.inserts": 1,
+        "radix.lookups": 1,
+        "radix.misses": 1,
+        "radix.tree_nodes": 1
+      },
+      "memory_before": {
+        "allocated_bytes": 1720711168,
+        "reserved_bytes": 1742733312,
+        "peak_allocated_bytes": 1720711168,
+        "peak_reserved_bytes": 1742733312,
+        "stats": {
+          "active.all.allocated": 3171,
+          "active.all.current": 422,
+          "active.all.freed": 2749,
+          "active.all.peak": 422,
+          "active.large_pool.allocated": 534,
+          "active.large_pool.current": 281,
+          "active.large_pool.freed": 253,
+          "active.large_pool.peak": 281,
+          "active.small_pool.allocated": 2637,
+          "active.small_pool.current": 141,
+          "active.small_pool.freed": 2496,
+          "active.small_pool.peak": 141,
+          "active_bytes.all.allocated": 3885839872,
+          "active_bytes.all.current": 1720711168,
+          "active_bytes.all.freed": 2165128704,
+          "active_bytes.all.peak": 1720711168,
+          "active_bytes.large_pool.allocated": 3875930112,
+          "active_bytes.large_pool.current": 1720451072,
+          "active_bytes.large_pool.freed": 2155479040,
+          "active_bytes.large_pool.peak": 1720451072,
+          "active_bytes.small_pool.allocated": 9909760,
+          "active_bytes.small_pool.current": 260096,
+          "active_bytes.small_pool.freed": 9649664,
+          "active_bytes.small_pool.peak": 260096,
+          "allocated_bytes.all.allocated": 3885839872,
+          "allocated_bytes.all.current": 1720711168,
+          "allocated_bytes.all.freed": 2165128704,
+          "allocated_bytes.all.peak": 1720711168,
+          "allocated_bytes.large_pool.allocated": 3875930112,
+          "allocated_bytes.large_pool.current": 1720451072,
+          "allocated_bytes.large_pool.freed": 2155479040,
+          "allocated_bytes.large_pool.peak": 1720451072,
+          "allocated_bytes.small_pool.allocated": 9909760,
+          "allocated_bytes.small_pool.current": 260096,
+          "allocated_bytes.small_pool.freed": 9649664,
+          "allocated_bytes.small_pool.peak": 260096,
+          "allocation.all.allocated": 3171,
+          "allocation.all.current": 422,
+          "allocation.all.freed": 2749,
+          "allocation.all.peak": 422,
+          "allocation.large_pool.allocated": 534,
+          "allocation.large_pool.current": 281,
+          "allocation.large_pool.freed": 253,
+          "allocation.large_pool.peak": 281,
+          "allocation.small_pool.allocated": 2637,
+          "allocation.small_pool.current": 141,
+          "allocation.small_pool.freed": 2496,
+          "allocation.small_pool.peak": 141,
+          "inactive_split.all.allocated": 1192,
+          "inactive_split.all.current": 3,
+          "inactive_split.all.freed": 1189,
+          "inactive_split.all.peak": 3,
+          "inactive_split.large_pool.allocated": 69,
+          "inactive_split.large_pool.current": 2,
+          "inactive_split.large_pool.freed": 67,
+          "inactive_split.large_pool.peak": 2,
+          "inactive_split.small_pool.allocated": 1123,
+          "inactive_split.small_pool.current": 1,
+          "inactive_split.small_pool.freed": 1122,
+          "inactive_split.small_pool.peak": 1,
+          "inactive_split_bytes.all.allocated": 3193704960,
+          "inactive_split_bytes.all.current": 19924992,
+          "inactive_split_bytes.all.freed": 3173779968,
+          "inactive_split_bytes.all.peak": 19924992,
+          "inactive_split_bytes.large_pool.allocated": 3180199936,
+          "inactive_split_bytes.large_pool.current": 18087936,
+          "inactive_split_bytes.large_pool.freed": 3162112000,
+          "inactive_split_bytes.large_pool.peak": 18087936,
+          "inactive_split_bytes.small_pool.allocated": 13505024,
+          "inactive_split_bytes.small_pool.current": 1837056,
+          "inactive_split_bytes.small_pool.freed": 11667968,
+          "inactive_split_bytes.small_pool.peak": 1837056,
+          "num_alloc_retries": 0,
+          "num_device_alloc": 71,
+          "num_device_free": 0,
+          "num_ooms": 0,
+          "oversize_allocations.allocated": 0,
+          "oversize_allocations.current": 0,
+          "oversize_allocations.freed": 0,
+          "oversize_allocations.peak": 0,
+          "oversize_segments.allocated": 0,
+          "oversize_segments.freed": 0,
+          "oversize_segments.peak": 0,
+          "requested_bytes.all.allocated": 3885361948,
+          "requested_bytes.all.freed": 2164665116,
+          "requested_bytes.all.peak": 1720696832,
+          "requested_bytes.large_pool.allocated": 3875930112,
+          "requested_bytes.large_pool.freed": 2155479040,
+          "requested_bytes.large_pool.peak": 1720451072,
+          "requested_bytes.small_pool.allocated": 9431836,
+          "requested_bytes.small_pool.freed": 9186076,
+          "requested_bytes.small_pool.peak": 245760,
+          "reserved_bytes.all.allocated": 1742733312,
+          "reserved_bytes.all.current": 1742733312,
+          "reserved_bytes.all.freed": 0,
+          "reserved_bytes.all.peak": 1742733312,
+          "reserved_bytes.large_pool.allocated": 1738539008,
+          "reserved_bytes.large_pool.current": 1738539008,
+          "reserved_bytes.large_pool.freed": 0,
+          "reserved_bytes.large_pool.peak": 1738539008,
+          "reserved_bytes.small_pool.allocated": 4194304,
+          "reserved_bytes.small_pool.current": 4194304,
+          "reserved_bytes.small_pool.freed": 0,
+          "reserved_bytes.small_pool.peak": 4194304,
+          "segment.all.allocated": 71,
+          "segment.all.freed": 0,
+          "segment.all.peak": 71,
+          "segment.large_pool.allocated": 69,
+          "segment.large_pool.freed": 0,
+          "segment.large_pool.peak": 69,
+          "segment.small_pool.allocated": 2,
+          "segment.small_pool.freed": 0,
+          "segment.small_pool.peak": 2
+        }
+      },
+      "memory_after": {
+        "allocated_bytes": 1737530368,
+        "reserved_bytes": 1763704832,
+        "peak_allocated_bytes": 1752720384,
+        "peak_reserved_bytes": 1763704832,
+        "stats": {
+          "active.all.allocated": 170124,
+          "active.all.current": 927,
+          "active.all.freed": 169197,
+          "active.all.peak": 1136,
+          "active.large_pool.allocated": 25766,
+          "active.large_pool.current": 281,
+          "active.large_pool.freed": 25485,
+          "active.large_pool.peak": 284,
+          "active.small_pool.allocated": 144358,
+          "active.small_pool.current": 646,
+          "active.small_pool.freed": 143712,
+          "active.small_pool.peak": 855,
+          "active_bytes.all.allocated": 217320390144,
+          "active_bytes.all.current": 1737530368,
+          "active_bytes.all.freed": 215582859776,
+          "active_bytes.all.peak": 1752720384,
+          "active_bytes.large_pool.allocated": 214099165184,
+          "active_bytes.large_pool.current": 1720451072,
+          "active_bytes.large_pool.freed": 212378714112,
+          "active_bytes.large_pool.peak": 1731362816,
+          "active_bytes.small_pool.allocated": 3221224960,
+          "active_bytes.small_pool.current": 17079296,
+          "active_bytes.small_pool.freed": 3204145664,
+          "active_bytes.small_pool.peak": 23872512,
+          "allocated_bytes.all.allocated": 217320390144,
+          "allocated_bytes.all.current": 1737530368,
+          "allocated_bytes.all.freed": 215582859776,
+          "allocated_bytes.all.peak": 1752720384,
+          "allocated_bytes.large_pool.allocated": 214099165184,
+          "allocated_bytes.large_pool.current": 1720451072,
+          "allocated_bytes.large_pool.freed": 212378714112,
+          "allocated_bytes.large_pool.peak": 1731362816,
+          "allocated_bytes.small_pool.allocated": 3221224960,
+          "allocated_bytes.small_pool.current": 17079296,
+          "allocated_bytes.small_pool.freed": 3204145664,
+          "allocated_bytes.small_pool.peak": 23872512,
+          "allocation.all.allocated": 170124,
+          "allocation.all.current": 927,
+          "allocation.all.freed": 169197,
+          "allocation.all.peak": 1136,
+          "allocation.large_pool.allocated": 25766,
+          "allocation.large_pool.current": 281,
+          "allocation.large_pool.freed": 25485,
+          "allocation.large_pool.peak": 284,
+          "allocation.small_pool.allocated": 144358,
+          "allocation.small_pool.current": 646,
+          "allocation.small_pool.freed": 143712,
+          "allocation.small_pool.peak": 855,
+          "inactive_split.all.allocated": 85362,
+          "inactive_split.all.current": 45,
+          "inactive_split.all.freed": 85317,
+          "inactive_split.all.peak": 51,
+          "inactive_split.large_pool.allocated": 517,
+          "inactive_split.large_pool.current": 2,
+          "inactive_split.large_pool.freed": 515,
+          "inactive_split.large_pool.peak": 3,
+          "inactive_split.small_pool.allocated": 84845,
+          "inactive_split.small_pool.current": 43,
+          "inactive_split.small_pool.freed": 84802,
+          "inactive_split.small_pool.peak": 49,
+          "inactive_split_bytes.all.allocated": 216875758592,
+          "inactive_split_bytes.all.current": 21980160,
+          "inactive_split_bytes.all.freed": 216853778432,
+          "inactive_split_bytes.all.peak": 25507840,
+          "inactive_split_bytes.large_pool.allocated": 213403435008,
+          "inactive_split_bytes.large_pool.current": 18087936,
+          "inactive_split_bytes.large_pool.freed": 213385347072,
+          "inactive_split_bytes.large_pool.peak": 18087936,
+          "inactive_split_bytes.small_pool.allocated": 3472323584,
+          "inactive_split_bytes.small_pool.current": 3892224,
+          "inactive_split_bytes.small_pool.freed": 3468431360,
+          "inactive_split_bytes.small_pool.peak": 7419904,
+          "num_alloc_retries": 0,
+          "num_device_alloc": 81,
+          "num_device_free": 0,
+          "num_ooms": 0,
+          "oversize_allocations.allocated": 0,
+          "oversize_allocations.current": 0,
+          "oversize_allocations.freed": 0,
+          "oversize_allocations.peak": 0,
+          "oversize_segments.allocated": 0,
+          "oversize_segments.freed": 0,
+          "oversize_segments.peak": 0,
+          "requested_bytes.all.allocated": 217262067268,
+          "requested_bytes.all.freed": 215524551492,
+          "requested_bytes.all.peak": 1752702288,
+          "requested_bytes.large_pool.allocated": 214055153664,
+          "requested_bytes.large_pool.freed": 212334702592,
+          "requested_bytes.large_pool.peak": 1731133440,
+          "requested_bytes.small_pool.allocated": 3206913604,
+          "requested_bytes.small_pool.freed": 3189848900,
+          "requested_bytes.small_pool.peak": 23854416,
+          "reserved_bytes.all.allocated": 1763704832,
+          "reserved_bytes.all.current": 1763704832,
+          "reserved_bytes.all.freed": 0,
+          "reserved_bytes.all.peak": 1763704832,
+          "reserved_bytes.large_pool.allocated": 1738539008,
+          "reserved_bytes.large_pool.current": 1738539008,
+          "reserved_bytes.large_pool.freed": 0,
+          "reserved_bytes.large_pool.peak": 1738539008,
+          "reserved_bytes.small_pool.allocated": 25165824,
+          "reserved_bytes.small_pool.current": 25165824,
+          "reserved_bytes.small_pool.freed": 0,
+          "reserved_bytes.small_pool.peak": 25165824,
+          "segment.all.allocated": 81,
+          "segment.all.freed": 0,
+          "segment.all.peak": 81,
+          "segment.large_pool.allocated": 69,
+          "segment.large_pool.freed": 0,
+          "segment.large_pool.peak": 69,
+          "segment.small_pool.allocated": 12,
+          "segment.small_pool.freed": 0,
+          "segment.small_pool.peak": 12
+        }
+      },
+      "memory_delta": {
+        "allocated_bytes_delta": 16819200,
+        "reserved_bytes_delta": 20971520,
+        "peak_allocated_bytes_delta": 32009216,
+        "peak_reserved_bytes_delta": 20971520,
+        "stats_delta": {
+          "active.all.allocated": 166953,
+          "active.all.current": 505,
+          "active.all.freed": 166448,
+          "active.all.peak": 714,
+          "active.large_pool.allocated": 25232,
+          "active.large_pool.freed": 25232,
+          "active.large_pool.peak": 3,
+          "active.small_pool.allocated": 141721,
+          "active.small_pool.current": 505,
+          "active.small_pool.freed": 141216,
+          "active.small_pool.peak": 714,
+          "active_bytes.all.allocated": 213434550272,
+          "active_bytes.all.current": 16819200,
+          "active_bytes.all.freed": 213417731072,
+          "active_bytes.all.peak": 32009216,
+          "active_bytes.large_pool.allocated": 210223235072,
+          "active_bytes.large_pool.freed": 210223235072,
+          "active_bytes.large_pool.peak": 10911744,
+          "active_bytes.small_pool.allocated": 3211315200,
+          "active_bytes.small_pool.current": 16819200,
+          "active_bytes.small_pool.freed": 3194496000,
+          "active_bytes.small_pool.peak": 23612416,
+          "allocated_bytes.all.allocated": 213434550272,
+          "allocated_bytes.all.current": 16819200,
+          "allocated_bytes.all.freed": 213417731072,
+          "allocated_bytes.all.peak": 32009216,
+          "allocated_bytes.large_pool.allocated": 210223235072,
+          "allocated_bytes.large_pool.freed": 210223235072,
+          "allocated_bytes.large_pool.peak": 10911744,
+          "allocated_bytes.small_pool.allocated": 3211315200,
+          "allocated_bytes.small_pool.current": 16819200,
+          "allocated_bytes.small_pool.freed": 3194496000,
+          "allocated_bytes.small_pool.peak": 23612416,
+          "allocation.all.allocated": 166953,
+          "allocation.all.current": 505,
+          "allocation.all.freed": 166448,
+          "allocation.all.peak": 714,
+          "allocation.large_pool.allocated": 25232,
+          "allocation.large_pool.freed": 25232,
+          "allocation.large_pool.peak": 3,
+          "allocation.small_pool.allocated": 141721,
+          "allocation.small_pool.current": 505,
+          "allocation.small_pool.freed": 141216,
+          "allocation.small_pool.peak": 714,
+          "inactive_split.all.allocated": 84170,
+          "inactive_split.all.current": 42,
+          "inactive_split.all.freed": 84128,
+          "inactive_split.all.peak": 48,
+          "inactive_split.large_pool.allocated": 448,
+          "inactive_split.large_pool.freed": 448,
+          "inactive_split.large_pool.peak": 1,
+          "inactive_split.small_pool.allocated": 83722,
+          "inactive_split.small_pool.current": 42,
+          "inactive_split.small_pool.freed": 83680,
+          "inactive_split.small_pool.peak": 48,
+          "inactive_split_bytes.all.allocated": 213682053632,
+          "inactive_split_bytes.all.current": 2055168,
+          "inactive_split_bytes.all.freed": 213679998464,
+          "inactive_split_bytes.all.peak": 5582848,
+          "inactive_split_bytes.large_pool.allocated": 210223235072,
+          "inactive_split_bytes.large_pool.freed": 210223235072,
+          "inactive_split_bytes.small_pool.allocated": 3458818560,
+          "inactive_split_bytes.small_pool.current": 2055168,
+          "inactive_split_bytes.small_pool.freed": 3456763392,
+          "inactive_split_bytes.small_pool.peak": 5582848,
+          "num_device_alloc": 10,
+          "requested_bytes.all.allocated": 213376705320,
+          "requested_bytes.all.freed": 213359886376,
+          "requested_bytes.all.peak": 32005456,
+          "requested_bytes.large_pool.allocated": 210179223552,
+          "requested_bytes.large_pool.freed": 210179223552,
+          "requested_bytes.large_pool.peak": 10682368,
+          "requested_bytes.small_pool.allocated": 3197481768,
+          "requested_bytes.small_pool.freed": 3180662824,
+          "requested_bytes.small_pool.peak": 23608656,
+          "reserved_bytes.all.allocated": 20971520,
+          "reserved_bytes.all.current": 20971520,
+          "reserved_bytes.all.peak": 20971520,
+          "reserved_bytes.small_pool.allocated": 20971520,
+          "reserved_bytes.small_pool.current": 20971520,
+          "reserved_bytes.small_pool.peak": 20971520,
+          "segment.all.allocated": 10,
+          "segment.all.peak": 10,
+          "segment.small_pool.allocated": 10,
+          "segment.small_pool.peak": 10
+        }
+      },
+      "runtime_close_error": null,
+      "methods": {
+        "mode": "timing",
+        "by_phase": {
+          "CLEANUP": {
+            "PagedBlockManager.release": {
+              "calls": 11,
+              "inclusive_ms": 0.135825,
+              "self_ms": 0.135825,
+              "max_ms": 0.049732
+            },
+            "PagedKVCache.release": {
+              "calls": 1,
+              "inclusive_ms": 0.156912,
+              "self_ms": 0.021087,
+              "max_ms": 0.156912
+            },
+            "state.release_state": {
+              "calls": 1,
+              "inclusive_ms": 0.164289,
+              "self_ms": 0.007377,
+              "max_ms": 0.164289
+            }
+          },
+          "DECODE": {
+            "PagedBlockManager.allocate": {
+              "calls": 3,
+              "inclusive_ms": 0.015281,
+              "self_ms": 0.015281,
+              "max_ms": 0.005948
+            },
+            "PagedBlockManager.get": {
+              "calls": 10164,
+              "inclusive_ms": 4.024947,
+              "self_ms": 4.024947,
+              "max_ms": 0.019889
+            },
+            "PagedBlockManager.record_append": {
+              "calls": 868,
+              "inclusive_ms": 0.735388,
+              "self_ms": 0.735388,
+              "max_ms": 0.007788
+            },
+            "PagedBlockManager.record_cow_copy": {
+              "calls": 1,
+              "inclusive_ms": 0.000799,
+              "self_ms": 0.000799,
+              "max_ms": 0.000799
+            },
+            "PagedBlockManager.refcount": {
+              "calls": 866,
+              "inclusive_ms": 4.372276,
+              "self_ms": 3.580107,
+              "max_ms": 0.026362
+            },
+            "PagedBlockManager.release": {
+              "calls": 1,
+              "inclusive_ms": 0.001087,
+              "self_ms": 0.001087,
+              "max_ms": 0.001087
+            },
+            "PagedKVCache._append_layer": {
+              "calls": 868,
+              "inclusive_ms": 34.083105,
+              "self_ms": 28.346166,
+              "max_ms": 0.455702
+            },
+            "PagedKVCache._cow_block": {
+              "calls": 1,
+              "inclusive_ms": 0.390373,
+              "self_ms": 0.384195,
+              "max_ms": 0.390373
+            },
+            "PagedKVCache.attend": {
+              "calls": 868,
+              "inclusive_ms": 924.168677,
+              "self_ms": 727.929262,
+              "max_ms": 8.24653
+            },
+            "attention.cached_attention": {
+              "calls": 868,
+              "inclusive_ms": 929.57743,
+              "self_ms": 5.408753,
+              "max_ms": 8.262552
+            },
+            "paged._expand_kv_heads": {
+              "calls": 16856,
+              "inclusive_ms": 159.151445,
+              "self_ms": 159.151445,
+              "max_ms": 0.092826
+            }
+          },
+          "PREFILL": {
+            "CacheRuntime.insert_prefix": {
+              "calls": 1,
+              "inclusive_ms": 0.13151,
+              "self_ms": 0.01108,
+              "max_ms": 0.13151
+            },
+            "CacheRuntime.lookup_prefix": {
+              "calls": 1,
+              "inclusive_ms": 0.030412,
+              "self_ms": 0.010513,
+              "max_ms": 0.030412
+            },
+            "PagedBlockManager.allocate": {
+              "calls": 9,
+              "inclusive_ms": 0.01472,
+              "self_ms": 0.01472,
+              "max_ms": 0.005831
+            },
+            "PagedBlockManager.get": {
+              "calls": 747,
+              "inclusive_ms": 0.286625,
+              "self_ms": 0.286625,
+              "max_ms": 0.005058
+            },
+            "PagedBlockManager.record_append": {
+              "calls": 28,
+              "inclusive_ms": 0.037692,
+              "self_ms": 0.037692,
+              "max_ms": 0.004583
+            },
+            "PagedBlockManager.refcount": {
+              "calls": 243,
+              "inclusive_ms": 0.460062,
+              "self_ms": 0.36477,
+              "max_ms": 0.008133
+            },
+            "PagedBlockManager.retain": {
+              "calls": 9,
+              "inclusive_ms": 0.005508,
+              "self_ms": 0.005508,
+              "max_ms": 0.002489
+            },
+            "PagedKVCache._append_layer": {
+              "calls": 28,
+              "inclusive_ms": 6.507823,
+              "self_ms": 5.946595,
+              "max_ms": 0.263943
+            },
+            "PagedKVCache.attend": {
+              "calls": 28,
+              "inclusive_ms": 145.180834,
+              "self_ms": 133.270723,
+              "max_ms": 53.962088
+            },
+            "PagedKVCache.snapshot": {
+              "calls": 1,
+              "inclusive_ms": 0.032786,
+              "self_ms": 0.027278,
+              "max_ms": 0.032786
+            },
+            "RadixPrefixCache._evict_until": {
+              "calls": 1,
+              "inclusive_ms": 0.001105,
+              "self_ms": 0.001105,
+              "max_ms": 0.001105
+            },
+            "RadixPrefixCache.insert": {
+              "calls": 1,
+              "inclusive_ms": 0.044032,
+              "self_ms": 0.042927,
+              "max_ms": 0.044032
+            },
+            "RadixPrefixCache.lookup": {
+              "calls": 1,
+              "inclusive_ms": 0.019899,
+              "self_ms": 0.019899,
+              "max_ms": 0.019899
+            },
+            "attention.cached_attention": {
+              "calls": 28,
+              "inclusive_ms": 145.477127,
+              "self_ms": 0.296293,
+              "max_ms": 53.983545
+            },
+            "paged._expand_kv_heads": {
+              "calls": 504,
+              "inclusive_ms": 5.259709,
+              "self_ms": 5.259709,
+              "max_ms": 0.030638
+            },
+            "runtime.snapshot_state": {
+              "calls": 1,
+              "inclusive_ms": 0.076398,
+              "self_ms": 0.043612,
+              "max_ms": 0.076398
+            }
+          }
+        },
+        "total": {
+          "CacheRuntime.insert_prefix": {
+            "calls": 1,
+            "inclusive_ms": 0.13151,
+            "self_ms": 0.01108,
+            "max_ms": 0.13151
+          },
+          "CacheRuntime.lookup_prefix": {
+            "calls": 1,
+            "inclusive_ms": 0.030412,
+            "self_ms": 0.010513,
+            "max_ms": 0.030412
+          },
+          "PagedBlockManager.allocate": {
+            "calls": 12,
+            "inclusive_ms": 0.030001,
+            "self_ms": 0.030001,
+            "max_ms": 0.005948
+          },
+          "PagedBlockManager.get": {
+            "calls": 10911,
+            "inclusive_ms": 4.311572,
+            "self_ms": 4.311572,
+            "max_ms": 0.019889
+          },
+          "PagedBlockManager.record_append": {
+            "calls": 896,
+            "inclusive_ms": 0.77308,
+            "self_ms": 0.77308,
+            "max_ms": 0.007788
+          },
+          "PagedBlockManager.record_cow_copy": {
+            "calls": 1,
+            "inclusive_ms": 0.000799,
+            "self_ms": 0.000799,
+            "max_ms": 0.000799
+          },
+          "PagedBlockManager.refcount": {
+            "calls": 1109,
+            "inclusive_ms": 4.832338,
+            "self_ms": 3.944877,
+            "max_ms": 0.026362
+          },
+          "PagedBlockManager.release": {
+            "calls": 12,
+            "inclusive_ms": 0.136912,
+            "self_ms": 0.136912,
+            "max_ms": 0.049732
+          },
+          "PagedBlockManager.retain": {
+            "calls": 9,
+            "inclusive_ms": 0.005508,
+            "self_ms": 0.005508,
+            "max_ms": 0.002489
+          },
+          "PagedKVCache._append_layer": {
+            "calls": 896,
+            "inclusive_ms": 40.590928,
+            "self_ms": 34.292761,
+            "max_ms": 0.455702
+          },
+          "PagedKVCache._cow_block": {
+            "calls": 1,
+            "inclusive_ms": 0.390373,
+            "self_ms": 0.384195,
+            "max_ms": 0.390373
+          },
+          "PagedKVCache.attend": {
+            "calls": 896,
+            "inclusive_ms": 1069.349511,
+            "self_ms": 861.199985,
+            "max_ms": 53.962088
+          },
+          "PagedKVCache.release": {
+            "calls": 1,
+            "inclusive_ms": 0.156912,
+            "self_ms": 0.021087,
+            "max_ms": 0.156912
+          },
+          "PagedKVCache.snapshot": {
+            "calls": 1,
+            "inclusive_ms": 0.032786,
+            "self_ms": 0.027278,
+            "max_ms": 0.032786
+          },
+          "RadixPrefixCache._evict_until": {
+            "calls": 1,
+            "inclusive_ms": 0.001105,
+            "self_ms": 0.001105,
+            "max_ms": 0.001105
+          },
+          "RadixPrefixCache.insert": {
+            "calls": 1,
+            "inclusive_ms": 0.044032,
+            "self_ms": 0.042927,
+            "max_ms": 0.044032
+          },
+          "RadixPrefixCache.lookup": {
+            "calls": 1,
+            "inclusive_ms": 0.019899,
+            "self_ms": 0.019899,
+            "max_ms": 0.019899
+          },
+          "attention.cached_attention": {
+            "calls": 896,
+            "inclusive_ms": 1075.054557,
+            "self_ms": 5.705046,
+            "max_ms": 53.983545
+          },
+          "paged._expand_kv_heads": {
+            "calls": 17360,
+            "inclusive_ms": 164.411154,
+            "self_ms": 164.411154,
+            "max_ms": 0.092826
+          },
+          "runtime.snapshot_state": {
+            "calls": 1,
+            "inclusive_ms": 0.076398,
+            "self_ms": 0.043612,
+            "max_ms": 0.076398
+          },
+          "state.release_state": {
+            "calls": 1,
+            "inclusive_ms": 0.164289,
+            "self_ms": 0.007377,
+            "max_ms": 0.164289
+          }
+        },
+        "counts": {
+          "CacheRuntime.insert_prefix": 1,
+          "CacheRuntime.lookup_prefix": 1,
+          "PagedBlockManager.allocate": 12,
+          "PagedBlockManager.get": 10911,
+          "PagedBlockManager.record_append": 896,
+          "PagedBlockManager.record_cow_copy": 1,
+          "PagedBlockManager.refcount": 1109,
+          "PagedBlockManager.release": 12,
+          "PagedBlockManager.retain": 9,
+          "PagedKVCache._append_layer": 896,
+          "PagedKVCache._cow_block": 1,
+          "PagedKVCache.attend": 896,
+          "PagedKVCache.release": 1,
+          "PagedKVCache.snapshot": 1,
+          "RadixPrefixCache._evict_until": 1,
+          "RadixPrefixCache.insert": 1,
+          "RadixPrefixCache.lookup": 1,
+          "attention.cached_attention": 896,
+          "paged._expand_kv_heads": 17360,
+          "runtime.snapshot_state": 1,
+          "state.release_state": 1
+        }
+      }
+    },
+    {
+      "model_id": "huihui-ai/Huihui-MoE-0.8B-2E",
+      "mode": "paged_radix",
+      "scenario": "repeated_prefix_suffix",
+      "scenario_label": "Repeated-prefix radix suffix hit (shared base + Case 1)",
+      "endpoint_type": "completions",
+      "seed_kind": "shared_base",
+      "seed_tokens_prompt": 132,
+      "seed_output_tokens": 1,
+      "seed_tokens": [
+        330
+      ],
+      "prompt_tokens": 146,
+      "output_tokens": 32,
+      "tokens": [
+        11538,
+        220,
+        17,
+        25,
+        3555,
+        374,
+        279,
+        829,
+        315,
+        279,
+        1697,
+        879,
+        20190,
+        279,
+        21595,
+        30,
+        11538,
+        220,
+        18,
+        25,
+        3555,
+        374,
+        279,
+        829,
+        315,
+        279,
+        14141,
+        1483,
+        304,
+        279,
+        14633,
+        30
+      ],
+      "finish_reason": "length",
+      "match": {
+        "radix_enabled": true,
+        "lookup_hit": true,
+        "matched_tokens": 132,
+        "suffix_tokens": 14,
+        "full_hit": false,
+        "radix_miss": false
+      },
+      "timing": {
+        "tokenize_ms": 0.31947300158208236,
+        "prefill_ms": 203.08540499900118,
+        "sample0_ms": 0.25933500000974163,
+        "ttft_ms": 203.664213000593,
+        "decode_ms": 4408.273785000347,
+        "decode_steps": 31,
+        "itl_ms": 142.2023801613015,
+        "cleanup_ms": 0.18088399883708917,
+        "total_ms": 4612.118881999777,
+        "cuda_event": {
+          "prefill_ms": 203.0103302001953,
+          "sample0_ms": 0.22787199914455414,
+          "ttft_ms": 203.23820219933987,
+          "decode_ms": 4408.1484375,
+          "itl_ms": 142.19833669354838,
+          "cleanup_ms": 0.15990400314331055,
+          "total_ms": 4611.546543702483
+        },
+        "phases": {
+          "prefill": {
+            "wall_ms": 203.08540499900118,
+            "cuda_event_ms": 203.0103302001953
+          },
+          "sample0": {
+            "wall_ms": 0.25933500000974163,
+            "cuda_event_ms": 0.22787199914455414
+          },
+          "decode": {
+            "wall_ms": 4408.273785000347,
+            "cuda_event_ms": 4408.1484375
+          }
+        }
+      },
+      "runtime_stats_before": {
+        "config": {
+          "enable_paged_attention": true,
+          "enable_radix_attention": true,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "paged+radix",
+        "paged_enabled": true,
+        "radix_enabled": true,
+        "attached_model": "Qwen3MoeForCausalLM",
+        "paged": {
+          "block_size": 16,
+          "max_blocks": null,
+          "allocated_blocks": 9,
+          "active_blocks": 9,
+          "free_blocks": 0,
+          "peak_active_blocks": 9,
+          "reused_blocks": 0,
+          "freed_blocks": 0,
+          "cow_copies": 0,
+          "retains": 9,
+          "append_writes": 28,
+          "tokens_written": 3696
+        },
+        "radix": {
+          "policy": "lru",
+          "capacity": 4096,
+          "cached_tokens": 132,
+          "cached_entries": 1,
+          "tree_nodes": 2,
+          "active_leases": 0,
+          "lookups": 1,
+          "hits": 0,
+          "misses": 1,
+          "tokens_reused": 0,
+          "inserts": 1,
+          "inserts_replaced": 0,
+          "inserts_rejected": 0,
+          "evictions": 0,
+          "evicted_tokens": 0,
+          "invalidations": 0,
+          "invalidated_tokens": 0,
+          "clears": 0
+        },
+        "generation": {
+          "sequences": 1,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 1,
+          "prompt_tokens": 132,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 132,
+          "prefill_calls": 1,
+          "decode_steps": 0
+        }
+      },
+      "runtime_stats_after": {
+        "config": {
+          "enable_paged_attention": true,
+          "enable_radix_attention": true,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "paged+radix",
+        "paged_enabled": true,
+        "radix_enabled": true,
+        "attached_model": "Qwen3MoeForCausalLM",
+        "paged": {
+          "block_size": 16,
+          "max_blocks": null,
+          "allocated_blocks": 14,
+          "active_blocks": 11,
+          "free_blocks": 3,
+          "peak_active_blocks": 14,
+          "reused_blocks": 0,
+          "freed_blocks": 3,
+          "cow_copies": 2,
+          "retains": 28,
+          "append_writes": 924,
+          "tokens_written": 4956
+        },
+        "radix": {
+          "policy": "lru",
+          "capacity": 4096,
+          "cached_tokens": 278,
+          "cached_entries": 2,
+          "tree_nodes": 3,
+          "active_leases": 0,
+          "lookups": 2,
+          "hits": 1,
+          "misses": 1,
+          "tokens_reused": 132,
+          "inserts": 2,
+          "inserts_replaced": 0,
+          "inserts_rejected": 0,
+          "evictions": 0,
+          "evicted_tokens": 0,
+          "invalidations": 0,
+          "invalidated_tokens": 0,
+          "clears": 0
+        },
+        "generation": {
+          "sequences": 2,
+          "radix_hits": 1,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 1,
+          "radix_misses": 1,
+          "prompt_tokens": 278,
+          "reused_prefix_tokens": 132,
+          "prefill_tokens_computed": 146,
+          "prefill_calls": 2,
+          "decode_steps": 31
+        }
+      },
+      "runtime_stats_delta": {
+        "generation.decode_steps": 31,
+        "generation.prefill_calls": 1,
+        "generation.prefill_tokens_computed": 14,
+        "generation.prompt_tokens": 146,
+        "generation.radix_hits": 1,
+        "generation.radix_suffix_hits": 1,
+        "generation.reused_prefix_tokens": 132,
+        "generation.sequences": 1,
+        "paged.active_blocks": 2,
+        "paged.allocated_blocks": 5,
+        "paged.append_writes": 896,
+        "paged.cow_copies": 2,
+        "paged.free_blocks": 3,
+        "paged.freed_blocks": 3,
+        "paged.peak_active_blocks": 5,
+        "paged.retains": 19,
+        "paged.tokens_written": 1260,
+        "radix.cached_entries": 1,
+        "radix.cached_tokens": 146,
+        "radix.hits": 1,
+        "radix.inserts": 1,
+        "radix.lookups": 1,
+        "radix.tokens_reused": 132,
+        "radix.tree_nodes": 1
+      },
+      "memory_before": {
+        "allocated_bytes": 1737530368,
+        "reserved_bytes": 1763704832,
+        "peak_allocated_bytes": 1737530368,
+        "peak_reserved_bytes": 1763704832,
+        "stats": {
+          "active.all.allocated": 177045,
+          "active.all.current": 927,
+          "active.all.freed": 176118,
+          "active.all.peak": 927,
+          "active.large_pool.allocated": 27223,
+          "active.large_pool.current": 281,
+          "active.large_pool.freed": 26942,
+          "active.large_pool.peak": 281,
+          "active.small_pool.allocated": 149822,
+          "active.small_pool.current": 646,
+          "active.small_pool.freed": 149176,
+          "active.small_pool.peak": 646,
+          "active_bytes.all.allocated": 225715396608,
+          "active_bytes.all.current": 1737530368,
+          "active_bytes.all.freed": 223977866240,
+          "active_bytes.all.peak": 1737530368,
+          "active_bytes.large_pool.allocated": 221767008256,
+          "active_bytes.large_pool.current": 1720451072,
+          "active_bytes.large_pool.freed": 220046557184,
+          "active_bytes.large_pool.peak": 1720451072,
+          "active_bytes.small_pool.allocated": 3948388352,
+          "active_bytes.small_pool.current": 17079296,
+          "active_bytes.small_pool.freed": 3931309056,
+          "active_bytes.small_pool.peak": 17079296,
+          "allocated_bytes.all.allocated": 225715396608,
+          "allocated_bytes.all.current": 1737530368,
+          "allocated_bytes.all.freed": 223977866240,
+          "allocated_bytes.all.peak": 1737530368,
+          "allocated_bytes.large_pool.allocated": 221767008256,
+          "allocated_bytes.large_pool.current": 1720451072,
+          "allocated_bytes.large_pool.freed": 220046557184,
+          "allocated_bytes.large_pool.peak": 1720451072,
+          "allocated_bytes.small_pool.allocated": 3948388352,
+          "allocated_bytes.small_pool.current": 17079296,
+          "allocated_bytes.small_pool.freed": 3931309056,
+          "allocated_bytes.small_pool.peak": 17079296,
+          "allocation.all.allocated": 177045,
+          "allocation.all.current": 927,
+          "allocation.all.freed": 176118,
+          "allocation.all.peak": 927,
+          "allocation.large_pool.allocated": 27223,
+          "allocation.large_pool.current": 281,
+          "allocation.large_pool.freed": 26942,
+          "allocation.large_pool.peak": 281,
+          "allocation.small_pool.allocated": 149822,
+          "allocation.small_pool.current": 646,
+          "allocation.small_pool.freed": 149176,
+          "allocation.small_pool.peak": 646,
+          "inactive_split.all.allocated": 88121,
+          "inactive_split.all.current": 45,
+          "inactive_split.all.freed": 88076,
+          "inactive_split.all.peak": 45,
+          "inactive_split.large_pool.allocated": 965,
+          "inactive_split.large_pool.current": 2,
+          "inactive_split.large_pool.freed": 963,
+          "inactive_split.large_pool.peak": 2,
+          "inactive_split.small_pool.allocated": 87156,
+          "inactive_split.small_pool.current": 43,
+          "inactive_split.small_pool.freed": 87113,
+          "inactive_split.small_pool.peak": 43,
+          "inactive_split_bytes.all.allocated": 225449071616,
+          "inactive_split_bytes.all.current": 21980160,
+          "inactive_split_bytes.all.freed": 225427091456,
+          "inactive_split_bytes.all.peak": 21980160,
+          "inactive_split_bytes.large_pool.allocated": 221071278080,
+          "inactive_split_bytes.large_pool.current": 18087936,
+          "inactive_split_bytes.large_pool.freed": 221053190144,
+          "inactive_split_bytes.large_pool.peak": 18087936,
+          "inactive_split_bytes.small_pool.allocated": 4377793536,
+          "inactive_split_bytes.small_pool.current": 3892224,
+          "inactive_split_bytes.small_pool.freed": 4373901312,
+          "inactive_split_bytes.small_pool.peak": 3892224,
+          "num_alloc_retries": 0,
+          "num_device_alloc": 81,
+          "num_device_free": 0,
+          "num_ooms": 0,
+          "oversize_allocations.allocated": 0,
+          "oversize_allocations.current": 0,
+          "oversize_allocations.freed": 0,
+          "oversize_allocations.peak": 0,
+          "oversize_segments.allocated": 0,
+          "oversize_segments.freed": 0,
+          "oversize_segments.peak": 0,
+          "requested_bytes.all.allocated": 225612352008,
+          "requested_bytes.all.freed": 223874836232,
+          "requested_bytes.all.peak": 1737515776,
+          "requested_bytes.large_pool.allocated": 221678985216,
+          "requested_bytes.large_pool.freed": 219958534144,
+          "requested_bytes.large_pool.peak": 1720451072,
+          "requested_bytes.small_pool.allocated": 3933366792,
+          "requested_bytes.small_pool.freed": 3916302088,
+          "requested_bytes.small_pool.peak": 17064704,
+          "reserved_bytes.all.allocated": 1763704832,
+          "reserved_bytes.all.current": 1763704832,
+          "reserved_bytes.all.freed": 0,
+          "reserved_bytes.all.peak": 1763704832,
+          "reserved_bytes.large_pool.allocated": 1738539008,
+          "reserved_bytes.large_pool.current": 1738539008,
+          "reserved_bytes.large_pool.freed": 0,
+          "reserved_bytes.large_pool.peak": 1738539008,
+          "reserved_bytes.small_pool.allocated": 25165824,
+          "reserved_bytes.small_pool.current": 25165824,
+          "reserved_bytes.small_pool.freed": 0,
+          "reserved_bytes.small_pool.peak": 25165824,
+          "segment.all.allocated": 81,
+          "segment.all.freed": 0,
+          "segment.all.peak": 81,
+          "segment.large_pool.allocated": 69,
+          "segment.large_pool.freed": 0,
+          "segment.large_pool.peak": 69,
+          "segment.small_pool.allocated": 12,
+          "segment.small_pool.freed": 0,
+          "segment.small_pool.peak": 12
+        }
+      },
+      "memory_after": {
+        "allocated_bytes": 1741504512,
+        "reserved_bytes": 1767899136,
+        "peak_allocated_bytes": 1756745216,
+        "peak_reserved_bytes": 1767899136,
+        "stats": {
+          "active.all.allocated": 351483,
+          "active.all.current": 1040,
+          "active.all.freed": 350443,
+          "active.all.peak": 1251,
+          "active.large_pool.allocated": 53364,
+          "active.large_pool.current": 281,
+          "active.large_pool.freed": 53083,
+          "active.large_pool.peak": 282,
+          "active.small_pool.allocated": 298119,
+          "active.small_pool.current": 759,
+          "active.small_pool.freed": 297360,
+          "active.small_pool.peak": 970,
+          "active_bytes.all.allocated": 451350695424,
+          "active_bytes.all.current": 1741504512,
+          "active_bytes.all.freed": 449609190912,
+          "active_bytes.all.peak": 1756745216,
+          "active_bytes.large_pool.allocated": 444479963136,
+          "active_bytes.large_pool.current": 1720451072,
+          "active_bytes.large_pool.freed": 442759512064,
+          "active_bytes.large_pool.peak": 1728970752,
+          "active_bytes.small_pool.allocated": 6870732288,
+          "active_bytes.small_pool.current": 21053440,
+          "active_bytes.small_pool.freed": 6849678848,
+          "active_bytes.small_pool.peak": 27897344,
+          "allocated_bytes.all.allocated": 451350695424,
+          "allocated_bytes.all.current": 1741504512,
+          "allocated_bytes.all.freed": 449609190912,
+          "allocated_bytes.all.peak": 1756745216,
+          "allocated_bytes.large_pool.allocated": 444479963136,
+          "allocated_bytes.large_pool.current": 1720451072,
+          "allocated_bytes.large_pool.freed": 442759512064,
+          "allocated_bytes.large_pool.peak": 1728970752,
+          "allocated_bytes.small_pool.allocated": 6870732288,
+          "allocated_bytes.small_pool.current": 21053440,
+          "allocated_bytes.small_pool.freed": 6849678848,
+          "allocated_bytes.small_pool.peak": 27897344,
+          "allocation.all.allocated": 351483,
+          "allocation.all.current": 1040,
+          "allocation.all.freed": 350443,
+          "allocation.all.peak": 1251,
+          "allocation.large_pool.allocated": 53364,
+          "allocation.large_pool.current": 281,
+          "allocation.large_pool.freed": 53083,
+          "allocation.large_pool.peak": 282,
+          "allocation.small_pool.allocated": 298119,
+          "allocation.small_pool.current": 759,
+          "allocation.small_pool.freed": 297360,
+          "allocation.small_pool.peak": 970,
+          "inactive_split.all.allocated": 180745,
+          "inactive_split.all.current": 60,
+          "inactive_split.all.freed": 180685,
+          "inactive_split.all.peak": 67,
+          "inactive_split.large_pool.allocated": 965,
+          "inactive_split.large_pool.current": 2,
+          "inactive_split.large_pool.freed": 963,
+          "inactive_split.large_pool.peak": 2,
+          "inactive_split.small_pool.allocated": 179780,
+          "inactive_split.small_pool.current": 58,
+          "inactive_split.small_pool.freed": 179722,
+          "inactive_split.small_pool.peak": 65,
+          "inactive_split_bytes.all.allocated": 451250875904,
+          "inactive_split_bytes.all.current": 20103168,
+          "inactive_split_bytes.all.freed": 451230772736,
+          "inactive_split_bytes.all.peak": 23499776,
+          "inactive_split_bytes.large_pool.allocated": 443784232960,
+          "inactive_split_bytes.large_pool.current": 18087936,
+          "inactive_split_bytes.large_pool.freed": 443766145024,
+          "inactive_split_bytes.large_pool.peak": 18087936,
+          "inactive_split_bytes.small_pool.allocated": 7466642944,
+          "inactive_split_bytes.small_pool.current": 2015232,
+          "inactive_split_bytes.small_pool.freed": 7464627712,
+          "inactive_split_bytes.small_pool.peak": 5411840,
+          "num_alloc_retries": 0,
+          "num_device_alloc": 83,
+          "num_device_free": 0,
+          "num_ooms": 0,
+          "oversize_allocations.allocated": 0,
+          "oversize_allocations.current": 0,
+          "oversize_allocations.freed": 0,
+          "oversize_allocations.peak": 0,
+          "oversize_segments.allocated": 0,
+          "oversize_segments.freed": 0,
+          "oversize_segments.peak": 0,
+          "requested_bytes.all.allocated": 451233860572,
+          "requested_bytes.all.freed": 449492370908,
+          "requested_bytes.all.peak": 1756726784,
+          "requested_bytes.large_pool.allocated": 444391940096,
+          "requested_bytes.large_pool.freed": 442671489024,
+          "requested_bytes.large_pool.peak": 1728970752,
+          "requested_bytes.small_pool.allocated": 6841920476,
+          "requested_bytes.small_pool.freed": 6820881884,
+          "requested_bytes.small_pool.peak": 27878912,
+          "reserved_bytes.all.allocated": 1767899136,
+          "reserved_bytes.all.current": 1767899136,
+          "reserved_bytes.all.freed": 0,
+          "reserved_bytes.all.peak": 1767899136,
+          "reserved_bytes.large_pool.allocated": 1738539008,
+          "reserved_bytes.large_pool.current": 1738539008,
+          "reserved_bytes.large_pool.freed": 0,
+          "reserved_bytes.large_pool.peak": 1738539008,
+          "reserved_bytes.small_pool.allocated": 29360128,
+          "reserved_bytes.small_pool.current": 29360128,
+          "reserved_bytes.small_pool.freed": 0,
+          "reserved_bytes.small_pool.peak": 29360128,
+          "segment.all.allocated": 83,
+          "segment.all.freed": 0,
+          "segment.all.peak": 83,
+          "segment.large_pool.allocated": 69,
+          "segment.large_pool.freed": 0,
+          "segment.large_pool.peak": 69,
+          "segment.small_pool.allocated": 14,
+          "segment.small_pool.freed": 0,
+          "segment.small_pool.peak": 14
+        }
+      },
+      "memory_delta": {
+        "allocated_bytes_delta": 3974144,
+        "reserved_bytes_delta": 4194304,
+        "peak_allocated_bytes_delta": 19214848,
+        "peak_reserved_bytes_delta": 4194304,
+        "stats_delta": {
+          "active.all.allocated": 174438,
+          "active.all.current": 113,
+          "active.all.freed": 174325,
+          "active.all.peak": 324,
+          "active.large_pool.allocated": 26141,
+          "active.large_pool.freed": 26141,
+          "active.large_pool.peak": 1,
+          "active.small_pool.allocated": 148297,
+          "active.small_pool.current": 113,
+          "active.small_pool.freed": 148184,
+          "active.small_pool.peak": 324,
+          "active_bytes.all.allocated": 225635298816,
+          "active_bytes.all.current": 3974144,
+          "active_bytes.all.freed": 225631324672,
+          "active_bytes.all.peak": 19214848,
+          "active_bytes.large_pool.allocated": 222712954880,
+          "active_bytes.large_pool.freed": 222712954880,
+          "active_bytes.large_pool.peak": 8519680,
+          "active_bytes.small_pool.allocated": 2922343936,
+          "active_bytes.small_pool.current": 3974144,
+          "active_bytes.small_pool.freed": 2918369792,
+          "active_bytes.small_pool.peak": 10818048,
+          "allocated_bytes.all.allocated": 225635298816,
+          "allocated_bytes.all.current": 3974144,
+          "allocated_bytes.all.freed": 225631324672,
+          "allocated_bytes.all.peak": 19214848,
+          "allocated_bytes.large_pool.allocated": 222712954880,
+          "allocated_bytes.large_pool.freed": 222712954880,
+          "allocated_bytes.large_pool.peak": 8519680,
+          "allocated_bytes.small_pool.allocated": 2922343936,
+          "allocated_bytes.small_pool.current": 3974144,
+          "allocated_bytes.small_pool.freed": 2918369792,
+          "allocated_bytes.small_pool.peak": 10818048,
+          "allocation.all.allocated": 174438,
+          "allocation.all.current": 113,
+          "allocation.all.freed": 174325,
+          "allocation.all.peak": 324,
+          "allocation.large_pool.allocated": 26141,
+          "allocation.large_pool.freed": 26141,
+          "allocation.large_pool.peak": 1,
+          "allocation.small_pool.allocated": 148297,
+          "allocation.small_pool.current": 113,
+          "allocation.small_pool.freed": 148184,
+          "allocation.small_pool.peak": 324,
+          "inactive_split.all.allocated": 92624,
+          "inactive_split.all.current": 15,
+          "inactive_split.all.freed": 92609,
+          "inactive_split.all.peak": 22,
+          "inactive_split.small_pool.allocated": 92624,
+          "inactive_split.small_pool.current": 15,
+          "inactive_split.small_pool.freed": 92609,
+          "inactive_split.small_pool.peak": 22,
+          "inactive_split_bytes.all.allocated": 225801804288,
+          "inactive_split_bytes.all.current": -1876992,
+          "inactive_split_bytes.all.freed": 225803681280,
+          "inactive_split_bytes.all.peak": 1519616,
+          "inactive_split_bytes.large_pool.allocated": 222712954880,
+          "inactive_split_bytes.large_pool.freed": 222712954880,
+          "inactive_split_bytes.small_pool.allocated": 3088849408,
+          "inactive_split_bytes.small_pool.current": -1876992,
+          "inactive_split_bytes.small_pool.freed": 3090726400,
+          "inactive_split_bytes.small_pool.peak": 1519616,
+          "num_device_alloc": 2,
+          "requested_bytes.all.allocated": 225621508564,
+          "requested_bytes.all.freed": 225617534676,
+          "requested_bytes.all.peak": 19211008,
+          "requested_bytes.large_pool.allocated": 222712954880,
+          "requested_bytes.large_pool.freed": 222712954880,
+          "requested_bytes.large_pool.peak": 8519680,
+          "requested_bytes.small_pool.allocated": 2908553684,
+          "requested_bytes.small_pool.freed": 2904579796,
+          "requested_bytes.small_pool.peak": 10814208,
+          "reserved_bytes.all.allocated": 4194304,
+          "reserved_bytes.all.current": 4194304,
+          "reserved_bytes.all.peak": 4194304,
+          "reserved_bytes.small_pool.allocated": 4194304,
+          "reserved_bytes.small_pool.current": 4194304,
+          "reserved_bytes.small_pool.peak": 4194304,
+          "segment.all.allocated": 2,
+          "segment.all.peak": 2,
+          "segment.small_pool.allocated": 2,
+          "segment.small_pool.peak": 2
+        }
+      },
+      "runtime_close_error": null,
+      "methods": {
+        "mode": "timing",
+        "by_phase": {
+          "CLEANUP": {
+            "PagedBlockManager.release": {
+              "calls": 12,
+              "inclusive_ms": 0.114435,
+              "self_ms": 0.114435,
+              "max_ms": 0.041835
+            },
+            "PagedKVCache.release": {
+              "calls": 1,
+              "inclusive_ms": 0.136002,
+              "self_ms": 0.021567,
+              "max_ms": 0.136002
+            },
+            "state.release_state": {
+              "calls": 1,
+              "inclusive_ms": 0.141273,
+              "self_ms": 0.005271,
+              "max_ms": 0.141273
+            }
+          },
+          "DECODE": {
+            "PagedBlockManager.allocate": {
+              "calls": 3,
+              "inclusive_ms": 0.018129,
+              "self_ms": 0.018129,
+              "max_ms": 0.007416
+            },
+            "PagedBlockManager.get": {
+              "calls": 10920,
+              "inclusive_ms": 4.634129,
+              "self_ms": 4.634129,
+              "max_ms": 0.007181
+            },
+            "PagedBlockManager.record_append": {
+              "calls": 868,
+              "inclusive_ms": 0.761763,
+              "self_ms": 0.761763,
+              "max_ms": 0.00699
+            },
+            "PagedBlockManager.record_cow_copy": {
+              "calls": 1,
+              "inclusive_ms": 0.000636,
+              "self_ms": 0.000636,
+              "max_ms": 0.000636
+            },
+            "PagedBlockManager.refcount": {
+              "calls": 866,
+              "inclusive_ms": 4.631082,
+              "self_ms": 3.790216,
+              "max_ms": 0.015023
+            },
+            "PagedBlockManager.release": {
+              "calls": 1,
+              "inclusive_ms": 0.001064,
+              "self_ms": 0.001064,
+              "max_ms": 0.001064
+            },
+            "PagedKVCache._append_layer": {
+              "calls": 868,
+              "inclusive_ms": 35.446937,
+              "self_ms": 29.496186,
+              "max_ms": 0.363753
+            },
+            "PagedKVCache._cow_block": {
+              "calls": 1,
+              "inclusive_ms": 0.305093,
+              "self_ms": 0.298574,
+              "max_ms": 0.305093
+            },
+            "PagedKVCache.attend": {
+              "calls": 868,
+              "inclusive_ms": 1028.541663,
+              "self_ms": 807.792886,
+              "max_ms": 1.819702
+            },
+            "attention.cached_attention": {
+              "calls": 868,
+              "inclusive_ms": 1034.248872,
+              "self_ms": 5.707209,
+              "max_ms": 1.828278
+            },
+            "paged._expand_kv_heads": {
+              "calls": 18368,
+              "inclusive_ms": 181.74808,
+              "self_ms": 181.74808,
+              "max_ms": 0.036454
+            }
+          },
+          "PREFILL": {
+            "CacheRuntime.insert_prefix": {
+              "calls": 1,
+              "inclusive_ms": 0.125242,
+              "self_ms": 0.016034,
+              "max_ms": 0.125242
+            },
+            "CacheRuntime.lookup_prefix": {
+              "calls": 1,
+              "inclusive_ms": 0.097771,
+              "self_ms": 0.006291,
+              "max_ms": 0.097771
+            },
+            "CacheRuntime.release_match": {
+              "calls": 1,
+              "inclusive_ms": 0.006124,
+              "self_ms": 0.002857,
+              "max_ms": 0.006124
+            },
+            "PagedBlockManager.allocate": {
+              "calls": 2,
+              "inclusive_ms": 0.007927,
+              "self_ms": 0.007927,
+              "max_ms": 0.005047
+            },
+            "PagedBlockManager.get": {
+              "calls": 393,
+              "inclusive_ms": 0.191315,
+              "self_ms": 0.191315,
+              "max_ms": 0.001887
+            },
+            "PagedBlockManager.record_append": {
+              "calls": 28,
+              "inclusive_ms": 0.035027,
+              "self_ms": 0.035027,
+              "max_ms": 0.001813
+            },
+            "PagedBlockManager.record_cow_copy": {
+              "calls": 1,
+              "inclusive_ms": 0.000911,
+              "self_ms": 0.000911,
+              "max_ms": 0.000911
+            },
+            "PagedBlockManager.refcount": {
+              "calls": 55,
+              "inclusive_ms": 0.20523,
+              "self_ms": 0.168673,
+              "max_ms": 0.010901
+            },
+            "PagedBlockManager.release": {
+              "calls": 1,
+              "inclusive_ms": 0.000987,
+              "self_ms": 0.000987,
+              "max_ms": 0.000987
+            },
+            "PagedBlockManager.retain": {
+              "calls": 19,
+              "inclusive_ms": 0.010225,
+              "self_ms": 0.010225,
+              "max_ms": 0.001923
+            },
+            "PagedCacheSnapshot.restore": {
+              "calls": 1,
+              "inclusive_ms": 0.019438,
+              "self_ms": 0.013916,
+              "max_ms": 0.019438
+            },
+            "PagedKVCache._append_layer": {
+              "calls": 28,
+              "inclusive_ms": 2.280805,
+              "self_ms": 1.705653,
+              "max_ms": 0.41546
+            },
+            "PagedKVCache._cow_block": {
+              "calls": 1,
+              "inclusive_ms": 0.318284,
+              "self_ms": 0.31072,
+              "max_ms": 0.318284
+            },
+            "PagedKVCache.attend": {
+              "calls": 28,
+              "inclusive_ms": 46.969576,
+              "self_ms": 39.130378,
+              "max_ms": 5.027995
+            },
+            "PagedKVCache.release": {
+              "calls": 2,
+              "inclusive_ms": 0.001451,
+              "self_ms": 0.001451,
+              "max_ms": 0.001205
+            },
+            "PagedKVCache.snapshot": {
+              "calls": 1,
+              "inclusive_ms": 0.026265,
+              "self_ms": 0.021562,
+              "max_ms": 0.026265
+            },
+            "RadixPrefixCache._evict_until": {
+              "calls": 1,
+              "inclusive_ms": 0.000966,
+              "self_ms": 0.000966,
+              "max_ms": 0.000966
+            },
+            "RadixPrefixCache._touch_path": {
+              "calls": 1,
+              "inclusive_ms": 0.009017,
+              "self_ms": 0.009017,
+              "max_ms": 0.009017
+            },
+            "RadixPrefixCache.insert": {
+              "calls": 1,
+              "inclusive_ms": 0.046957,
+              "self_ms": 0.045991,
+              "max_ms": 0.046957
+            },
+            "RadixPrefixCache.lookup": {
+              "calls": 1,
+              "inclusive_ms": 0.09148,
+              "self_ms": 0.082463,
+              "max_ms": 0.09148
+            },
+            "RadixPrefixCache.release": {
+              "calls": 1,
+              "inclusive_ms": 0.003267,
+              "self_ms": 0.003267,
+              "max_ms": 0.003267
+            },
+            "attention.cached_attention": {
+              "calls": 28,
+              "inclusive_ms": 47.162192,
+              "self_ms": 0.192616,
+              "max_ms": 5.040229
+            },
+            "paged._expand_kv_heads": {
+              "calls": 560,
+              "inclusive_ms": 5.417985,
+              "self_ms": 5.417985,
+              "max_ms": 0.023595
+            },
+            "runtime.snapshot_state": {
+              "calls": 1,
+              "inclusive_ms": 0.062251,
+              "self_ms": 0.035986,
+              "max_ms": 0.062251
+            },
+            "state.restore_state": {
+              "calls": 1,
+              "inclusive_ms": 0.044993,
+              "self_ms": 0.024104,
+              "max_ms": 0.044993
+            }
+          }
+        },
+        "total": {
+          "CacheRuntime.insert_prefix": {
+            "calls": 1,
+            "inclusive_ms": 0.125242,
+            "self_ms": 0.016034,
+            "max_ms": 0.125242
+          },
+          "CacheRuntime.lookup_prefix": {
+            "calls": 1,
+            "inclusive_ms": 0.097771,
+            "self_ms": 0.006291,
+            "max_ms": 0.097771
+          },
+          "CacheRuntime.release_match": {
+            "calls": 1,
+            "inclusive_ms": 0.006124,
+            "self_ms": 0.002857,
+            "max_ms": 0.006124
+          },
+          "PagedBlockManager.allocate": {
+            "calls": 5,
+            "inclusive_ms": 0.026056,
+            "self_ms": 0.026056,
+            "max_ms": 0.007416
+          },
+          "PagedBlockManager.get": {
+            "calls": 11313,
+            "inclusive_ms": 4.825444,
+            "self_ms": 4.825444,
+            "max_ms": 0.007181
+          },
+          "PagedBlockManager.record_append": {
+            "calls": 896,
+            "inclusive_ms": 0.79679,
+            "self_ms": 0.79679,
+            "max_ms": 0.00699
+          },
+          "PagedBlockManager.record_cow_copy": {
+            "calls": 2,
+            "inclusive_ms": 0.001547,
+            "self_ms": 0.001547,
+            "max_ms": 0.000911
+          },
+          "PagedBlockManager.refcount": {
+            "calls": 921,
+            "inclusive_ms": 4.836312,
+            "self_ms": 3.958889,
+            "max_ms": 0.015023
+          },
+          "PagedBlockManager.release": {
+            "calls": 14,
+            "inclusive_ms": 0.116486,
+            "self_ms": 0.116486,
+            "max_ms": 0.041835
+          },
+          "PagedBlockManager.retain": {
+            "calls": 19,
+            "inclusive_ms": 0.010225,
+            "self_ms": 0.010225,
+            "max_ms": 0.001923
+          },
+          "PagedCacheSnapshot.restore": {
+            "calls": 1,
+            "inclusive_ms": 0.019438,
+            "self_ms": 0.013916,
+            "max_ms": 0.019438
+          },
+          "PagedKVCache._append_layer": {
+            "calls": 896,
+            "inclusive_ms": 37.727742,
+            "self_ms": 31.201839,
+            "max_ms": 0.41546
+          },
+          "PagedKVCache._cow_block": {
+            "calls": 2,
+            "inclusive_ms": 0.623377,
+            "self_ms": 0.609294,
+            "max_ms": 0.318284
+          },
+          "PagedKVCache.attend": {
+            "calls": 896,
+            "inclusive_ms": 1075.511239,
+            "self_ms": 846.923264,
+            "max_ms": 5.027995
+          },
+          "PagedKVCache.release": {
+            "calls": 3,
+            "inclusive_ms": 0.137453,
+            "self_ms": 0.023018,
+            "max_ms": 0.136002
+          },
+          "PagedKVCache.snapshot": {
+            "calls": 1,
+            "inclusive_ms": 0.026265,
+            "self_ms": 0.021562,
+            "max_ms": 0.026265
+          },
+          "RadixPrefixCache._evict_until": {
+            "calls": 1,
+            "inclusive_ms": 0.000966,
+            "self_ms": 0.000966,
+            "max_ms": 0.000966
+          },
+          "RadixPrefixCache._touch_path": {
+            "calls": 1,
+            "inclusive_ms": 0.009017,
+            "self_ms": 0.009017,
+            "max_ms": 0.009017
+          },
+          "RadixPrefixCache.insert": {
+            "calls": 1,
+            "inclusive_ms": 0.046957,
+            "self_ms": 0.045991,
+            "max_ms": 0.046957
+          },
+          "RadixPrefixCache.lookup": {
+            "calls": 1,
+            "inclusive_ms": 0.09148,
+            "self_ms": 0.082463,
+            "max_ms": 0.09148
+          },
+          "RadixPrefixCache.release": {
+            "calls": 1,
+            "inclusive_ms": 0.003267,
+            "self_ms": 0.003267,
+            "max_ms": 0.003267
+          },
+          "attention.cached_attention": {
+            "calls": 896,
+            "inclusive_ms": 1081.411064,
+            "self_ms": 5.899825,
+            "max_ms": 5.040229
+          },
+          "paged._expand_kv_heads": {
+            "calls": 18928,
+            "inclusive_ms": 187.166065,
+            "self_ms": 187.166065,
+            "max_ms": 0.036454
+          },
+          "runtime.snapshot_state": {
+            "calls": 1,
+            "inclusive_ms": 0.062251,
+            "self_ms": 0.035986,
+            "max_ms": 0.062251
+          },
+          "state.release_state": {
+            "calls": 1,
+            "inclusive_ms": 0.141273,
+            "self_ms": 0.005271,
+            "max_ms": 0.141273
+          },
+          "state.restore_state": {
+            "calls": 1,
+            "inclusive_ms": 0.044993,
+            "self_ms": 0.024104,
+            "max_ms": 0.044993
+          }
+        },
+        "counts": {
+          "CacheRuntime.insert_prefix": 1,
+          "CacheRuntime.lookup_prefix": 1,
+          "CacheRuntime.release_match": 1,
+          "PagedBlockManager.allocate": 5,
+          "PagedBlockManager.get": 11313,
+          "PagedBlockManager.record_append": 896,
+          "PagedBlockManager.record_cow_copy": 2,
+          "PagedBlockManager.refcount": 921,
+          "PagedBlockManager.release": 14,
+          "PagedBlockManager.retain": 19,
+          "PagedCacheSnapshot.restore": 1,
+          "PagedKVCache._append_layer": 896,
+          "PagedKVCache._cow_block": 2,
+          "PagedKVCache.attend": 896,
+          "PagedKVCache.release": 3,
+          "PagedKVCache.snapshot": 1,
+          "RadixPrefixCache._evict_until": 1,
+          "RadixPrefixCache._touch_path": 1,
+          "RadixPrefixCache.insert": 1,
+          "RadixPrefixCache.lookup": 1,
+          "RadixPrefixCache.release": 1,
+          "attention.cached_attention": 896,
+          "paged._expand_kv_heads": 18928,
+          "runtime.snapshot_state": 1,
+          "state.release_state": 1,
+          "state.restore_state": 1
+        }
+      }
+    },
+    {
+      "model_id": "huihui-ai/Huihui-MoE-0.8B-2E",
+      "mode": "paged_radix",
+      "scenario": "repeated_prefix_full",
+      "scenario_label": "Repeated-prefix radix full hit (same prompt repeated)",
+      "endpoint_type": "completions",
+      "seed_kind": "exact_prompt",
+      "seed_tokens_prompt": 146,
+      "seed_output_tokens": 1,
+      "seed_tokens": [
+        11538
+      ],
+      "prompt_tokens": 146,
+      "output_tokens": 32,
+      "tokens": [
+        11538,
+        220,
+        17,
+        25,
+        3555,
+        374,
+        279,
+        829,
+        315,
+        279,
+        1697,
+        879,
+        20190,
+        279,
+        21595,
+        30,
+        11538,
+        220,
+        18,
+        25,
+        3555,
+        374,
+        279,
+        829,
+        315,
+        279,
+        14141,
+        1483,
+        304,
+        279,
+        14633,
+        30
+      ],
+      "finish_reason": "length",
+      "match": {
+        "radix_enabled": true,
+        "lookup_hit": true,
+        "matched_tokens": 146,
+        "suffix_tokens": 0,
+        "full_hit": true,
+        "radix_miss": false
+      },
+      "timing": {
+        "tokenize_ms": 0.1334689986833837,
+        "prefill_ms": 0.19327700283611193,
+        "sample0_ms": 0.22444100250140764,
+        "ttft_ms": 0.5511870040209033,
+        "decode_ms": 4454.291657002614,
+        "decode_steps": 31,
+        "itl_ms": 143.68682764524561,
+        "cleanup_ms": 0.250739001785405,
+        "total_ms": 4455.09358300842,
+        "cuda_event": {
+          "prefill_ms": 0.157151997089386,
+          "sample0_ms": 0.20604799687862396,
+          "ttft_ms": 0.36319999396800995,
+          "decode_ms": 4454.16064453125,
+          "itl_ms": 143.68260143649192,
+          "cleanup_ms": 0.22441600263118744,
+          "total_ms": 4454.748260527849
+        },
+        "phases": {
+          "prefill": {
+            "wall_ms": 0.19327700283611193,
+            "cuda_event_ms": 0.157151997089386
+          },
+          "sample0": {
+            "wall_ms": 0.22444100250140764,
+            "cuda_event_ms": 0.20604799687862396
+          },
+          "decode": {
+            "wall_ms": 4454.291657002614,
+            "cuda_event_ms": 4454.16064453125
+          }
+        }
+      },
+      "runtime_stats_before": {
+        "config": {
+          "enable_paged_attention": true,
+          "enable_radix_attention": true,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "paged+radix",
+        "paged_enabled": true,
+        "radix_enabled": true,
+        "attached_model": "Qwen3MoeForCausalLM",
+        "paged": {
+          "block_size": 16,
+          "max_blocks": null,
+          "allocated_blocks": 10,
+          "active_blocks": 10,
+          "free_blocks": 0,
+          "peak_active_blocks": 10,
+          "reused_blocks": 0,
+          "freed_blocks": 0,
+          "cow_copies": 0,
+          "retains": 10,
+          "append_writes": 28,
+          "tokens_written": 4088
+        },
+        "radix": {
+          "policy": "lru",
+          "capacity": 4096,
+          "cached_tokens": 146,
+          "cached_entries": 1,
+          "tree_nodes": 2,
+          "active_leases": 0,
+          "lookups": 1,
+          "hits": 0,
+          "misses": 1,
+          "tokens_reused": 0,
+          "inserts": 1,
+          "inserts_replaced": 0,
+          "inserts_rejected": 0,
+          "evictions": 0,
+          "evicted_tokens": 0,
+          "invalidations": 0,
+          "invalidated_tokens": 0,
+          "clears": 0
+        },
+        "generation": {
+          "sequences": 1,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 1,
+          "prompt_tokens": 146,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 146,
+          "prefill_calls": 1,
+          "decode_steps": 0
+        }
+      },
+      "runtime_stats_after": {
+        "config": {
+          "enable_paged_attention": true,
+          "enable_radix_attention": true,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "paged+radix",
+        "paged_enabled": true,
+        "radix_enabled": true,
+        "attached_model": "Qwen3MoeForCausalLM",
+        "paged": {
+          "block_size": 16,
+          "max_blocks": null,
+          "allocated_blocks": 13,
+          "active_blocks": 10,
+          "free_blocks": 3,
+          "peak_active_blocks": 13,
+          "reused_blocks": 0,
+          "freed_blocks": 3,
+          "cow_copies": 1,
+          "retains": 20,
+          "append_writes": 896,
+          "tokens_written": 4956
+        },
+        "radix": {
+          "policy": "lru",
+          "capacity": 4096,
+          "cached_tokens": 146,
+          "cached_entries": 1,
+          "tree_nodes": 2,
+          "active_leases": 0,
+          "lookups": 2,
+          "hits": 1,
+          "misses": 1,
+          "tokens_reused": 146,
+          "inserts": 1,
+          "inserts_replaced": 0,
+          "inserts_rejected": 0,
+          "evictions": 0,
+          "evicted_tokens": 0,
+          "invalidations": 0,
+          "invalidated_tokens": 0,
+          "clears": 0
+        },
+        "generation": {
+          "sequences": 2,
+          "radix_hits": 1,
+          "radix_full_hits": 1,
+          "radix_suffix_hits": 0,
+          "radix_misses": 1,
+          "prompt_tokens": 292,
+          "reused_prefix_tokens": 146,
+          "prefill_tokens_computed": 146,
+          "prefill_calls": 1,
+          "decode_steps": 31
+        }
+      },
+      "runtime_stats_delta": {
+        "generation.decode_steps": 31,
+        "generation.prompt_tokens": 146,
+        "generation.radix_full_hits": 1,
+        "generation.radix_hits": 1,
+        "generation.reused_prefix_tokens": 146,
+        "generation.sequences": 1,
+        "paged.allocated_blocks": 3,
+        "paged.append_writes": 868,
+        "paged.cow_copies": 1,
+        "paged.free_blocks": 3,
+        "paged.freed_blocks": 3,
+        "paged.peak_active_blocks": 3,
+        "paged.retains": 10,
+        "paged.tokens_written": 868,
+        "radix.hits": 1,
+        "radix.lookups": 1,
+        "radix.tokens_reused": 146
+      },
+      "memory_before": {
+        "allocated_bytes": 1739365376,
+        "reserved_bytes": 1767899136,
+        "peak_allocated_bytes": 1739365376,
+        "peak_reserved_bytes": 1767899136,
+        "stats": {
+          "active.all.allocated": 358852,
+          "active.all.current": 983,
+          "active.all.freed": 357869,
+          "active.all.peak": 983,
+          "active.large_pool.allocated": 54933,
+          "active.large_pool.current": 281,
+          "active.large_pool.freed": 54652,
+          "active.large_pool.peak": 281,
+          "active.small_pool.allocated": 303919,
+          "active.small_pool.current": 702,
+          "active.small_pool.freed": 303217,
+          "active.small_pool.peak": 702,
+          "active_bytes.all.allocated": 460435748352,
+          "active_bytes.all.current": 1739365376,
+          "active_bytes.all.freed": 458696382976,
+          "active_bytes.all.peak": 1739365376,
+          "active_bytes.large_pool.allocated": 452747982848,
+          "active_bytes.large_pool.current": 1720451072,
+          "active_bytes.large_pool.freed": 451027531776,
+          "active_bytes.large_pool.peak": 1720451072,
+          "active_bytes.small_pool.allocated": 7687765504,
+          "active_bytes.small_pool.current": 18914304,
+          "active_bytes.small_pool.freed": 7668851200,
+          "active_bytes.small_pool.peak": 18914304,
+          "allocated_bytes.all.allocated": 460435748352,
+          "allocated_bytes.all.current": 1739365376,
+          "allocated_bytes.all.freed": 458696382976,
+          "allocated_bytes.all.peak": 1739365376,
+          "allocated_bytes.large_pool.allocated": 452747982848,
+          "allocated_bytes.large_pool.current": 1720451072,
+          "allocated_bytes.large_pool.freed": 451027531776,
+          "allocated_bytes.large_pool.peak": 1720451072,
+          "allocated_bytes.small_pool.allocated": 7687765504,
+          "allocated_bytes.small_pool.current": 18914304,
+          "allocated_bytes.small_pool.freed": 7668851200,
+          "allocated_bytes.small_pool.peak": 18914304,
+          "allocation.all.allocated": 358852,
+          "allocation.all.current": 983,
+          "allocation.all.freed": 357869,
+          "allocation.all.peak": 983,
+          "allocation.large_pool.allocated": 54933,
+          "allocation.large_pool.current": 281,
+          "allocation.large_pool.freed": 54652,
+          "allocation.large_pool.peak": 281,
+          "allocation.small_pool.allocated": 303919,
+          "allocation.small_pool.current": 702,
+          "allocation.small_pool.freed": 303217,
+          "allocation.small_pool.peak": 702,
+          "inactive_split.all.allocated": 183754,
+          "inactive_split.all.current": 45,
+          "inactive_split.all.freed": 183709,
+          "inactive_split.all.peak": 45,
+          "inactive_split.large_pool.allocated": 1441,
+          "inactive_split.large_pool.current": 2,
+          "inactive_split.large_pool.freed": 1439,
+          "inactive_split.large_pool.peak": 2,
+          "inactive_split.small_pool.allocated": 182313,
+          "inactive_split.small_pool.current": 43,
+          "inactive_split.small_pool.freed": 182270,
+          "inactive_split.small_pool.peak": 43,
+          "inactive_split_bytes.all.allocated": 460496910848,
+          "inactive_split_bytes.all.current": 22242304,
+          "inactive_split_bytes.all.freed": 460474668544,
+          "inactive_split_bytes.all.peak": 22242304,
+          "inactive_split_bytes.large_pool.allocated": 452052252672,
+          "inactive_split_bytes.large_pool.current": 18087936,
+          "inactive_split_bytes.large_pool.freed": 452034164736,
+          "inactive_split_bytes.large_pool.peak": 18087936,
+          "inactive_split_bytes.small_pool.allocated": 8444658176,
+          "inactive_split_bytes.small_pool.current": 4154368,
+          "inactive_split_bytes.small_pool.freed": 8440503808,
+          "inactive_split_bytes.small_pool.peak": 4154368,
+          "num_alloc_retries": 0,
+          "num_device_alloc": 83,
+          "num_device_free": 0,
+          "num_ooms": 0,
+          "oversize_allocations.allocated": 0,
+          "oversize_allocations.current": 0,
+          "oversize_allocations.freed": 0,
+          "oversize_allocations.peak": 0,
+          "oversize_segments.allocated": 0,
+          "oversize_segments.freed": 0,
+          "oversize_segments.peak": 0,
+          "requested_bytes.all.allocated": 460295721408,
+          "requested_bytes.all.freed": 458556370624,
+          "requested_bytes.all.peak": 1739350784,
+          "requested_bytes.large_pool.allocated": 452637473792,
+          "requested_bytes.large_pool.freed": 450917022720,
+          "requested_bytes.large_pool.peak": 1720451072,
+          "requested_bytes.small_pool.allocated": 7658247616,
+          "requested_bytes.small_pool.freed": 7639347904,
+          "requested_bytes.small_pool.peak": 18899712,
+          "reserved_bytes.all.allocated": 1767899136,
+          "reserved_bytes.all.current": 1767899136,
+          "reserved_bytes.all.freed": 0,
+          "reserved_bytes.all.peak": 1767899136,
+          "reserved_bytes.large_pool.allocated": 1738539008,
+          "reserved_bytes.large_pool.current": 1738539008,
+          "reserved_bytes.large_pool.freed": 0,
+          "reserved_bytes.large_pool.peak": 1738539008,
+          "reserved_bytes.small_pool.allocated": 29360128,
+          "reserved_bytes.small_pool.current": 29360128,
+          "reserved_bytes.small_pool.freed": 0,
+          "reserved_bytes.small_pool.peak": 29360128,
+          "segment.all.allocated": 83,
+          "segment.all.freed": 0,
+          "segment.all.peak": 83,
+          "segment.large_pool.allocated": 69,
+          "segment.large_pool.freed": 0,
+          "segment.large_pool.peak": 69,
+          "segment.small_pool.allocated": 14,
+          "segment.small_pool.freed": 0,
+          "segment.small_pool.peak": 14
+        }
+      },
+      "memory_after": {
+        "allocated_bytes": 1739365376,
+        "reserved_bytes": 1767899136,
+        "peak_allocated_bytes": 1754606080,
+        "peak_reserved_bytes": 1767899136,
+        "stats": {
+          "active.all.allocated": 526451,
+          "active.all.current": 983,
+          "active.all.freed": 525468,
+          "active.all.peak": 1194,
+          "active.large_pool.allocated": 80220,
+          "active.large_pool.current": 281,
+          "active.large_pool.freed": 79939,
+          "active.large_pool.peak": 282,
+          "active.small_pool.allocated": 446231,
+          "active.small_pool.current": 702,
+          "active.small_pool.freed": 445529,
+          "active.small_pool.peak": 913,
+          "active_bytes.all.allocated": 678572545024,
+          "active_bytes.all.current": 1739365376,
+          "active_bytes.all.freed": 676833179648,
+          "active_bytes.all.peak": 1754606080,
+          "active_bytes.large_pool.allocated": 668185131008,
+          "active_bytes.large_pool.current": 1720451072,
+          "active_bytes.large_pool.freed": 666464679936,
+          "active_bytes.large_pool.peak": 1728970752,
+          "active_bytes.small_pool.allocated": 10387414016,
+          "active_bytes.small_pool.current": 18914304,
+          "active_bytes.small_pool.freed": 10368499712,
+          "active_bytes.small_pool.peak": 25758208,
+          "allocated_bytes.all.allocated": 678572545024,
+          "allocated_bytes.all.current": 1739365376,
+          "allocated_bytes.all.freed": 676833179648,
+          "allocated_bytes.all.peak": 1754606080,
+          "allocated_bytes.large_pool.allocated": 668185131008,
+          "allocated_bytes.large_pool.current": 1720451072,
+          "allocated_bytes.large_pool.freed": 666464679936,
+          "allocated_bytes.large_pool.peak": 1728970752,
+          "allocated_bytes.small_pool.allocated": 10387414016,
+          "allocated_bytes.small_pool.current": 18914304,
+          "allocated_bytes.small_pool.freed": 10368499712,
+          "allocated_bytes.small_pool.peak": 25758208,
+          "allocation.all.allocated": 526451,
+          "allocation.all.current": 983,
+          "allocation.all.freed": 525468,
+          "allocation.all.peak": 1194,
+          "allocation.large_pool.allocated": 80220,
+          "allocation.large_pool.current": 281,
+          "allocation.large_pool.freed": 79939,
+          "allocation.large_pool.peak": 282,
+          "allocation.small_pool.allocated": 446231,
+          "allocation.small_pool.current": 702,
+          "allocation.small_pool.freed": 445529,
+          "allocation.small_pool.peak": 913,
+          "inactive_split.all.allocated": 282144,
+          "inactive_split.all.current": 45,
+          "inactive_split.all.freed": 282099,
+          "inactive_split.all.peak": 50,
+          "inactive_split.large_pool.allocated": 1441,
+          "inactive_split.large_pool.current": 2,
+          "inactive_split.large_pool.freed": 1439,
+          "inactive_split.large_pool.peak": 2,
+          "inactive_split.small_pool.allocated": 280703,
+          "inactive_split.small_pool.current": 43,
+          "inactive_split.small_pool.freed": 280660,
+          "inactive_split.small_pool.peak": 48,
+          "inactive_split_bytes.all.allocated": 678724521984,
+          "inactive_split_bytes.all.current": 22242304,
+          "inactive_split_bytes.all.freed": 678702279680,
+          "inactive_split_bytes.all.peak": 26097664,
+          "inactive_split_bytes.large_pool.allocated": 667489400832,
+          "inactive_split_bytes.large_pool.current": 18087936,
+          "inactive_split_bytes.large_pool.freed": 667471312896,
+          "inactive_split_bytes.large_pool.peak": 18087936,
+          "inactive_split_bytes.small_pool.allocated": 11235121152,
+          "inactive_split_bytes.small_pool.current": 4154368,
+          "inactive_split_bytes.small_pool.freed": 11230966784,
+          "inactive_split_bytes.small_pool.peak": 8009728,
+          "num_alloc_retries": 0,
+          "num_device_alloc": 83,
+          "num_device_free": 0,
+          "num_ooms": 0,
+          "oversize_allocations.allocated": 0,
+          "oversize_allocations.current": 0,
+          "oversize_allocations.freed": 0,
+          "oversize_allocations.peak": 0,
+          "oversize_segments.allocated": 0,
+          "oversize_segments.freed": 0,
+          "oversize_segments.peak": 0,
+          "requested_bytes.all.allocated": 678419406840,
+          "requested_bytes.all.freed": 676680056056,
+          "requested_bytes.all.peak": 1754587904,
+          "requested_bytes.large_pool.allocated": 668074621952,
+          "requested_bytes.large_pool.freed": 666354170880,
+          "requested_bytes.large_pool.peak": 1728970752,
+          "requested_bytes.small_pool.allocated": 10344784888,
+          "requested_bytes.small_pool.freed": 10325885176,
+          "requested_bytes.small_pool.peak": 25740032,
+          "reserved_bytes.all.allocated": 1767899136,
+          "reserved_bytes.all.current": 1767899136,
+          "reserved_bytes.all.freed": 0,
+          "reserved_bytes.all.peak": 1767899136,
+          "reserved_bytes.large_pool.allocated": 1738539008,
+          "reserved_bytes.large_pool.current": 1738539008,
+          "reserved_bytes.large_pool.freed": 0,
+          "reserved_bytes.large_pool.peak": 1738539008,
+          "reserved_bytes.small_pool.allocated": 29360128,
+          "reserved_bytes.small_pool.current": 29360128,
+          "reserved_bytes.small_pool.freed": 0,
+          "reserved_bytes.small_pool.peak": 29360128,
+          "segment.all.allocated": 83,
+          "segment.all.freed": 0,
+          "segment.all.peak": 83,
+          "segment.large_pool.allocated": 69,
+          "segment.large_pool.freed": 0,
+          "segment.large_pool.peak": 69,
+          "segment.small_pool.allocated": 14,
+          "segment.small_pool.freed": 0,
+          "segment.small_pool.peak": 14
+        }
+      },
+      "memory_delta": {
+        "allocated_bytes_delta": 0,
+        "reserved_bytes_delta": 0,
+        "peak_allocated_bytes_delta": 15240704,
+        "peak_reserved_bytes_delta": 0,
+        "stats_delta": {
+          "active.all.allocated": 167599,
+          "active.all.freed": 167599,
+          "active.all.peak": 211,
+          "active.large_pool.allocated": 25287,
+          "active.large_pool.freed": 25287,
+          "active.large_pool.peak": 1,
+          "active.small_pool.allocated": 142312,
+          "active.small_pool.freed": 142312,
+          "active.small_pool.peak": 211,
+          "active_bytes.all.allocated": 218136796672,
+          "active_bytes.all.freed": 218136796672,
+          "active_bytes.all.peak": 15240704,
+          "active_bytes.large_pool.allocated": 215437148160,
+          "active_bytes.large_pool.freed": 215437148160,
+          "active_bytes.large_pool.peak": 8519680,
+          "active_bytes.small_pool.allocated": 2699648512,
+          "active_bytes.small_pool.freed": 2699648512,
+          "active_bytes.small_pool.peak": 6843904,
+          "allocated_bytes.all.allocated": 218136796672,
+          "allocated_bytes.all.freed": 218136796672,
+          "allocated_bytes.all.peak": 15240704,
+          "allocated_bytes.large_pool.allocated": 215437148160,
+          "allocated_bytes.large_pool.freed": 215437148160,
+          "allocated_bytes.large_pool.peak": 8519680,
+          "allocated_bytes.small_pool.allocated": 2699648512,
+          "allocated_bytes.small_pool.freed": 2699648512,
+          "allocated_bytes.small_pool.peak": 6843904,
+          "allocation.all.allocated": 167599,
+          "allocation.all.freed": 167599,
+          "allocation.all.peak": 211,
+          "allocation.large_pool.allocated": 25287,
+          "allocation.large_pool.freed": 25287,
+          "allocation.large_pool.peak": 1,
+          "allocation.small_pool.allocated": 142312,
+          "allocation.small_pool.freed": 142312,
+          "allocation.small_pool.peak": 211,
+          "inactive_split.all.allocated": 98390,
+          "inactive_split.all.freed": 98390,
+          "inactive_split.all.peak": 5,
+          "inactive_split.small_pool.allocated": 98390,
+          "inactive_split.small_pool.freed": 98390,
+          "inactive_split.small_pool.peak": 5,
+          "inactive_split_bytes.all.allocated": 218227611136,
+          "inactive_split_bytes.all.freed": 218227611136,
+          "inactive_split_bytes.all.peak": 3855360,
+          "inactive_split_bytes.large_pool.allocated": 215437148160,
+          "inactive_split_bytes.large_pool.freed": 215437148160,
+          "inactive_split_bytes.small_pool.allocated": 2790462976,
+          "inactive_split_bytes.small_pool.freed": 2790462976,
+          "inactive_split_bytes.small_pool.peak": 3855360,
+          "requested_bytes.all.allocated": 218123685432,
+          "requested_bytes.all.freed": 218123685432,
+          "requested_bytes.all.peak": 15237120,
+          "requested_bytes.large_pool.allocated": 215437148160,
+          "requested_bytes.large_pool.freed": 215437148160,
+          "requested_bytes.large_pool.peak": 8519680,
+          "requested_bytes.small_pool.allocated": 2686537272,
+          "requested_bytes.small_pool.freed": 2686537272,
+          "requested_bytes.small_pool.peak": 6840320
+        }
+      },
+      "runtime_close_error": null,
+      "methods": {
+        "mode": "timing",
+        "by_phase": {
+          "CLEANUP": {
+            "PagedBlockManager.release": {
+              "calls": 12,
+              "inclusive_ms": 0.15672,
+              "self_ms": 0.15672,
+              "max_ms": 0.056908
+            },
+            "PagedKVCache.release": {
+              "calls": 1,
+              "inclusive_ms": 0.186697,
+              "self_ms": 0.029977,
+              "max_ms": 0.186697
+            },
+            "state.release_state": {
+              "calls": 1,
+              "inclusive_ms": 0.195605,
+              "self_ms": 0.008908,
+              "max_ms": 0.195605
+            }
+          },
+          "DECODE": {
+            "PagedBlockManager.allocate": {
+              "calls": 3,
+              "inclusive_ms": 0.019036,
+              "self_ms": 0.019036,
+              "max_ms": 0.007503
+            },
+            "PagedBlockManager.get": {
+              "calls": 10920,
+              "inclusive_ms": 4.522815,
+              "self_ms": 4.522815,
+              "max_ms": 0.009731
+            },
+            "PagedBlockManager.record_append": {
+              "calls": 868,
+              "inclusive_ms": 0.79625,
+              "self_ms": 0.79625,
+              "max_ms": 0.008101
+            },
+            "PagedBlockManager.record_cow_copy": {
+              "calls": 1,
+              "inclusive_ms": 0.000618,
+              "self_ms": 0.000618,
+              "max_ms": 0.000618
+            },
+            "PagedBlockManager.refcount": {
+              "calls": 866,
+              "inclusive_ms": 4.7444,
+              "self_ms": 3.913137,
+              "max_ms": 0.016251
+            },
+            "PagedBlockManager.release": {
+              "calls": 1,
+              "inclusive_ms": 0.000857,
+              "self_ms": 0.000857,
+              "max_ms": 0.000857
+            },
+            "PagedKVCache._append_layer": {
+              "calls": 868,
+              "inclusive_ms": 37.172209,
+              "self_ms": 31.066135,
+              "max_ms": 0.346691
+            },
+            "PagedKVCache._cow_block": {
+              "calls": 1,
+              "inclusive_ms": 0.294943,
+              "self_ms": 0.287969,
+              "max_ms": 0.294943
+            },
+            "PagedKVCache.attend": {
+              "calls": 868,
+              "inclusive_ms": 1085.247686,
+              "self_ms": 853.160989,
+              "max_ms": 2.045395
+            },
+            "attention.cached_attention": {
+              "calls": 868,
+              "inclusive_ms": 1091.252223,
+              "self_ms": 6.004537,
+              "max_ms": 2.056679
+            },
+            "paged._expand_kv_heads": {
+              "calls": 18368,
+              "inclusive_ms": 191.47988,
+              "self_ms": 191.47988,
+              "max_ms": 0.063803
+            }
+          },
+          "PREFILL": {
+            "CacheRuntime.lookup_prefix": {
+              "calls": 1,
+              "inclusive_ms": 0.060116,
+              "self_ms": 0.0044,
+              "max_ms": 0.060116
+            },
+            "CacheRuntime.release_match": {
+              "calls": 1,
+              "inclusive_ms": 0.005438,
+              "self_ms": 0.002732,
+              "max_ms": 0.005438
+            },
+            "PagedBlockManager.retain": {
+              "calls": 10,
+              "inclusive_ms": 0.004972,
+              "self_ms": 0.004972,
+              "max_ms": 0.001539
+            },
+            "PagedCacheSnapshot.restore": {
+              "calls": 1,
+              "inclusive_ms": 0.017732,
+              "self_ms": 0.01276,
+              "max_ms": 0.017732
+            },
+            "PagedKVCache.release": {
+              "calls": 2,
+              "inclusive_ms": 0.001371,
+              "self_ms": 0.001371,
+              "max_ms": 0.001083
+            },
+            "RadixPrefixCache._touch_path": {
+              "calls": 1,
+              "inclusive_ms": 0.006773,
+              "self_ms": 0.006773,
+              "max_ms": 0.006773
+            },
+            "RadixPrefixCache.lookup": {
+              "calls": 1,
+              "inclusive_ms": 0.055716,
+              "self_ms": 0.048943,
+              "max_ms": 0.055716
+            },
+            "RadixPrefixCache.release": {
+              "calls": 1,
+              "inclusive_ms": 0.002706,
+              "self_ms": 0.002706,
+              "max_ms": 0.002706
+            },
+            "state.restore_state": {
+              "calls": 1,
+              "inclusive_ms": 0.040343,
+              "self_ms": 0.02124,
+              "max_ms": 0.040343
+            }
+          }
+        },
+        "total": {
+          "CacheRuntime.lookup_prefix": {
+            "calls": 1,
+            "inclusive_ms": 0.060116,
+            "self_ms": 0.0044,
+            "max_ms": 0.060116
+          },
+          "CacheRuntime.release_match": {
+            "calls": 1,
+            "inclusive_ms": 0.005438,
+            "self_ms": 0.002732,
+            "max_ms": 0.005438
+          },
+          "PagedBlockManager.allocate": {
+            "calls": 3,
+            "inclusive_ms": 0.019036,
+            "self_ms": 0.019036,
+            "max_ms": 0.007503
+          },
+          "PagedBlockManager.get": {
+            "calls": 10920,
+            "inclusive_ms": 4.522815,
+            "self_ms": 4.522815,
+            "max_ms": 0.009731
+          },
+          "PagedBlockManager.record_append": {
+            "calls": 868,
+            "inclusive_ms": 0.79625,
+            "self_ms": 0.79625,
+            "max_ms": 0.008101
+          },
+          "PagedBlockManager.record_cow_copy": {
+            "calls": 1,
+            "inclusive_ms": 0.000618,
+            "self_ms": 0.000618,
+            "max_ms": 0.000618
+          },
+          "PagedBlockManager.refcount": {
+            "calls": 866,
+            "inclusive_ms": 4.7444,
+            "self_ms": 3.913137,
+            "max_ms": 0.016251
+          },
+          "PagedBlockManager.release": {
+            "calls": 13,
+            "inclusive_ms": 0.157577,
+            "self_ms": 0.157577,
+            "max_ms": 0.056908
+          },
+          "PagedBlockManager.retain": {
+            "calls": 10,
+            "inclusive_ms": 0.004972,
+            "self_ms": 0.004972,
+            "max_ms": 0.001539
+          },
+          "PagedCacheSnapshot.restore": {
+            "calls": 1,
+            "inclusive_ms": 0.017732,
+            "self_ms": 0.01276,
+            "max_ms": 0.017732
+          },
+          "PagedKVCache._append_layer": {
+            "calls": 868,
+            "inclusive_ms": 37.172209,
+            "self_ms": 31.066135,
+            "max_ms": 0.346691
+          },
+          "PagedKVCache._cow_block": {
+            "calls": 1,
+            "inclusive_ms": 0.294943,
+            "self_ms": 0.287969,
+            "max_ms": 0.294943
+          },
+          "PagedKVCache.attend": {
+            "calls": 868,
+            "inclusive_ms": 1085.247686,
+            "self_ms": 853.160989,
+            "max_ms": 2.045395
+          },
+          "PagedKVCache.release": {
+            "calls": 3,
+            "inclusive_ms": 0.188068,
+            "self_ms": 0.031348,
+            "max_ms": 0.186697
+          },
+          "RadixPrefixCache._touch_path": {
+            "calls": 1,
+            "inclusive_ms": 0.006773,
+            "self_ms": 0.006773,
+            "max_ms": 0.006773
+          },
+          "RadixPrefixCache.lookup": {
+            "calls": 1,
+            "inclusive_ms": 0.055716,
+            "self_ms": 0.048943,
+            "max_ms": 0.055716
+          },
+          "RadixPrefixCache.release": {
+            "calls": 1,
+            "inclusive_ms": 0.002706,
+            "self_ms": 0.002706,
+            "max_ms": 0.002706
+          },
+          "attention.cached_attention": {
+            "calls": 868,
+            "inclusive_ms": 1091.252223,
+            "self_ms": 6.004537,
+            "max_ms": 2.056679
+          },
+          "paged._expand_kv_heads": {
+            "calls": 18368,
+            "inclusive_ms": 191.47988,
+            "self_ms": 191.47988,
+            "max_ms": 0.063803
+          },
+          "state.release_state": {
+            "calls": 1,
+            "inclusive_ms": 0.195605,
+            "self_ms": 0.008908,
+            "max_ms": 0.195605
+          },
+          "state.restore_state": {
+            "calls": 1,
+            "inclusive_ms": 0.040343,
+            "self_ms": 0.02124,
+            "max_ms": 0.040343
+          }
+        },
+        "counts": {
+          "CacheRuntime.lookup_prefix": 1,
+          "CacheRuntime.release_match": 1,
+          "PagedBlockManager.allocate": 3,
+          "PagedBlockManager.get": 10920,
+          "PagedBlockManager.record_append": 868,
+          "PagedBlockManager.record_cow_copy": 1,
+          "PagedBlockManager.refcount": 866,
+          "PagedBlockManager.release": 13,
+          "PagedBlockManager.retain": 10,
+          "PagedCacheSnapshot.restore": 1,
+          "PagedKVCache._append_layer": 868,
+          "PagedKVCache._cow_block": 1,
+          "PagedKVCache.attend": 868,
+          "PagedKVCache.release": 3,
+          "RadixPrefixCache._touch_path": 1,
+          "RadixPrefixCache.lookup": 1,
+          "RadixPrefixCache.release": 1,
+          "attention.cached_attention": 868,
+          "paged._expand_kv_heads": 18368,
+          "state.release_state": 1,
+          "state.restore_state": 1
+        }
+      }
+    },
+    {
+      "model_id": "huihui-ai/Huihui-MoE-0.8B-2E",
+      "mode": "paged_radix",
+      "scenario": "unrelated_prompt_cold",
+      "scenario_label": "Unrelated-prompt fresh-runtime cold request",
+      "endpoint_type": "chat",
+      "seed_kind": null,
+      "seed_tokens_prompt": 0,
+      "seed_output_tokens": 0,
+      "seed_tokens": [],
+      "prompt_tokens": 69,
+      "output_tokens": 32,
+      "tokens": [
+        785,
+        56411,
+        23576,
+        5711,
+        264,
+        3070,
+        83,
+        577,
+        30890,
+        334,
+        311,
+        6629,
+        3070,
+        51713,
+        9396,
+        2188,
+        334,
+        553,
+        53526,
+        279,
+        3070,
+        2563,
+        6672,
+        334,
+        1948,
+        279,
+        3070,
+        39746,
+        315,
+        279,
+        9396,
+        334
+      ],
+      "finish_reason": "length",
+      "match": {
+        "radix_enabled": true,
+        "lookup_hit": false,
+        "matched_tokens": 0,
+        "suffix_tokens": 69,
+        "full_hit": false,
+        "radix_miss": true
+      },
+      "timing": {
+        "tokenize_ms": 0.3326519981783349,
+        "prefill_ms": 270.9230149994255,
+        "sample0_ms": 0.2930919981736224,
+        "ttft_ms": 271.54875899577746,
+        "decode_ms": 4324.216728000465,
+        "decode_steps": 31,
+        "itl_ms": 139.4908621935634,
+        "cleanup_ms": 0.19588899886002764,
+        "total_ms": 4595.961375995103,
+        "cuda_event": {
+          "prefill_ms": 270.873779296875,
+          "sample0_ms": 0.2521919906139374,
+          "ttft_ms": 271.12597128748894,
+          "decode_ms": 4324.087890625,
+          "itl_ms": 139.48670614919354,
+          "cleanup_ms": 0.17686399817466736,
+          "total_ms": 4595.390725910664
+        },
+        "phases": {
+          "prefill": {
+            "wall_ms": 270.9230149994255,
+            "cuda_event_ms": 270.873779296875
+          },
+          "sample0": {
+            "wall_ms": 0.2930919981736224,
+            "cuda_event_ms": 0.2521919906139374
+          },
+          "decode": {
+            "wall_ms": 4324.216728000465,
+            "cuda_event_ms": 4324.087890625
+          }
+        }
+      },
+      "runtime_stats_before": {
+        "config": {
+          "enable_paged_attention": true,
+          "enable_radix_attention": true,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "paged+radix",
+        "paged_enabled": true,
+        "radix_enabled": true,
+        "attached_model": "Qwen3MoeForCausalLM",
+        "paged": {
+          "block_size": 16,
+          "max_blocks": null,
+          "allocated_blocks": 0,
+          "active_blocks": 0,
+          "free_blocks": 0,
+          "peak_active_blocks": 0,
+          "reused_blocks": 0,
+          "freed_blocks": 0,
+          "cow_copies": 0,
+          "retains": 0,
+          "append_writes": 0,
+          "tokens_written": 0
+        },
+        "radix": {
+          "policy": "lru",
+          "capacity": 4096,
+          "cached_tokens": 0,
+          "cached_entries": 0,
+          "tree_nodes": 1,
+          "active_leases": 0,
+          "lookups": 0,
+          "hits": 0,
+          "misses": 0,
+          "tokens_reused": 0,
+          "inserts": 0,
+          "inserts_replaced": 0,
+          "inserts_rejected": 0,
+          "evictions": 0,
+          "evicted_tokens": 0,
+          "invalidations": 0,
+          "invalidated_tokens": 0,
+          "clears": 0
+        },
+        "generation": {
+          "sequences": 0,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 0,
+          "prompt_tokens": 0,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 0,
+          "prefill_calls": 0,
+          "decode_steps": 0
+        }
+      },
+      "runtime_stats_after": {
+        "config": {
+          "enable_paged_attention": true,
+          "enable_radix_attention": true,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "paged+radix",
+        "paged_enabled": true,
+        "radix_enabled": true,
+        "attached_model": "Qwen3MoeForCausalLM",
+        "paged": {
+          "block_size": 16,
+          "max_blocks": null,
+          "allocated_blocks": 8,
+          "active_blocks": 5,
+          "free_blocks": 3,
+          "peak_active_blocks": 8,
+          "reused_blocks": 0,
+          "freed_blocks": 3,
+          "cow_copies": 1,
+          "retains": 5,
+          "append_writes": 896,
+          "tokens_written": 2800
+        },
+        "radix": {
+          "policy": "lru",
+          "capacity": 4096,
+          "cached_tokens": 69,
+          "cached_entries": 1,
+          "tree_nodes": 2,
+          "active_leases": 0,
+          "lookups": 1,
+          "hits": 0,
+          "misses": 1,
+          "tokens_reused": 0,
+          "inserts": 1,
+          "inserts_replaced": 0,
+          "inserts_rejected": 0,
+          "evictions": 0,
+          "evicted_tokens": 0,
+          "invalidations": 0,
+          "invalidated_tokens": 0,
+          "clears": 0
+        },
+        "generation": {
+          "sequences": 1,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 1,
+          "prompt_tokens": 69,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 69,
+          "prefill_calls": 1,
+          "decode_steps": 31
+        }
+      },
+      "runtime_stats_delta": {
+        "generation.decode_steps": 31,
+        "generation.prefill_calls": 1,
+        "generation.prefill_tokens_computed": 69,
+        "generation.prompt_tokens": 69,
+        "generation.radix_misses": 1,
+        "generation.sequences": 1,
+        "paged.active_blocks": 5,
+        "paged.allocated_blocks": 8,
+        "paged.append_writes": 896,
+        "paged.cow_copies": 1,
+        "paged.free_blocks": 3,
+        "paged.freed_blocks": 3,
+        "paged.peak_active_blocks": 8,
+        "paged.retains": 5,
+        "paged.tokens_written": 2800,
+        "radix.cached_entries": 1,
+        "radix.cached_tokens": 69,
+        "radix.inserts": 1,
+        "radix.lookups": 1,
+        "radix.misses": 1,
+        "radix.tree_nodes": 1
+      },
+      "memory_before": {
+        "allocated_bytes": 1720711168,
+        "reserved_bytes": 1767899136,
+        "peak_allocated_bytes": 1720711168,
+        "peak_reserved_bytes": 1767899136,
+        "stats": {
+          "active.all.allocated": 526451,
+          "active.all.current": 422,
+          "active.all.freed": 526029,
+          "active.all.peak": 422,
+          "active.large_pool.allocated": 80220,
+          "active.large_pool.current": 281,
+          "active.large_pool.freed": 79939,
+          "active.large_pool.peak": 281,
+          "active.small_pool.allocated": 446231,
+          "active.small_pool.current": 141,
+          "active.small_pool.freed": 446090,
+          "active.small_pool.peak": 141,
+          "active_bytes.all.allocated": 678572545024,
+          "active_bytes.all.current": 1720711168,
+          "active_bytes.all.freed": 676851833856,
+          "active_bytes.all.peak": 1720711168,
+          "active_bytes.large_pool.allocated": 668185131008,
+          "active_bytes.large_pool.current": 1720451072,
+          "active_bytes.large_pool.freed": 666464679936,
+          "active_bytes.large_pool.peak": 1720451072,
+          "active_bytes.small_pool.allocated": 10387414016,
+          "active_bytes.small_pool.current": 260096,
+          "active_bytes.small_pool.freed": 10387153920,
+          "active_bytes.small_pool.peak": 260096,
+          "allocated_bytes.all.allocated": 678572545024,
+          "allocated_bytes.all.current": 1720711168,
+          "allocated_bytes.all.freed": 676851833856,
+          "allocated_bytes.all.peak": 1720711168,
+          "allocated_bytes.large_pool.allocated": 668185131008,
+          "allocated_bytes.large_pool.current": 1720451072,
+          "allocated_bytes.large_pool.freed": 666464679936,
+          "allocated_bytes.large_pool.peak": 1720451072,
+          "allocated_bytes.small_pool.allocated": 10387414016,
+          "allocated_bytes.small_pool.current": 260096,
+          "allocated_bytes.small_pool.freed": 10387153920,
+          "allocated_bytes.small_pool.peak": 260096,
+          "allocation.all.allocated": 526451,
+          "allocation.all.current": 422,
+          "allocation.all.freed": 526029,
+          "allocation.all.peak": 422,
+          "allocation.large_pool.allocated": 80220,
+          "allocation.large_pool.current": 281,
+          "allocation.large_pool.freed": 79939,
+          "allocation.large_pool.peak": 281,
+          "allocation.small_pool.allocated": 446231,
+          "allocation.small_pool.current": 141,
+          "allocation.small_pool.freed": 446090,
+          "allocation.small_pool.peak": 141,
+          "inactive_split.all.allocated": 282365,
+          "inactive_split.all.current": 3,
+          "inactive_split.all.freed": 282362,
+          "inactive_split.all.peak": 3,
+          "inactive_split.large_pool.allocated": 1441,
+          "inactive_split.large_pool.current": 2,
+          "inactive_split.large_pool.freed": 1439,
+          "inactive_split.large_pool.peak": 2,
+          "inactive_split.small_pool.allocated": 280924,
+          "inactive_split.small_pool.current": 1,
+          "inactive_split.small_pool.freed": 280923,
+          "inactive_split.small_pool.peak": 1,
+          "inactive_split_bytes.all.allocated": 678742848512,
+          "inactive_split_bytes.all.current": 19924992,
+          "inactive_split_bytes.all.freed": 678722923520,
+          "inactive_split_bytes.all.peak": 19924992,
+          "inactive_split_bytes.large_pool.allocated": 667489400832,
+          "inactive_split_bytes.large_pool.current": 18087936,
+          "inactive_split_bytes.large_pool.freed": 667471312896,
+          "inactive_split_bytes.large_pool.peak": 18087936,
+          "inactive_split_bytes.small_pool.allocated": 11253447680,
+          "inactive_split_bytes.small_pool.current": 1837056,
+          "inactive_split_bytes.small_pool.freed": 11251610624,
+          "inactive_split_bytes.small_pool.peak": 1837056,
+          "num_alloc_retries": 0,
+          "num_device_alloc": 83,
+          "num_device_free": 0,
+          "num_ooms": 0,
+          "oversize_allocations.allocated": 0,
+          "oversize_allocations.current": 0,
+          "oversize_allocations.freed": 0,
+          "oversize_allocations.peak": 0,
+          "oversize_segments.allocated": 0,
+          "oversize_segments.freed": 0,
+          "oversize_segments.peak": 0,
+          "requested_bytes.all.allocated": 678419406840,
+          "requested_bytes.all.freed": 676698710008,
+          "requested_bytes.all.peak": 1720696832,
+          "requested_bytes.large_pool.allocated": 668074621952,
+          "requested_bytes.large_pool.freed": 666354170880,
+          "requested_bytes.large_pool.peak": 1720451072,
+          "requested_bytes.small_pool.allocated": 10344784888,
+          "requested_bytes.small_pool.freed": 10344539128,
+          "requested_bytes.small_pool.peak": 245760,
+          "reserved_bytes.all.allocated": 1767899136,
+          "reserved_bytes.all.current": 1767899136,
+          "reserved_bytes.all.freed": 0,
+          "reserved_bytes.all.peak": 1767899136,
+          "reserved_bytes.large_pool.allocated": 1738539008,
+          "reserved_bytes.large_pool.current": 1738539008,
+          "reserved_bytes.large_pool.freed": 0,
+          "reserved_bytes.large_pool.peak": 1738539008,
+          "reserved_bytes.small_pool.allocated": 29360128,
+          "reserved_bytes.small_pool.current": 29360128,
+          "reserved_bytes.small_pool.freed": 0,
+          "reserved_bytes.small_pool.peak": 29360128,
+          "segment.all.allocated": 83,
+          "segment.all.freed": 0,
+          "segment.all.peak": 83,
+          "segment.large_pool.allocated": 69,
+          "segment.large_pool.freed": 0,
+          "segment.large_pool.peak": 69,
+          "segment.small_pool.allocated": 14,
+          "segment.small_pool.freed": 0,
+          "segment.small_pool.peak": 14
+        }
+      },
+      "memory_after": {
+        "allocated_bytes": 1730190336,
+        "reserved_bytes": 1767899136,
+        "peak_allocated_bytes": 1745119744,
+        "peak_reserved_bytes": 1767899136,
+        "stats": {
+          "active.all.allocated": 657452,
+          "active.all.current": 703,
+          "active.all.freed": 656749,
+          "active.all.peak": 904,
+          "active.large_pool.allocated": 97752,
+          "active.large_pool.current": 281,
+          "active.large_pool.freed": 97471,
+          "active.large_pool.peak": 282,
+          "active.small_pool.allocated": 559700,
+          "active.small_pool.current": 422,
+          "active.small_pool.freed": 559278,
+          "active.small_pool.peak": 623,
+          "active_bytes.all.allocated": 830042054144,
+          "active_bytes.all.current": 1730190336,
+          "active_bytes.all.freed": 828311863808,
+          "active_bytes.all.peak": 1745119744,
+          "active_bytes.large_pool.allocated": 817552160768,
+          "active_bytes.large_pool.current": 1720451072,
+          "active_bytes.large_pool.freed": 815831709696,
+          "active_bytes.large_pool.peak": 1728970752,
+          "active_bytes.small_pool.allocated": 12489893376,
+          "active_bytes.small_pool.current": 9739264,
+          "active_bytes.small_pool.freed": 12480154112,
+          "active_bytes.small_pool.peak": 16463360,
+          "allocated_bytes.all.allocated": 830042054144,
+          "allocated_bytes.all.current": 1730190336,
+          "allocated_bytes.all.freed": 828311863808,
+          "allocated_bytes.all.peak": 1745119744,
+          "allocated_bytes.large_pool.allocated": 817552160768,
+          "allocated_bytes.large_pool.current": 1720451072,
+          "allocated_bytes.large_pool.freed": 815831709696,
+          "allocated_bytes.large_pool.peak": 1728970752,
+          "allocated_bytes.small_pool.allocated": 12489893376,
+          "allocated_bytes.small_pool.current": 9739264,
+          "allocated_bytes.small_pool.freed": 12480154112,
+          "allocated_bytes.small_pool.peak": 16463360,
+          "allocation.all.allocated": 657452,
+          "allocation.all.current": 703,
+          "allocation.all.freed": 656749,
+          "allocation.all.peak": 904,
+          "allocation.large_pool.allocated": 97752,
+          "allocation.large_pool.current": 281,
+          "allocation.large_pool.freed": 97471,
+          "allocation.large_pool.peak": 282,
+          "allocation.small_pool.allocated": 559700,
+          "allocation.small_pool.current": 422,
+          "allocation.small_pool.freed": 559278,
+          "allocation.small_pool.peak": 623,
+          "inactive_split.all.allocated": 338386,
+          "inactive_split.all.current": 44,
+          "inactive_split.all.freed": 338342,
+          "inactive_split.all.peak": 51,
+          "inactive_split.large_pool.allocated": 1441,
+          "inactive_split.large_pool.current": 2,
+          "inactive_split.large_pool.freed": 1439,
+          "inactive_split.large_pool.peak": 2,
+          "inactive_split.small_pool.allocated": 336945,
+          "inactive_split.small_pool.current": 42,
+          "inactive_split.small_pool.freed": 336903,
+          "inactive_split.small_pool.peak": 49,
+          "inactive_split_bytes.all.allocated": 832626829824,
+          "inactive_split_bytes.all.current": 20931584,
+          "inactive_split_bytes.all.freed": 832605898240,
+          "inactive_split_bytes.all.peak": 24787456,
+          "inactive_split_bytes.large_pool.allocated": 816856430592,
+          "inactive_split_bytes.large_pool.current": 18087936,
+          "inactive_split_bytes.large_pool.freed": 816838342656,
+          "inactive_split_bytes.large_pool.peak": 18087936,
+          "inactive_split_bytes.small_pool.allocated": 15770399232,
+          "inactive_split_bytes.small_pool.current": 2843648,
+          "inactive_split_bytes.small_pool.freed": 15767555584,
+          "inactive_split_bytes.small_pool.peak": 6699520,
+          "num_alloc_retries": 0,
+          "num_device_alloc": 83,
+          "num_device_free": 0,
+          "num_ooms": 0,
+          "oversize_allocations.allocated": 0,
+          "oversize_allocations.current": 0,
+          "oversize_allocations.freed": 0,
+          "oversize_allocations.peak": 0,
+          "oversize_segments.allocated": 0,
+          "oversize_segments.freed": 0,
+          "oversize_segments.peak": 0,
+          "requested_bytes.all.allocated": 829875249156,
+          "requested_bytes.all.freed": 828145073412,
+          "requested_bytes.all.peak": 1745101752,
+          "requested_bytes.large_pool.allocated": 817441651712,
+          "requested_bytes.large_pool.freed": 815721200640,
+          "requested_bytes.large_pool.peak": 1728970752,
+          "requested_bytes.small_pool.allocated": 12433597444,
+          "requested_bytes.small_pool.freed": 12423872772,
+          "requested_bytes.small_pool.peak": 16446060,
+          "reserved_bytes.all.allocated": 1767899136,
+          "reserved_bytes.all.current": 1767899136,
+          "reserved_bytes.all.freed": 0,
+          "reserved_bytes.all.peak": 1767899136,
+          "reserved_bytes.large_pool.allocated": 1738539008,
+          "reserved_bytes.large_pool.current": 1738539008,
+          "reserved_bytes.large_pool.freed": 0,
+          "reserved_bytes.large_pool.peak": 1738539008,
+          "reserved_bytes.small_pool.allocated": 29360128,
+          "reserved_bytes.small_pool.current": 29360128,
+          "reserved_bytes.small_pool.freed": 0,
+          "reserved_bytes.small_pool.peak": 29360128,
+          "segment.all.allocated": 83,
+          "segment.all.freed": 0,
+          "segment.all.peak": 83,
+          "segment.large_pool.allocated": 69,
+          "segment.large_pool.freed": 0,
+          "segment.large_pool.peak": 69,
+          "segment.small_pool.allocated": 14,
+          "segment.small_pool.freed": 0,
+          "segment.small_pool.peak": 14
+        }
+      },
+      "memory_delta": {
+        "allocated_bytes_delta": 9479168,
+        "reserved_bytes_delta": 0,
+        "peak_allocated_bytes_delta": 24408576,
+        "peak_reserved_bytes_delta": 0,
+        "stats_delta": {
+          "active.all.allocated": 131001,
+          "active.all.current": 281,
+          "active.all.freed": 130720,
+          "active.all.peak": 482,
+          "active.large_pool.allocated": 17532,
+          "active.large_pool.freed": 17532,
+          "active.large_pool.peak": 1,
+          "active.small_pool.allocated": 113469,
+          "active.small_pool.current": 281,
+          "active.small_pool.freed": 113188,
+          "active.small_pool.peak": 482,
+          "active_bytes.all.allocated": 151469509120,
+          "active_bytes.all.current": 9479168,
+          "active_bytes.all.freed": 151460029952,
+          "active_bytes.all.peak": 24408576,
+          "active_bytes.large_pool.allocated": 149367029760,
+          "active_bytes.large_pool.freed": 149367029760,
+          "active_bytes.large_pool.peak": 8519680,
+          "active_bytes.small_pool.allocated": 2102479360,
+          "active_bytes.small_pool.current": 9479168,
+          "active_bytes.small_pool.freed": 2093000192,
+          "active_bytes.small_pool.peak": 16203264,
+          "allocated_bytes.all.allocated": 151469509120,
+          "allocated_bytes.all.current": 9479168,
+          "allocated_bytes.all.freed": 151460029952,
+          "allocated_bytes.all.peak": 24408576,
+          "allocated_bytes.large_pool.allocated": 149367029760,
+          "allocated_bytes.large_pool.freed": 149367029760,
+          "allocated_bytes.large_pool.peak": 8519680,
+          "allocated_bytes.small_pool.allocated": 2102479360,
+          "allocated_bytes.small_pool.current": 9479168,
+          "allocated_bytes.small_pool.freed": 2093000192,
+          "allocated_bytes.small_pool.peak": 16203264,
+          "allocation.all.allocated": 131001,
+          "allocation.all.current": 281,
+          "allocation.all.freed": 130720,
+          "allocation.all.peak": 482,
+          "allocation.large_pool.allocated": 17532,
+          "allocation.large_pool.freed": 17532,
+          "allocation.large_pool.peak": 1,
+          "allocation.small_pool.allocated": 113469,
+          "allocation.small_pool.current": 281,
+          "allocation.small_pool.freed": 113188,
+          "allocation.small_pool.peak": 482,
+          "inactive_split.all.allocated": 56021,
+          "inactive_split.all.current": 41,
+          "inactive_split.all.freed": 55980,
+          "inactive_split.all.peak": 48,
+          "inactive_split.small_pool.allocated": 56021,
+          "inactive_split.small_pool.current": 41,
+          "inactive_split.small_pool.freed": 55980,
+          "inactive_split.small_pool.peak": 48,
+          "inactive_split_bytes.all.allocated": 153883981312,
+          "inactive_split_bytes.all.current": 1006592,
+          "inactive_split_bytes.all.freed": 153882974720,
+          "inactive_split_bytes.all.peak": 4862464,
+          "inactive_split_bytes.large_pool.allocated": 149367029760,
+          "inactive_split_bytes.large_pool.freed": 149367029760,
+          "inactive_split_bytes.small_pool.allocated": 4516951552,
+          "inactive_split_bytes.small_pool.current": 1006592,
+          "inactive_split_bytes.small_pool.freed": 4515944960,
+          "inactive_split_bytes.small_pool.peak": 4862464,
+          "requested_bytes.all.allocated": 151455842316,
+          "requested_bytes.all.freed": 151446363404,
+          "requested_bytes.all.peak": 24404920,
+          "requested_bytes.large_pool.allocated": 149367029760,
+          "requested_bytes.large_pool.freed": 149367029760,
+          "requested_bytes.large_pool.peak": 8519680,
+          "requested_bytes.small_pool.allocated": 2088812556,
+          "requested_bytes.small_pool.freed": 2079333644,
+          "requested_bytes.small_pool.peak": 16200300
+        }
+      },
+      "runtime_close_error": null,
+      "methods": {
+        "mode": "timing",
+        "by_phase": {
+          "CLEANUP": {
+            "PagedBlockManager.release": {
+              "calls": 7,
+              "inclusive_ms": 0.130683,
+              "self_ms": 0.130683,
+              "max_ms": 0.049769
+            },
+            "PagedKVCache.release": {
+              "calls": 1,
+              "inclusive_ms": 0.151067,
+              "self_ms": 0.020384,
+              "max_ms": 0.151067
+            },
+            "state.release_state": {
+              "calls": 1,
+              "inclusive_ms": 0.157378,
+              "self_ms": 0.006311,
+              "max_ms": 0.157378
+            }
+          },
+          "DECODE": {
+            "PagedBlockManager.allocate": {
+              "calls": 3,
+              "inclusive_ms": 0.02007,
+              "self_ms": 0.02007,
+              "max_ms": 0.007511
+            },
+            "PagedBlockManager.get": {
+              "calls": 6748,
+              "inclusive_ms": 3.718563,
+              "self_ms": 3.718563,
+              "max_ms": 0.095457
+            },
+            "PagedBlockManager.record_append": {
+              "calls": 868,
+              "inclusive_ms": 0.930434,
+              "self_ms": 0.930434,
+              "max_ms": 0.010078
+            },
+            "PagedBlockManager.record_cow_copy": {
+              "calls": 1,
+              "inclusive_ms": 0.000964,
+              "self_ms": 0.000964,
+              "max_ms": 0.000964
+            },
+            "PagedBlockManager.refcount": {
+              "calls": 866,
+              "inclusive_ms": 5.571187,
+              "self_ms": 4.549091,
+              "max_ms": 0.064636
+            },
+            "PagedBlockManager.release": {
+              "calls": 1,
+              "inclusive_ms": 0.001345,
+              "self_ms": 0.001345,
+              "max_ms": 0.001345
+            },
+            "PagedKVCache._append_layer": {
+              "calls": 868,
+              "inclusive_ms": 44.151791,
+              "self_ms": 36.895518,
+              "max_ms": 0.515849
+            },
+            "PagedKVCache._cow_block": {
+              "calls": 1,
+              "inclusive_ms": 0.425719,
+              "self_ms": 0.416363,
+              "max_ms": 0.425719
+            },
+            "PagedKVCache.attend": {
+              "calls": 868,
+              "inclusive_ms": 819.255311,
+              "self_ms": 642.906228,
+              "max_ms": 15.173194
+            },
+            "attention.cached_attention": {
+              "calls": 868,
+              "inclusive_ms": 826.260098,
+              "self_ms": 7.004787,
+              "max_ms": 15.255451
+            },
+            "paged._expand_kv_heads": {
+              "calls": 10024,
+              "inclusive_ms": 129.816735,
+              "self_ms": 129.816735,
+              "max_ms": 0.660054
+            }
+          },
+          "PREFILL": {
+            "CacheRuntime.insert_prefix": {
+              "calls": 1,
+              "inclusive_ms": 0.148674,
+              "self_ms": 0.014833,
+              "max_ms": 0.148674
+            },
+            "CacheRuntime.lookup_prefix": {
+              "calls": 1,
+              "inclusive_ms": 0.032391,
+              "self_ms": 0.011115,
+              "max_ms": 0.032391
+            },
+            "PagedBlockManager.allocate": {
+              "calls": 5,
+              "inclusive_ms": 0.012859,
+              "self_ms": 0.012859,
+              "max_ms": 0.00642
+            },
+            "PagedBlockManager.get": {
+              "calls": 415,
+              "inclusive_ms": 0.218464,
+              "self_ms": 0.218464,
+              "max_ms": 0.002152
+            },
+            "PagedBlockManager.record_append": {
+              "calls": 28,
+              "inclusive_ms": 0.044515,
+              "self_ms": 0.044515,
+              "max_ms": 0.001845
+            },
+            "PagedBlockManager.refcount": {
+              "calls": 135,
+              "inclusive_ms": 0.430215,
+              "self_ms": 0.357162,
+              "max_ms": 0.010138
+            },
+            "PagedBlockManager.retain": {
+              "calls": 5,
+              "inclusive_ms": 0.005003,
+              "self_ms": 0.005003,
+              "max_ms": 0.00252
+            },
+            "PagedKVCache._append_layer": {
+              "calls": 28,
+              "inclusive_ms": 5.779269,
+              "self_ms": 5.248485,
+              "max_ms": 0.222789
+            },
+            "PagedKVCache.attend": {
+              "calls": 28,
+              "inclusive_ms": 43.506316,
+              "self_ms": 33.179278,
+              "max_ms": 2.138685
+            },
+            "PagedKVCache.snapshot": {
+              "calls": 1,
+              "inclusive_ms": 0.039636,
+              "self_ms": 0.034633,
+              "max_ms": 0.039636
+            },
+            "RadixPrefixCache._evict_until": {
+              "calls": 1,
+              "inclusive_ms": 0.001279,
+              "self_ms": 0.001279,
+              "max_ms": 0.001279
+            },
+            "RadixPrefixCache.insert": {
+              "calls": 1,
+              "inclusive_ms": 0.044004,
+              "self_ms": 0.042725,
+              "max_ms": 0.044004
+            },
+            "RadixPrefixCache.lookup": {
+              "calls": 1,
+              "inclusive_ms": 0.021276,
+              "self_ms": 0.021276,
+              "max_ms": 0.021276
+            },
+            "attention.cached_attention": {
+              "calls": 28,
+              "inclusive_ms": 43.795236,
+              "self_ms": 0.28892,
+              "max_ms": 2.153547
+            },
+            "paged._expand_kv_heads": {
+              "calls": 280,
+              "inclusive_ms": 4.445553,
+              "self_ms": 4.445553,
+              "max_ms": 0.035988
+            },
+            "runtime.snapshot_state": {
+              "calls": 1,
+              "inclusive_ms": 0.089837,
+              "self_ms": 0.050201,
+              "max_ms": 0.089837
+            }
+          }
+        },
+        "total": {
+          "CacheRuntime.insert_prefix": {
+            "calls": 1,
+            "inclusive_ms": 0.148674,
+            "self_ms": 0.014833,
+            "max_ms": 0.148674
+          },
+          "CacheRuntime.lookup_prefix": {
+            "calls": 1,
+            "inclusive_ms": 0.032391,
+            "self_ms": 0.011115,
+            "max_ms": 0.032391
+          },
+          "PagedBlockManager.allocate": {
+            "calls": 8,
+            "inclusive_ms": 0.032929,
+            "self_ms": 0.032929,
+            "max_ms": 0.007511
+          },
+          "PagedBlockManager.get": {
+            "calls": 7163,
+            "inclusive_ms": 3.937027,
+            "self_ms": 3.937027,
+            "max_ms": 0.095457
+          },
+          "PagedBlockManager.record_append": {
+            "calls": 896,
+            "inclusive_ms": 0.974949,
+            "self_ms": 0.974949,
+            "max_ms": 0.010078
+          },
+          "PagedBlockManager.record_cow_copy": {
+            "calls": 1,
+            "inclusive_ms": 0.000964,
+            "self_ms": 0.000964,
+            "max_ms": 0.000964
+          },
+          "PagedBlockManager.refcount": {
+            "calls": 1001,
+            "inclusive_ms": 6.001402,
+            "self_ms": 4.906253,
+            "max_ms": 0.064636
+          },
+          "PagedBlockManager.release": {
+            "calls": 8,
+            "inclusive_ms": 0.132028,
+            "self_ms": 0.132028,
+            "max_ms": 0.049769
+          },
+          "PagedBlockManager.retain": {
+            "calls": 5,
+            "inclusive_ms": 0.005003,
+            "self_ms": 0.005003,
+            "max_ms": 0.00252
+          },
+          "PagedKVCache._append_layer": {
+            "calls": 896,
+            "inclusive_ms": 49.93106,
+            "self_ms": 42.144003,
+            "max_ms": 0.515849
+          },
+          "PagedKVCache._cow_block": {
+            "calls": 1,
+            "inclusive_ms": 0.425719,
+            "self_ms": 0.416363,
+            "max_ms": 0.425719
+          },
+          "PagedKVCache.attend": {
+            "calls": 896,
+            "inclusive_ms": 862.761627,
+            "self_ms": 676.085506,
+            "max_ms": 15.173194
+          },
+          "PagedKVCache.release": {
+            "calls": 1,
+            "inclusive_ms": 0.151067,
+            "self_ms": 0.020384,
+            "max_ms": 0.151067
+          },
+          "PagedKVCache.snapshot": {
+            "calls": 1,
+            "inclusive_ms": 0.039636,
+            "self_ms": 0.034633,
+            "max_ms": 0.039636
+          },
+          "RadixPrefixCache._evict_until": {
+            "calls": 1,
+            "inclusive_ms": 0.001279,
+            "self_ms": 0.001279,
+            "max_ms": 0.001279
+          },
+          "RadixPrefixCache.insert": {
+            "calls": 1,
+            "inclusive_ms": 0.044004,
+            "self_ms": 0.042725,
+            "max_ms": 0.044004
+          },
+          "RadixPrefixCache.lookup": {
+            "calls": 1,
+            "inclusive_ms": 0.021276,
+            "self_ms": 0.021276,
+            "max_ms": 0.021276
+          },
+          "attention.cached_attention": {
+            "calls": 896,
+            "inclusive_ms": 870.055334,
+            "self_ms": 7.293707,
+            "max_ms": 15.255451
+          },
+          "paged._expand_kv_heads": {
+            "calls": 10304,
+            "inclusive_ms": 134.262288,
+            "self_ms": 134.262288,
+            "max_ms": 0.660054
+          },
+          "runtime.snapshot_state": {
+            "calls": 1,
+            "inclusive_ms": 0.089837,
+            "self_ms": 0.050201,
+            "max_ms": 0.089837
+          },
+          "state.release_state": {
+            "calls": 1,
+            "inclusive_ms": 0.157378,
+            "self_ms": 0.006311,
+            "max_ms": 0.157378
+          }
+        },
+        "counts": {
+          "CacheRuntime.insert_prefix": 1,
+          "CacheRuntime.lookup_prefix": 1,
+          "PagedBlockManager.allocate": 8,
+          "PagedBlockManager.get": 7163,
+          "PagedBlockManager.record_append": 896,
+          "PagedBlockManager.record_cow_copy": 1,
+          "PagedBlockManager.refcount": 1001,
+          "PagedBlockManager.release": 8,
+          "PagedBlockManager.retain": 5,
+          "PagedKVCache._append_layer": 896,
+          "PagedKVCache._cow_block": 1,
+          "PagedKVCache.attend": 896,
+          "PagedKVCache.release": 1,
+          "PagedKVCache.snapshot": 1,
+          "RadixPrefixCache._evict_until": 1,
+          "RadixPrefixCache.insert": 1,
+          "RadixPrefixCache.lookup": 1,
+          "attention.cached_attention": 896,
+          "paged._expand_kv_heads": 10304,
+          "runtime.snapshot_state": 1,
+          "state.release_state": 1
+        }
+      }
+    }
+  ],
+  "telemetry": {
+    "error": null,
+    "interval_s": 0.25,
+    "sample_count": 84,
+    "samples": [
+      {
+        "t_s": 0.0018,
+        "pstate": "P5",
+        "temp_c": 59.0,
+        "gpu_util_pct": 50.0,
+        "memory_util_pct": 17.0,
+        "memory_used_mib": 2042.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 12.716,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 0.0056,
+        "pstate": "P5",
+        "temp_c": 59.0,
+        "gpu_util_pct": 50.0,
+        "memory_util_pct": 17.0,
+        "memory_used_mib": 2042.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 12.716,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 0.2568,
+        "pstate": "P5",
+        "temp_c": 59.0,
+        "gpu_util_pct": 50.0,
+        "memory_util_pct": 17.0,
+        "memory_used_mib": 2052.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 12.716,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 0.5075,
+        "pstate": "P5",
+        "temp_c": 59.0,
+        "gpu_util_pct": 3.0,
+        "memory_util_pct": 1.0,
+        "memory_used_mib": 2068.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 12.552,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 0.7744,
+        "pstate": "P5",
+        "temp_c": 59.0,
+        "gpu_util_pct": 2.0,
+        "memory_util_pct": 1.0,
+        "memory_used_mib": 2068.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 12.407,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 1.0248,
+        "pstate": "P5",
+        "temp_c": 59.0,
+        "gpu_util_pct": 0.0,
+        "memory_util_pct": 0.0,
+        "memory_used_mib": 2068.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 12.191,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 1.2752,
+        "pstate": "P5",
+        "temp_c": 59.0,
+        "gpu_util_pct": 0.0,
+        "memory_util_pct": 0.0,
+        "memory_used_mib": 2068.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 11.996,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 1.5447,
+        "pstate": "P5",
+        "temp_c": 59.0,
+        "gpu_util_pct": 0.0,
+        "memory_util_pct": 0.0,
+        "memory_used_mib": 2068.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 11.998,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 1.7949,
+        "pstate": "P5",
+        "temp_c": 59.0,
+        "gpu_util_pct": 86.0,
+        "memory_util_pct": 83.0,
+        "memory_used_mib": 2076.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 12.949,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 2.0546,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 94.0,
+        "memory_util_pct": 92.0,
+        "memory_used_mib": 2086.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 14.447,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 2.305,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 98.0,
+        "memory_util_pct": 96.0,
+        "memory_used_mib": 2090.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 15.292,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 2.5554,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 94.0,
+        "memory_used_mib": 2090.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 17.099,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 2.8058,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 98.0,
+        "memory_util_pct": 94.0,
+        "memory_used_mib": 2090.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.462,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 3.0561,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 94.0,
+        "memory_used_mib": 2090.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.902,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 3.3064,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2090.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.836,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 3.5566,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 90.0,
+        "memory_used_mib": 2090.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.841,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 3.807,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 98.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2090.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.819,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 4.0573,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 96.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2090.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.83,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 4.319,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 96.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2090.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.789,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 4.5693,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 92.0,
+        "memory_used_mib": 2090.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.806,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 4.8528,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2090.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.831,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 5.1032,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2090.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.799,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 5.3535,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 91.0,
+        "memory_used_mib": 2090.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.85,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 5.6071,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 94.0,
+        "memory_used_mib": 2090.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.856,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 5.8575,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 98.0,
+        "memory_util_pct": 94.0,
+        "memory_used_mib": 2090.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.859,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 6.1079,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 96.0,
+        "memory_util_pct": 91.0,
+        "memory_used_mib": 2090.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.843,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 6.3582,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 90.0,
+        "memory_util_pct": 84.0,
+        "memory_used_mib": 2092.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.769,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 6.6141,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2092.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.805,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 6.8795,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 99.0,
+        "memory_util_pct": 97.0,
+        "memory_used_mib": 2092.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 19.428,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 7.1534,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 99.0,
+        "memory_util_pct": 97.0,
+        "memory_used_mib": 2092.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 19.522,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 7.4038,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 98.0,
+        "memory_util_pct": 95.0,
+        "memory_used_mib": 2092.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 19.139,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 7.6541,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 94.0,
+        "memory_used_mib": 2092.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 19.022,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 7.9044,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 95.0,
+        "memory_util_pct": 90.0,
+        "memory_used_mib": 2092.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.96,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 8.1792,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 98.0,
+        "memory_util_pct": 94.0,
+        "memory_used_mib": 2092.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.765,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 8.4719,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2092.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.779,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 8.7222,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 96.0,
+        "memory_util_pct": 92.0,
+        "memory_used_mib": 2092.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.803,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 8.9727,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 94.0,
+        "memory_used_mib": 2092.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.84,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 9.223,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2094.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.861,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 9.481,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2094.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.794,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 9.7583,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 95.0,
+        "memory_util_pct": 90.0,
+        "memory_used_mib": 2094.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.834,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 10.0088,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2094.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.787,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 10.2591,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2094.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.766,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 10.5096,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 96.0,
+        "memory_util_pct": 90.0,
+        "memory_used_mib": 2094.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.743,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 10.8121,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 95.0,
+        "memory_util_pct": 88.0,
+        "memory_used_mib": 2094.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.702,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 11.0625,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 96.0,
+        "memory_util_pct": 92.0,
+        "memory_used_mib": 2094.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.826,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 11.313,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2094.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.822,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 11.5636,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 96.0,
+        "memory_util_pct": 90.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.783,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 11.814,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 95.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.876,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 12.0649,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 99.0,
+        "memory_util_pct": 97.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.918,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 12.3153,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 94.0,
+        "memory_util_pct": 90.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 19.028,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 12.5701,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 96.0,
+        "memory_util_pct": 91.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 19.073,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 12.8512,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 96.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 19.02,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 13.1018,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 19.001,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 13.356,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 92.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.839,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 13.6065,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 94.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.818,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 13.8568,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 96.0,
+        "memory_util_pct": 92.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.867,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 14.1111,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.825,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 14.3614,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 93.0,
+        "memory_util_pct": 86.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.855,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 14.6118,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 93.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.829,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 14.8621,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 96.0,
+        "memory_util_pct": 92.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.804,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 15.1124,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 95.0,
+        "memory_util_pct": 91.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.822,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 15.3626,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 96.0,
+        "memory_util_pct": 90.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.665,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 15.6129,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 96.0,
+        "memory_util_pct": 89.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.787,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 15.8633,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 96.0,
+        "memory_util_pct": 92.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.777,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 16.1136,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 95.0,
+        "memory_util_pct": 91.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.749,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 16.364,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 91.0,
+        "memory_util_pct": 87.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.686,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 16.6146,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 87.0,
+        "memory_util_pct": 84.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.553,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 16.8707,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 98.0,
+        "memory_util_pct": 96.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.613,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 17.1564,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 92.0,
+        "memory_util_pct": 90.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.63,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 17.4068,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 92.0,
+        "memory_util_pct": 91.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.55,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 17.6572,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 90.0,
+        "memory_util_pct": 88.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.344,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 17.9079,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 89.0,
+        "memory_util_pct": 87.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.394,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 18.1693,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 90.0,
+        "memory_util_pct": 87.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.408,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 18.4325,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 85.0,
+        "memory_util_pct": 82.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.334,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "SW_THERMAL_SLOWDOWN",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000424"
+      },
+      {
+        "t_s": 18.6829,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 94.0,
+        "memory_util_pct": 92.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 19.174,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 18.9332,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 95.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.906,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 19.1924,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 95.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.938,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 19.4575,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 95.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.996,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 19.7078,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 96.0,
+        "memory_util_pct": 91.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.955,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 19.9581,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 98.0,
+        "memory_util_pct": 95.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 19.015,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 20.2085,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 94.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.978,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 20.4822,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 94.0,
+        "memory_util_pct": 90.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.904,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 20.8059,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 86.0,
+        "memory_util_pct": 84.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.843,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 21.0651,
+        "pstate": "P5",
+        "temp_c": 60.0,
+        "gpu_util_pct": 97.0,
+        "memory_util_pct": 94.0,
+        "memory_used_mib": 2096.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.687,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      }
+    ],
+    "pstate_counts": {
+      "P5": 84
+    },
+    "throttle_reason_counts": {
+      "SW_POWER_CAP": 84,
+      "SW_THERMAL_SLOWDOWN": 52,
+      "UNKNOWN_0x400": 84
+    },
+    "sm_clock_mhz": {
+      "min": 1747.0,
+      "max": 1747.0,
+      "mean": 1747.0
+    },
+    "gfx_clock_mhz": {
+      "min": 1747.0,
+      "max": 1747.0,
+      "mean": 1747.0
+    },
+    "mem_clock_mhz": {
+      "min": 780.0,
+      "max": 780.0,
+      "mean": 780.0
+    },
+    "power_w": {
+      "min": 11.996,
+      "max": 19.522,
+      "mean": 18.031
+    },
+    "temp_c": {
+      "min": 59.0,
+      "max": 60.0,
+      "mean": 59.893
+    },
+    "gpu_util_pct": {
+      "min": 0.0,
+      "max": 99.0,
+      "mean": 88.226
+    },
+    "memory_util_pct": {
+      "min": 0.0,
+      "max": 97.0,
+      "mean": 83.631
+    },
+    "memory_used_mib": {
+      "min": 2042.88,
+      "max": 2096.88,
+      "mean": 2091.166
+    }
+  },
+  "completed_at": 1798026970.5035403
+}

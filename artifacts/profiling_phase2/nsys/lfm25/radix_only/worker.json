@@ -1,0 +1,797 @@
+{
+  "phase": "nsys",
+  "model_id": "LiquidAI/LFM2.5-350M",
+  "model_slug": "lfm25",
+  "mode": "radix_only",
+  "cache_config": {
+    "enable_paged_attention": false,
+    "enable_radix_attention": true,
+    "block_size": 16,
+    "radix_cache_capacity": 4096,
+    "radix_eviction_policy": "lru"
+  },
+  "nsys_output_tokens": 4,
+  "seed_output_tokens": 1,
+  "warmup_ms": 598.4982350018981,
+  "scenarios": [
+    {
+      "model_id": "LiquidAI/LFM2.5-350M",
+      "mode": "radix_only",
+      "scenario": "repeated_prefix_cold",
+      "scenario_label": "Repeated-prefix cold (seed prompt, no suffix)",
+      "seed_kind": null,
+      "seed_tokens_prompt": 0,
+      "seed_output_tokens": 0,
+      "prompt_tokens": 139,
+      "output_tokens": 4,
+      "tokens": [
+        509,
+        1463,
+        1098,
+        5641
+      ],
+      "finish_reason": "length",
+      "match": {
+        "radix_enabled": true,
+        "lookup_hit": false,
+        "matched_tokens": 0,
+        "suffix_tokens": 139,
+        "full_hit": false,
+        "radix_miss": true
+      },
+      "runtime_stats_before": {
+        "config": {
+          "enable_paged_attention": false,
+          "enable_radix_attention": true,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "contiguous+radix",
+        "paged_enabled": false,
+        "radix_enabled": true,
+        "attached_model": "Lfm2ForCausalLM",
+        "paged": null,
+        "radix": {
+          "policy": "lru",
+          "capacity": 4096,
+          "cached_tokens": 0,
+          "cached_entries": 0,
+          "tree_nodes": 1,
+          "active_leases": 0,
+          "lookups": 0,
+          "hits": 0,
+          "misses": 0,
+          "tokens_reused": 0,
+          "inserts": 0,
+          "inserts_replaced": 0,
+          "inserts_rejected": 0,
+          "evictions": 0,
+          "evicted_tokens": 0,
+          "invalidations": 0,
+          "invalidated_tokens": 0,
+          "clears": 0
+        },
+        "generation": {
+          "sequences": 0,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 0,
+          "prompt_tokens": 0,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 0,
+          "prefill_calls": 0,
+          "decode_steps": 0
+        }
+      },
+      "runtime_stats_after": {
+        "config": {
+          "enable_paged_attention": false,
+          "enable_radix_attention": true,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "contiguous+radix",
+        "paged_enabled": false,
+        "radix_enabled": true,
+        "attached_model": "Lfm2ForCausalLM",
+        "paged": null,
+        "radix": {
+          "policy": "lru",
+          "capacity": 4096,
+          "cached_tokens": 139,
+          "cached_entries": 1,
+          "tree_nodes": 2,
+          "active_leases": 0,
+          "lookups": 1,
+          "hits": 0,
+          "misses": 1,
+          "tokens_reused": 0,
+          "inserts": 1,
+          "inserts_replaced": 0,
+          "inserts_rejected": 0,
+          "evictions": 0,
+          "evicted_tokens": 0,
+          "invalidations": 0,
+          "invalidated_tokens": 0,
+          "clears": 0
+        },
+        "generation": {
+          "sequences": 1,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 1,
+          "prompt_tokens": 139,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 139,
+          "prefill_calls": 1,
+          "decode_steps": 3
+        }
+      },
+      "runtime_stats_delta": {
+        "generation.decode_steps": 3,
+        "generation.prefill_calls": 1,
+        "generation.prefill_tokens_computed": 139,
+        "generation.prompt_tokens": 139,
+        "generation.radix_misses": 1,
+        "generation.sequences": 1,
+        "radix.cached_entries": 1,
+        "radix.cached_tokens": 139,
+        "radix.inserts": 1,
+        "radix.lookups": 1,
+        "radix.misses": 1,
+        "radix.tree_nodes": 1
+      }
+    },
+    {
+      "model_id": "LiquidAI/LFM2.5-350M",
+      "mode": "radix_only",
+      "scenario": "repeated_prefix_suffix",
+      "scenario_label": "Repeated-prefix radix suffix hit (shared base + Case 1)",
+      "seed_kind": "shared_base",
+      "seed_tokens_prompt": 139,
+      "seed_output_tokens": 1,
+      "prompt_tokens": 153,
+      "output_tokens": 4,
+      "tokens": [
+        509,
+        2,
+        1,
+        553
+      ],
+      "finish_reason": "length",
+      "match": {
+        "radix_enabled": true,
+        "lookup_hit": true,
+        "matched_tokens": 139,
+        "suffix_tokens": 14,
+        "full_hit": false,
+        "radix_miss": false
+      },
+      "runtime_stats_before": {
+        "config": {
+          "enable_paged_attention": false,
+          "enable_radix_attention": true,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "contiguous+radix",
+        "paged_enabled": false,
+        "radix_enabled": true,
+        "attached_model": "Lfm2ForCausalLM",
+        "paged": null,
+        "radix": {
+          "policy": "lru",
+          "capacity": 4096,
+          "cached_tokens": 139,
+          "cached_entries": 1,
+          "tree_nodes": 2,
+          "active_leases": 0,
+          "lookups": 1,
+          "hits": 0,
+          "misses": 1,
+          "tokens_reused": 0,
+          "inserts": 1,
+          "inserts_replaced": 0,
+          "inserts_rejected": 0,
+          "evictions": 0,
+          "evicted_tokens": 0,
+          "invalidations": 0,
+          "invalidated_tokens": 0,
+          "clears": 0
+        },
+        "generation": {
+          "sequences": 1,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 1,
+          "prompt_tokens": 139,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 139,
+          "prefill_calls": 1,
+          "decode_steps": 0
+        }
+      },
+      "runtime_stats_after": {
+        "config": {
+          "enable_paged_attention": false,
+          "enable_radix_attention": true,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "contiguous+radix",
+        "paged_enabled": false,
+        "radix_enabled": true,
+        "attached_model": "Lfm2ForCausalLM",
+        "paged": null,
+        "radix": {
+          "policy": "lru",
+          "capacity": 4096,
+          "cached_tokens": 292,
+          "cached_entries": 2,
+          "tree_nodes": 3,
+          "active_leases": 0,
+          "lookups": 2,
+          "hits": 1,
+          "misses": 1,
+          "tokens_reused": 139,
+          "inserts": 2,
+          "inserts_replaced": 0,
+          "inserts_rejected": 0,
+          "evictions": 0,
+          "evicted_tokens": 0,
+          "invalidations": 0,
+          "invalidated_tokens": 0,
+          "clears": 0
+        },
+        "generation": {
+          "sequences": 2,
+          "radix_hits": 1,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 1,
+          "radix_misses": 1,
+          "prompt_tokens": 292,
+          "reused_prefix_tokens": 139,
+          "prefill_tokens_computed": 153,
+          "prefill_calls": 2,
+          "decode_steps": 3
+        }
+      },
+      "runtime_stats_delta": {
+        "generation.decode_steps": 3,
+        "generation.prefill_calls": 1,
+        "generation.prefill_tokens_computed": 14,
+        "generation.prompt_tokens": 153,
+        "generation.radix_hits": 1,
+        "generation.radix_suffix_hits": 1,
+        "generation.reused_prefix_tokens": 139,
+        "generation.sequences": 1,
+        "radix.cached_entries": 1,
+        "radix.cached_tokens": 153,
+        "radix.hits": 1,
+        "radix.inserts": 1,
+        "radix.lookups": 1,
+        "radix.tokens_reused": 139,
+        "radix.tree_nodes": 1
+      }
+    },
+    {
+      "model_id": "LiquidAI/LFM2.5-350M",
+      "mode": "radix_only",
+      "scenario": "repeated_prefix_full",
+      "scenario_label": "Repeated-prefix radix full hit (same prompt repeated)",
+      "seed_kind": "exact_prompt",
+      "seed_tokens_prompt": 153,
+      "seed_output_tokens": 1,
+      "prompt_tokens": 153,
+      "output_tokens": 4,
+      "tokens": [
+        509,
+        2,
+        1,
+        553
+      ],
+      "finish_reason": "length",
+      "match": {
+        "radix_enabled": true,
+        "lookup_hit": true,
+        "matched_tokens": 153,
+        "suffix_tokens": 0,
+        "full_hit": true,
+        "radix_miss": false
+      },
+      "runtime_stats_before": {
+        "config": {
+          "enable_paged_attention": false,
+          "enable_radix_attention": true,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "contiguous+radix",
+        "paged_enabled": false,
+        "radix_enabled": true,
+        "attached_model": "Lfm2ForCausalLM",
+        "paged": null,
+        "radix": {
+          "policy": "lru",
+          "capacity": 4096,
+          "cached_tokens": 153,
+          "cached_entries": 1,
+          "tree_nodes": 2,
+          "active_leases": 0,
+          "lookups": 1,
+          "hits": 0,
+          "misses": 1,
+          "tokens_reused": 0,
+          "inserts": 1,
+          "inserts_replaced": 0,
+          "inserts_rejected": 0,
+          "evictions": 0,
+          "evicted_tokens": 0,
+          "invalidations": 0,
+          "invalidated_tokens": 0,
+          "clears": 0
+        },
+        "generation": {
+          "sequences": 1,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 1,
+          "prompt_tokens": 153,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 153,
+          "prefill_calls": 1,
+          "decode_steps": 0
+        }
+      },
+      "runtime_stats_after": {
+        "config": {
+          "enable_paged_attention": false,
+          "enable_radix_attention": true,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "contiguous+radix",
+        "paged_enabled": false,
+        "radix_enabled": true,
+        "attached_model": "Lfm2ForCausalLM",
+        "paged": null,
+        "radix": {
+          "policy": "lru",
+          "capacity": 4096,
+          "cached_tokens": 153,
+          "cached_entries": 1,
+          "tree_nodes": 2,
+          "active_leases": 0,
+          "lookups": 2,
+          "hits": 1,
+          "misses": 1,
+          "tokens_reused": 153,
+          "inserts": 1,
+          "inserts_replaced": 0,
+          "inserts_rejected": 0,
+          "evictions": 0,
+          "evicted_tokens": 0,
+          "invalidations": 0,
+          "invalidated_tokens": 0,
+          "clears": 0
+        },
+        "generation": {
+          "sequences": 2,
+          "radix_hits": 1,
+          "radix_full_hits": 1,
+          "radix_suffix_hits": 0,
+          "radix_misses": 1,
+          "prompt_tokens": 306,
+          "reused_prefix_tokens": 153,
+          "prefill_tokens_computed": 153,
+          "prefill_calls": 1,
+          "decode_steps": 3
+        }
+      },
+      "runtime_stats_delta": {
+        "generation.decode_steps": 3,
+        "generation.prompt_tokens": 153,
+        "generation.radix_full_hits": 1,
+        "generation.radix_hits": 1,
+        "generation.reused_prefix_tokens": 153,
+        "generation.sequences": 1,
+        "radix.hits": 1,
+        "radix.lookups": 1,
+        "radix.tokens_reused": 153
+      }
+    },
+    {
+      "model_id": "LiquidAI/LFM2.5-350M",
+      "mode": "radix_only",
+      "scenario": "unrelated_prompt_cold",
+      "scenario_label": "Unrelated-prompt fresh-runtime cold request",
+      "seed_kind": null,
+      "seed_tokens_prompt": 0,
+      "seed_output_tokens": 0,
+      "prompt_tokens": 67,
+      "output_tokens": 4,
+      "tokens": [
+        1098,
+        37581,
+        18441,
+        5582
+      ],
+      "finish_reason": "length",
+      "match": {
+        "radix_enabled": true,
+        "lookup_hit": false,
+        "matched_tokens": 0,
+        "suffix_tokens": 67,
+        "full_hit": false,
+        "radix_miss": true
+      },
+      "runtime_stats_before": {
+        "config": {
+          "enable_paged_attention": false,
+          "enable_radix_attention": true,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "contiguous+radix",
+        "paged_enabled": false,
+        "radix_enabled": true,
+        "attached_model": "Lfm2ForCausalLM",
+        "paged": null,
+        "radix": {
+          "policy": "lru",
+          "capacity": 4096,
+          "cached_tokens": 0,
+          "cached_entries": 0,
+          "tree_nodes": 1,
+          "active_leases": 0,
+          "lookups": 0,
+          "hits": 0,
+          "misses": 0,
+          "tokens_reused": 0,
+          "inserts": 0,
+          "inserts_replaced": 0,
+          "inserts_rejected": 0,
+          "evictions": 0,
+          "evicted_tokens": 0,
+          "invalidations": 0,
+          "invalidated_tokens": 0,
+          "clears": 0
+        },
+        "generation": {
+          "sequences": 0,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 0,
+          "prompt_tokens": 0,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 0,
+          "prefill_calls": 0,
+          "decode_steps": 0
+        }
+      },
+      "runtime_stats_after": {
+        "config": {
+          "enable_paged_attention": false,
+          "enable_radix_attention": true,
+          "block_size": 16,
+          "radix_cache_capacity": 4096,
+          "radix_eviction_policy": "lru"
+        },
+        "mode": "contiguous+radix",
+        "paged_enabled": false,
+        "radix_enabled": true,
+        "attached_model": "Lfm2ForCausalLM",
+        "paged": null,
+        "radix": {
+          "policy": "lru",
+          "capacity": 4096,
+          "cached_tokens": 67,
+          "cached_entries": 1,
+          "tree_nodes": 2,
+          "active_leases": 0,
+          "lookups": 1,
+          "hits": 0,
+          "misses": 1,
+          "tokens_reused": 0,
+          "inserts": 1,
+          "inserts_replaced": 0,
+          "inserts_rejected": 0,
+          "evictions": 0,
+          "evicted_tokens": 0,
+          "invalidations": 0,
+          "invalidated_tokens": 0,
+          "clears": 0
+        },
+        "generation": {
+          "sequences": 1,
+          "radix_hits": 0,
+          "radix_full_hits": 0,
+          "radix_suffix_hits": 0,
+          "radix_misses": 1,
+          "prompt_tokens": 67,
+          "reused_prefix_tokens": 0,
+          "prefill_tokens_computed": 67,
+          "prefill_calls": 1,
+          "decode_steps": 3
+        }
+      },
+      "runtime_stats_delta": {
+        "generation.decode_steps": 3,
+        "generation.prefill_calls": 1,
+        "generation.prefill_tokens_computed": 67,
+        "generation.prompt_tokens": 67,
+        "generation.radix_misses": 1,
+        "generation.sequences": 1,
+        "radix.cached_entries": 1,
+        "radix.cached_tokens": 67,
+        "radix.inserts": 1,
+        "radix.lookups": 1,
+        "radix.misses": 1,
+        "radix.tree_nodes": 1
+      }
+    }
+  ],
+  "telemetry": {
+    "error": null,
+    "interval_s": 0.25,
+    "sample_count": 11,
+    "samples": [
+      {
+        "t_s": 0.0012,
+        "pstate": "P5",
+        "temp_c": 58.0,
+        "gpu_util_pct": 62.0,
+        "memory_util_pct": 21.0,
+        "memory_used_mib": 1132.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 11.758,
+        "throttle_reasons": [
+          "SW_POWER_CAP"
+        ],
+        "throttle_reasons_hex": "0x0000000000000004"
+      },
+      {
+        "t_s": 0.0454,
+        "pstate": "P5",
+        "temp_c": 58.0,
+        "gpu_util_pct": 62.0,
+        "memory_util_pct": 21.0,
+        "memory_used_mib": 1132.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 11.758,
+        "throttle_reasons": [
+          "SW_POWER_CAP"
+        ],
+        "throttle_reasons_hex": "0x0000000000000004"
+      },
+      {
+        "t_s": 0.2997,
+        "pstate": "P5",
+        "temp_c": 58.0,
+        "gpu_util_pct": 62.0,
+        "memory_util_pct": 21.0,
+        "memory_used_mib": 1178.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 11.758,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 0.5503,
+        "pstate": "P5",
+        "temp_c": 58.0,
+        "gpu_util_pct": 1.0,
+        "memory_util_pct": 1.0,
+        "memory_used_mib": 1180.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 11.814,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 1.028,
+        "pstate": "P5",
+        "temp_c": 57.0,
+        "gpu_util_pct": 0.0,
+        "memory_util_pct": 0.0,
+        "memory_used_mib": 1180.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 12.504,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 1.2784,
+        "pstate": "P5",
+        "temp_c": 58.0,
+        "gpu_util_pct": 99.0,
+        "memory_util_pct": 100.0,
+        "memory_used_mib": 1184.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 13.277,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 1.5548,
+        "pstate": "P5",
+        "temp_c": 58.0,
+        "gpu_util_pct": 99.0,
+        "memory_util_pct": 100.0,
+        "memory_used_mib": 1184.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 15.292,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 1.8531,
+        "pstate": "P5",
+        "temp_c": 59.0,
+        "gpu_util_pct": 99.0,
+        "memory_util_pct": 100.0,
+        "memory_used_mib": 1186.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 16.248,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 2.154,
+        "pstate": "P5",
+        "temp_c": 59.0,
+        "gpu_util_pct": 100.0,
+        "memory_util_pct": 99.0,
+        "memory_used_mib": 1186.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.361,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 2.4635,
+        "pstate": "P5",
+        "temp_c": 59.0,
+        "gpu_util_pct": 99.0,
+        "memory_util_pct": 100.0,
+        "memory_used_mib": 1186.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 18.736,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      },
+      {
+        "t_s": 4.2895,
+        "pstate": "P5",
+        "temp_c": 58.0,
+        "gpu_util_pct": 0.0,
+        "memory_util_pct": 0.0,
+        "memory_used_mib": 1186.88,
+        "memory_total_mib": 4096.0,
+        "sm_clock_mhz": 1747.0,
+        "gfx_clock_mhz": 1747.0,
+        "mem_clock_mhz": 780.0,
+        "power_w": 12.916,
+        "throttle_reasons": [
+          "SW_POWER_CAP",
+          "UNKNOWN_0x400"
+        ],
+        "throttle_reasons_hex": "0x0000000000000404"
+      }
+    ],
+    "pstate_counts": {
+      "P5": 11
+    },
+    "throttle_reason_counts": {
+      "SW_POWER_CAP": 11,
+      "UNKNOWN_0x400": 9
+    },
+    "sm_clock_mhz": {
+      "min": 1747.0,
+      "max": 1747.0,
+      "mean": 1747.0
+    },
+    "gfx_clock_mhz": {
+      "min": 1747.0,
+      "max": 1747.0,
+      "mean": 1747.0
+    },
+    "mem_clock_mhz": {
+      "min": 780.0,
+      "max": 780.0,
+      "mean": 780.0
+    },
+    "power_w": {
+      "min": 11.758,
+      "max": 18.736,
+      "mean": 14.038
+    },
+    "temp_c": {
+      "min": 57.0,
+      "max": 59.0,
+      "mean": 58.182
+    },
+    "gpu_util_pct": {
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 62.091
+    },
+    "memory_util_pct": {
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 51.182
+    },
+    "memory_used_mib": {
+      "min": 1132.88,
+      "max": 1186.88,
+      "mean": 1174.88
+    }
+  },
+  "completed_at": 1798026541.958621
+}

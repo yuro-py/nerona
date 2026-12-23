@@ -1,0 +1,17 @@
+Range,Style,Total Proj Time (ns),Total Range Time (ns),Range Instances,Proj Avg (ns),Proj Med (ns),Proj Min (ns),Proj Max (ns),Proj StdDev (ns),Total GPU Ops,Avg GPU Ops,Avg Range Lvl,Avg Num Child
+:P2|lfm25|paged_radix|repeated_prefix_cold|DECODE,PushPop,247084644,247155300,1,247084644.0,247084644.0,247084644,247084644,0.0,3399,3399.0,0.0,0.0
+:P2|lfm25|paged_radix|repeated_prefix_suffix|DECODE,PushPop,222585396,222642081,1,222585396.0,222585396.0,222585396,222585396,0.0,3543,3543.0,0.0,0.0
+:P2|lfm25|paged_radix|repeated_prefix_full|DECODE,PushPop,222367760,222414125,1,222367760.0,222367760.0,222367760,222367760,0.0,3543,3543.0,0.0,0.0
+:P2|lfm25|paged_radix|unrelated_prompt_cold|DECODE,PushPop,221108027,221176429,1,221108027.0,221108027.0,221108027,221108027,0.0,2823,2823.0,0.0,0.0
+:P2SEED|lfm25|paged_radix|repeated_prefix_full|PREFILL,PushPop,165914774,64418019,1,165914774.0,165914774.0,165914774,165914774,0.0,1621,1621.0,0.0,0.0
+:P2|lfm25|paged_radix|repeated_prefix_cold|PREFILL,PushPop,163077160,60154599,1,163077160.0,163077160.0,163077160,163077160,0.0,1515,1515.0,0.0,0.0
+:P2SEED|lfm25|paged_radix|repeated_prefix_suffix|PREFILL,PushPop,145596714,42020247,1,145596714.0,145596714.0,145596714,145596714,0.0,1515,1515.0,0.0,0.0
+:P2|lfm25|paged_radix|unrelated_prompt_cold|PREFILL,PushPop,98961008,26492490,1,98961008.0,98961008.0,98961008,98961008,0.0,1171,1171.0,0.0,0.0
+:P2|lfm25|paged_radix|repeated_prefix_suffix|PREFILL,PushPop,79569492,23472155,1,79569492.0,79569492.0,79569492,79569492,0.0,1537,1537.0,0.0,0.0
+:P2SEED|lfm25|paged_radix|repeated_prefix_suffix|SAMPLE0,PushPop,231204,396836,1,231204.0,231204.0,231204,231204,0.0,6,6.0,0.0,0.0
+:P2|lfm25|paged_radix|unrelated_prompt_cold|SAMPLE0,PushPop,208547,304096,1,208547.0,208547.0,208547,208547,0.0,6,6.0,0.0,0.0
+:P2SEED|lfm25|paged_radix|repeated_prefix_full|SAMPLE0,PushPop,187267,309107,1,187267.0,187267.0,187267,187267,0.0,6,6.0,0.0,0.0
+:P2|lfm25|paged_radix|repeated_prefix_suffix|SAMPLE0,PushPop,173123,293632,1,173123.0,173123.0,173123,173123,0.0,6,6.0,0.0,0.0
+:P2|lfm25|paged_radix|repeated_prefix_cold|SAMPLE0,PushPop,172483,255865,1,172483.0,172483.0,172483,172483,0.0,6,6.0,0.0,0.0
+:P2|lfm25|paged_radix|repeated_prefix_full|SAMPLE0,PushPop,98625,125751,1,98625.0,98625.0,98625,98625,0.0,6,6.0,0.0,0.0
+:P2|lfm25|paged_radix|repeated_prefix_full|PREFILL,PushPop,88066,223748,1,88066.0,88066.0,88066,88066,0.0,10,10.0,0.0,0.0

@@ -1,0 +1,19 @@
+Range,Style,Total Proj Time (ns),Total Range Time (ns),Range Instances,Proj Avg (ns),Proj Med (ns),Proj Min (ns),Proj Max (ns),Proj StdDev (ns),Total GPU Ops,Avg GPU Ops,Avg Range Lvl,Avg Num Child
+:P2|huihui-moe|paged_only|repeated_prefix_cold|PREFILL,PushPop,620394837,588195693,1,620394837.0,620394837.0,620394837,620394837,0.0,6544,6544.0,0.0,0.0
+:P2|huihui-moe|paged_only|repeated_prefix_suffix|DECODE,PushPop,566336314,566416428,1,566336314.0,566336314.0,566336314,566336314,0.0,13872,13872.0,0.0,0.0
+:P2|huihui-moe|paged_only|repeated_prefix_suffix|PREFILL,PushPop,532226795,499588390,1,532226795.0,532226795.0,532226795,532226795,0.0,6984,6984.0,0.0,0.0
+:P2|huihui-moe|paged_only|repeated_prefix_full|PREFILL,PushPop,524407577,491511751,1,524407577.0,524407577.0,524407577,524407577,0.0,6984,6984.0,0.0,0.0
+:P2SEED|huihui-moe|paged_only|repeated_prefix_full|PREFILL,PushPop,523925103,490902204,1,523925103.0,523925103.0,523925103,523925103,0.0,6984,6984.0,0.0,0.0
+:P2|huihui-moe|paged_only|repeated_prefix_cold|DECODE,PushPop,482080637,482177186,1,482080637.0,482080637.0,482080637,482080637,0.0,13200,13200.0,0.0,0.0
+:P2SEED|huihui-moe|paged_only|repeated_prefix_suffix|PREFILL,PushPop,476636049,443941915,1,476636049.0,476636049.0,476636049,476636049,0.0,6544,6544.0,0.0,0.0
+:P2|huihui-moe|paged_only|repeated_prefix_full|DECODE,PushPop,473537645,473599469,1,473537645.0,473537645.0,473537645,473537645,0.0,13872,13872.0,0.0,0.0
+:P2|huihui-moe|paged_only|unrelated_prompt_cold|DECODE,PushPop,453414656,453495795,1,453414656.0,453414656.0,453414656,453414656,0.0,10512,10512.0,0.0,0.0
+:P2|huihui-moe|paged_only|unrelated_prompt_cold|PREFILL,PushPop,295807487,263763105,1,295807487.0,295807487.0,295807487,295807487,0.0,4897,4897.0,0.0,0.0
+CCCL:cub::DeviceSelect::Flagged,PushPop,7226932,11847527,672,10754.4,10128.5,6848,73474,4291.2,1344,2.0,0.0,0.0
+CCCL:cub::DeviceReduce::Sum,PushPop,1577637,10342308,672,2347.7,2240.0,1888,4768,326.8,672,1.0,0.0,0.0
+:P2|huihui-moe|paged_only|unrelated_prompt_cold|SAMPLE0,PushPop,333287,502699,1,333287.0,333287.0,333287,333287,0.0,7,7.0,0.0,0.0
+:P2|huihui-moe|paged_only|repeated_prefix_suffix|SAMPLE0,PushPop,274054,400972,1,274054.0,274054.0,274054,274054,0.0,7,7.0,0.0,0.0
+:P2|huihui-moe|paged_only|repeated_prefix_full|SAMPLE0,PushPop,260326,396322,1,260326.0,260326.0,260326,260326,0.0,7,7.0,0.0,0.0
+:P2SEED|huihui-moe|paged_only|repeated_prefix_suffix|SAMPLE0,PushPop,253605,396928,1,253605.0,253605.0,253605,253605,0.0,7,7.0,0.0,0.0
+:P2|huihui-moe|paged_only|repeated_prefix_cold|SAMPLE0,PushPop,226756,344409,1,226756.0,226756.0,226756,226756,0.0,7,7.0,0.0,0.0
+:P2SEED|huihui-moe|paged_only|repeated_prefix_full|SAMPLE0,PushPop,171683,257906,1,171683.0,171683.0,171683,171683,0.0,7,7.0,0.0,0.0
