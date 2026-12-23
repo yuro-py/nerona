@@ -259,16 +259,18 @@ class PagedKVCache(KVCache):
         dropout: float = 0.0,
         training: bool = False,
     ) -> torch.Tensor:
-        """Append new K/V and compute causal GQA attention from block tables.
+        """Append K/V and attend over a gathered logical KV sequence.
 
-        Query has shape ``[batch, num_q_heads, seq, head_dim]`` and new key/value
-        have shape ``[batch, num_kv_heads, seq, head_dim]``.  Only the blocks of
-        each layer are read; the full KV history is never materialized as one
-        contiguous tensor.
+        The block table is still the source of truth for physical storage, but
+        all valid blocks are gathered once per lane before attention. This
+        avoids launching separate score and value matmuls for every block.
+
+        Query shape: [batch, num_q_heads, query_seq, head_dim].
+        Key/value shape: [batch, num_kv_heads, query_seq, head_dim].
         """
         if not isinstance(query, torch.Tensor) or query.ndim != 4:
             raise ValueError("query must be a 4-D tensor [batch, heads, seq, dim]")
-        if query.is_floating_point() is False:
+        if not query.is_floating_point():
             raise TypeError("query must be floating point")
         if query.shape[0] != self._batch_size and self._batch_size != 0:
             raise ValueError(
@@ -277,6 +279,7 @@ class PagedKVCache(KVCache):
             )
         if key.shape[0] != query.shape[0]:
             raise ValueError("query and key batch sizes must match")
+
         # Append first so the new suffix tokens are included in attention.
         self._released = False
         start = self._append_layer(layer_idx, key, value)
@@ -287,23 +290,23 @@ class PagedKVCache(KVCache):
             raise ValueError(
                 "num query heads must be divisible by num key/value heads"
             )
-        n_rep = num_q_heads // num_kv_heads
+        if key.shape[-1] != head_dim:
+            raise ValueError("query and key/value head dimensions must match")
         if start + q_len != total:
-            # Query must represent the currently appended suffix (or full prefix).
             raise ValueError(
                 f"query length {q_len} does not match appended suffix; "
                 f"cache length {total}, previous length {start}"
             )
-        past_len = total - q_len
-        q_device = query.device
 
-        outputs: list[torch.Tensor] = []
-        for lane in range(batch):
-            table = self._tables[lane]
-            score_blocks: list[torch.Tensor] = []
-            block_slices: list[tuple[int, int, torch.Tensor]] = []
+        # Gather each lane's logical sequence from its physical block table.
+        # This performs concatenation/copying, but attention itself now uses
+        # only one score matmul and one value matmul for the whole batch.
+        keys_per_lane: list[torch.Tensor] = []
+        values_per_lane: list[torch.Tensor] = []
+        for lane, table in enumerate(self._tables):
+            key_parts: list[torch.Tensor] = []
+            value_parts: list[torch.Tensor] = []
             remaining = total
-            block_start = 0
             for block_id in table:
                 if remaining <= 0:
                     break
@@ -314,57 +317,45 @@ class PagedKVCache(KVCache):
                         f"block {block_id} has no cached data for layer {layer_idx}"
                     )
                 valid = min(self.block_size, remaining)
-                key_block = cached[0][:, :valid, :].unsqueeze(0)
-                value_block = cached[1][:, :valid, :].unsqueeze(0)
-                # Materialize per-block views expanded to query head count.
-                key_exp = _expand_kv_heads(key_block, n_rep)
-                value_exp = _expand_kv_heads(value_block, n_rep)
-                query_lane = query[lane : lane + 1]
-                scores = (
-                    torch.matmul(query_lane, key_exp.transpose(2, 3)) * scaling
-                )
-                if q_len > 1:
-                    query_positions = torch.arange(
-                        past_len,
-                        total,
-                        dtype=torch.long,
-                        device=q_device,
-                    ).unsqueeze(1)
-                    key_positions = torch.arange(
-                        block_start,
-                        block_start + valid,
-                        dtype=torch.long,
-                        device=q_device,
-                    ).unsqueeze(0)
-                    causal_mask = key_positions > query_positions
-                    scores = scores.masked_fill(causal_mask, float("-inf"))
-                score_blocks.append(scores)
-                block_slices.append((block_start, valid, value_exp))
-                block_start += valid
+                key_parts.append(cached[0][:, :valid, :])
+                value_parts.append(cached[1][:, :valid, :])
                 remaining -= valid
             if remaining != 0:
                 raise RuntimeError(
                     f"paged block table lane {lane} does not cover layer "
                     f"{layer_idx} length {total}"
                 )
-            all_scores = torch.cat(score_blocks, dim=-1)
-            probs = F.softmax(all_scores, dim=-1, dtype=torch.float32).to(
-                query.dtype
-            )
-            if training and dropout > 0:
-                probs = F.dropout(probs, p=dropout, training=True)
-            output = torch.zeros(
-                (1, num_q_heads, q_len, head_dim),
-                dtype=torch.float32,
-                device=q_device,
-            )
-            for start_pos, valid, value_exp in block_slices:
-                end_pos = start_pos + valid
-                block_probs = probs[..., start_pos:end_pos].to(torch.float32)
-                block_values = value_exp.to(torch.float32)
-                output = output + torch.matmul(block_probs, block_values)
-            outputs.append(output.to(query.dtype))
-        return torch.cat(outputs, dim=0)
+            keys_per_lane.append(torch.cat(key_parts, dim=1))
+            values_per_lane.append(torch.cat(value_parts, dim=1))
+
+        full_key = torch.stack(keys_per_lane, dim=0)
+        full_value = torch.stack(values_per_lane, dim=0)
+        n_rep = num_q_heads // num_kv_heads
+        full_key = _expand_kv_heads(full_key, n_rep)
+        full_value = _expand_kv_heads(full_value, n_rep)
+
+        scores = torch.matmul(query, full_key.transpose(2, 3)) * scaling
+        if q_len > 1:
+            query_positions = torch.arange(
+                total - q_len,
+                total,
+                dtype=torch.long,
+                device=query.device,
+            ).unsqueeze(1)
+            key_positions = torch.arange(
+                total, dtype=torch.long, device=query.device
+            ).unsqueeze(0)
+            causal_mask = key_positions > query_positions
+            scores = scores.masked_fill(causal_mask, float("-inf"))
+
+        probs = F.softmax(scores, dim=-1, dtype=torch.float32).to(query.dtype)
+        if training and dropout > 0:
+            probs = F.dropout(probs, p=dropout, training=True)
+
+        output = torch.matmul(
+            probs.to(torch.float32), full_value.to(torch.float32)
+        )
+        return output.to(query.dtype)
 
     def reset(self) -> None:
         if self._tables:
@@ -423,3 +414,4 @@ class PagedKVCache(KVCache):
 
 
 __all__ = ["PagedBlockManager", "PagedCacheSnapshot", "PagedKVCache"]
+

@@ -1,0 +1,12 @@
+{
+  "cache_config": {
+    "enable_paged_attention": true,
+    "enable_radix_attention": true,
+    "block_size": 16,
+    "radix_cache_capacity": 4096,
+    "radix_eviction_policy": "lru"
+  },
+  "cache_mode": "paged+radix",
+  "loaded_model": null,
+  "runtime": null
+}

@@ -1,0 +1,45 @@
+{
+  "cache_config": {
+    "enable_paged_attention": false,
+    "enable_radix_attention": false,
+    "block_size": 16,
+    "radix_cache_capacity": 4096,
+    "radix_eviction_policy": "lru"
+  },
+  "cache_mode": "contiguous+no-radix",
+  "loaded_model": "Qwen/Qwen3.5-0.8B",
+  "runtime": {
+    "config": {
+      "enable_paged_attention": false,
+      "enable_radix_attention": false,
+      "block_size": 16,
+      "radix_cache_capacity": 4096,
+      "radix_eviction_policy": "lru"
+    },
+    "mode": "contiguous+no-radix",
+    "paged_enabled": false,
+    "radix_enabled": false,
+    "attached_model": "Qwen35ForCausalLM",
+    "paged": null,
+    "radix": null,
+    "generation": {
+      "sequences": 110,
+      "radix_hits": 0,
+      "radix_full_hits": 0,
+      "radix_suffix_hits": 0,
+      "radix_misses": 0,
+      "prompt_tokens": 15902,
+      "reused_prefix_tokens": 0,
+      "prefill_tokens_computed": 0,
+      "prefill_calls": 0,
+      "decode_steps": 3410
+    }
+  },
+  "gpu_memory": {
+    "device": 0,
+    "allocated_bytes": 1523682304,
+    "reserved_bytes": 1623195648,
+    "peak_allocated_bytes": 1561304576,
+    "peak_reserved_bytes": 1623195648
+  }
+}
